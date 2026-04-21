@@ -1,16 +1,8 @@
-# ==========================================
-# 전체 제외 (Rhymix 코어)
-# ==========================================
 /*
-
-# ==========================================
-# 허용 목록 (! = 제외에서 제외 = 포함)
-# ==========================================
-
-# 최상위 설정파일
+# .gitignore 자체는 포함
 !.gitignore
 
-# files/faceOff/130
+# files/faceOff/130 만 포함 (images 제외)
 !files/
 files/*
 !files/faceOff/
@@ -18,34 +10,32 @@ files/faceOff/*
 !files/faceOff/130/
 !files/faceOff/130/**
 
-# css
+# css / js / images / mina
 !css/
 !css/**
-
-# js
 !js/
 !js/**
-
-# images / image
 !image/
 !image/**
 !images/
 !images/**
-
-# mina
 !mina/
 !mina/**
 
-# widgets
+# widgets - happy_calendar만
 !widgets/
 widgets/*
 !widgets/happy_calendar/
 !widgets/happy_calendar/**
 
-# modules
+# modules - youtubearchive만, member는 커스텀 스킨만
 !modules/
 modules/*
 !modules/youtubearchive/
 !modules/youtubearchive/**
 !modules/member/
-!modules/member/**
+modules/member/*
+!modules/member/skins/
+modules/member/skins/*
+!modules/member/skins/default/
+!modules/member/skins/default/login_form_inhappy.html
