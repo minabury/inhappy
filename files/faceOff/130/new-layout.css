@@ -1,0 +1,2824 @@
+/* Desktop1-2 */
+
+position: relative;
+width: 1680px;
+height: 4246px;
+
+background: #FFFFFF;
+
+
+/* Rectangle 4137 */
+
+position: absolute;
+width: 1680px;
+height: 118px;
+left: 0px;
+top: 40px;
+
+
+
+/* Group 166 */
+
+position: absolute;
+width: 1680px;
+height: 692px;
+left: 0px;
+top: 40px;
+
+
+
+/* Main image */
+
+position: absolute;
+width: 1680px;
+height: 692px;
+left: 0px;
+top: 40px;
+
+background: url(교회사진.jpg);
+
+
+/* Navigator box */
+
+position: absolute;
+width: 1680px;
+height: 79px;
+left: 0px;
+top: 40px;
+
+/* Main */
+background: #DB0000;
+
+
+/* Navigator */
+
+position: absolute;
+width: 633px;
+height: 19px;
+left: calc(50% - 633px/2 + 0.5px);
+top: 70px;
+
+
+
+/* 가정교회 */
+
+position: absolute;
+width: 98.25px;
+height: 19px;
+left: 514.88px;
+top: 70px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+
+/* 연합목장 */
+
+position: absolute;
+width: 98.25px;
+height: 19px;
+left: 625.76px;
+top: 70px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+
+/* 다음세대 */
+
+position: absolute;
+width: 98.25px;
+height: 19px;
+left: 736.64px;
+top: 70px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+
+/* 자료실 */
+
+position: absolute;
+width: 72.98px;
+height: 19px;
+left: 847.52px;
+top: 70px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+
+/* 예배영상 */
+
+position: absolute;
+width: 98.25px;
+height: 19px;
+left: 938.75px;
+top: 70px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+
+/* 교회안내 */
+
+position: absolute;
+width: 98.25px;
+height: 19px;
+left: 404px;
+top: 70px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+
+/* 행복한교회 로고-02 1 */
+
+position: absolute;
+width: 164px;
+height: 66px;
+left: 69px;
+top: 47px;
+
+background: url(행복한교회 로고-02);
+
+
+/* 행복한교회 로고-02 3 */
+
+position: absolute;
+width: 258px;
+height: 331px;
+left: 626px;
+top: 346px;
+
+
+
+/* Rectangle 4138 */
+
+position: absolute;
+width: 1680px;
+height: 40px;
+left: 0px;
+top: 0px;
+
+/* White */
+background: #FBFBFB;
+
+
+/* Frame 1 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 10px 30px;
+gap: 10px;
+
+position: absolute;
+width: 97px;
+height: 40px;
+left: 1154px;
+top: 0px;
+
+/* Sub1 */
+background: #870012;
+
+
+/* 로그인 */
+
+width: 37px;
+height: 17px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 17px;
+/* 상자 높이와 동일 */
+display: flex;
+align-items: center;
+
+/* White */
+color: #FBFBFB;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 2 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 10px 30px;
+gap: 10px;
+
+position: absolute;
+width: 109px;
+height: 40px;
+left: 1251px;
+top: 0px;
+
+/* B */
+background: #161616;
+
+
+/* 회원가입 */
+
+width: 49px;
+height: 17px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 17px;
+/* 상자 높이와 동일 */
+display: flex;
+align-items: center;
+
+/* White */
+color: #FBFBFB;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 3 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 29px;
+
+position: absolute;
+width: 240px;
+height: 18px;
+left: 206px;
+top: 12px;
+
+
+
+/* 교회정관 */
+
+width: 52px;
+height: 18px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 15px;
+line-height: 18px;
+/* 상자 높이와 동일 */
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* 가정교회사역원 */
+
+width: 91px;
+height: 18px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 15px;
+line-height: 18px;
+/* 상자 높이와 동일 */
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* 디모데 */
+
+width: 39px;
+height: 18px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 15px;
+line-height: 18px;
+/* 상자 높이와 동일 */
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Quick links */
+
+position: absolute;
+width: 157px;
+height: 30px;
+left: 80px;
+top: 958px;
+
+
+
+/* Quick Links */
+
+position: absolute;
+width: 137px;
+height: 30px;
+left: 100px;
+top: 958px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 24px;
+letter-spacing: -0.05em;
+
+/* B */
+color: #161616;
+
+
+
+/* Rectangle 22 */
+
+position: absolute;
+width: 5px;
+height: 24px;
+left: 80px;
+top: 958px;
+
+/* Main */
+background: #DB0000;
+
+
+/* 교회 정보 > */
+
+position: absolute;
+width: 69px;
+height: 18px;
+left: 89px;
+top: 12px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 800;
+font-size: 15px;
+line-height: 18px;
+/* 상자 높이와 동일 */
+
+color: #000000;
+
+
+
+/* Quick link buttons */
+
+position: absolute;
+width: 1276px;
+height: 338px;
+left: 82px;
+top: 1013px;
+
+
+
+/* Frame 4 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 46px 30px 46px 32px;
+gap: 43px;
+
+position: absolute;
+width: 301px;
+height: 157px;
+left: 0px;
+top: 0px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* 담임목사 설교 */
+
+width: 152px;
+height: 42px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 28px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 42px */
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* weui:arrow-outlined */
+
+width: 32px;
+height: 65px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.43%;
+right: 20.12%;
+top: 23%;
+bottom: 22.96%;
+
+background: #000000;
+transform: rotate(-180deg);
+
+
+/* Frame 7 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 46px 30px 46px 32px;
+gap: 68px;
+
+position: absolute;
+width: 301px;
+height: 157px;
+left: 325px;
+top: 0px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* 목회자 컬럼 */
+
+width: 128px;
+height: 42px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 28px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 42px */
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* weui:arrow-outlined */
+
+width: 32px;
+height: 65px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.43%;
+right: 20.12%;
+top: 23%;
+bottom: 22.96%;
+
+background: #000000;
+transform: rotate(-180deg);
+
+
+/* Frame 6 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 46px 29px 46px 32px;
+gap: 37px;
+
+position: absolute;
+width: 301px;
+height: 157px;
+left: 650px;
+top: 0px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* 가정교회, 목장 */
+
+width: 159px;
+height: 42px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 28px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 42px */
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* weui:arrow-outlined */
+
+width: 32px;
+height: 65px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.43%;
+right: 20.12%;
+top: 23%;
+bottom: 22.96%;
+
+background: #000000;
+transform: rotate(-180deg);
+
+
+/* Frame 5 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 46px 29px 46px 32px;
+gap: 51px;
+
+position: absolute;
+width: 301px;
+height: 157px;
+left: 0px;
+top: 181px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* 주일연합예배 */
+
+width: 146px;
+height: 42px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 28px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 42px */
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* weui:arrow-outlined */
+
+width: 32px;
+height: 65px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.43%;
+right: 20.12%;
+top: 23%;
+bottom: 22.96%;
+
+background: #000000;
+transform: rotate(-180deg);
+
+
+/* Frame 8 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 46px 29px 46px 32px;
+gap: 92px;
+isolation: isolate;
+
+position: absolute;
+width: 301px;
+height: 157px;
+left: 975px;
+top: 0px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* 삶공부, 간증 */
+
+width: 135px;
+height: 42px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 28px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 42px */
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+z-index: 1;
+
+
+/* weui:arrow-outlined */
+
+width: 32px;
+height: 65px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+z-index: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.43%;
+right: 20.12%;
+top: 23%;
+bottom: 22.96%;
+
+background: #000000;
+transform: rotate(-180deg);
+
+
+/* Frame 9 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 46px 29px 46px 32px;
+gap: 75px;
+
+position: absolute;
+width: 301px;
+height: 157px;
+left: 325px;
+top: 181px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* 수요기도회 */
+
+width: 121px;
+height: 42px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 28px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 42px */
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* weui:arrow-outlined */
+
+width: 32px;
+height: 65px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.43%;
+right: 20.12%;
+top: 23%;
+bottom: 22.96%;
+
+background: #000000;
+transform: rotate(-180deg);
+
+
+/* Frame 10 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 46px 29px 46px 32px;
+gap: 75px;
+
+position: absolute;
+width: 301px;
+height: 157px;
+left: 650px;
+top: 181px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* 새벽기도회 */
+
+width: 121px;
+height: 42px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 28px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 42px */
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* weui:arrow-outlined */
+
+width: 32px;
+height: 65px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.43%;
+right: 20.12%;
+top: 23%;
+bottom: 22.96%;
+
+background: #000000;
+transform: rotate(-180deg);
+
+
+/* Frame 11 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 46px 29px 46px 32px;
+gap: 129px;
+
+position: absolute;
+width: 301px;
+height: 157px;
+left: 975px;
+top: 181px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* 찬양대 */
+
+width: 73px;
+height: 42px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 28px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 42px */
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* weui:arrow-outlined */
+
+width: 32px;
+height: 65px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.43%;
+right: 20.12%;
+top: 23%;
+bottom: 22.96%;
+
+background: #000000;
+transform: rotate(-180deg);
+
+
+/* Frame 18 */
+
+position: absolute;
+width: 398px;
+height: 60px;
+left: 513px;
+top: 1945px;
+
+background: #D90000;
+
+
+/* 주보 및 공지 */
+
+position: absolute;
+width: 98px;
+height: 24px;
+left: 30px;
+top: 19px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 24px;
+letter-spacing: -0.05em;
+
+/* White */
+color: #FBFBFB;
+
+
+
+/* Component 42 */
+
+position: absolute;
+width: 60px;
+height: 60px;
+left: 338px;
+top: 0px;
+
+/* Sub1 */
+background: #870012;
+transform: rotate(90deg);
+
+
+/* More */
+
+position: absolute;
+visibility: hidden;
+width: 46px;
+height: 22px;
+left: 25.16px;
+top: 24px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 16px;
+line-height: 20px;
+
+color: #000000;
+
+transform: rotate(90deg);
+
+
+/* mdi:arrow-up */
+
+position: absolute;
+width: 27.69px;
+height: 25px;
+left: 15.66px;
+top: 17px;
+
+transform: rotate(-180deg);
+
+
+/* Vector */
+
+position: absolute;
+left: 17%;
+right: 17%;
+top: 16.67%;
+bottom: 17.33%;
+
+/* White */
+background: #FBFBFB;
+transform: rotate(-180deg);
+
+
+/* Frame 24 */
+
+position: absolute;
+width: 398px;
+height: 60px;
+left: 958px;
+top: 1945px;
+
+background: #D90000;
+
+
+/* 목장모임 나눔지 */
+
+position: absolute;
+width: 128px;
+height: 24px;
+left: 30px;
+top: 19px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 24px;
+letter-spacing: -0.05em;
+
+/* White */
+color: #FBFBFB;
+
+
+
+/* Component 42 */
+
+position: absolute;
+width: 60px;
+height: 60px;
+left: 338px;
+top: 0px;
+
+/* Sub1 */
+background: #870012;
+transform: rotate(90deg);
+
+
+/* More */
+
+position: absolute;
+visibility: hidden;
+width: 46px;
+height: 22px;
+left: 25.16px;
+top: 24px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 16px;
+line-height: 20px;
+
+color: #000000;
+
+transform: rotate(90deg);
+
+
+/* mdi:arrow-up */
+
+position: absolute;
+width: 27.69px;
+height: 25px;
+left: 15.66px;
+top: 17px;
+
+transform: rotate(-180deg);
+
+
+/* Vector */
+
+position: absolute;
+left: 17%;
+right: 17%;
+top: 16.67%;
+bottom: 17.33%;
+
+/* White */
+background: #FBFBFB;
+transform: rotate(-180deg);
+
+
+/* Rectangle 4142 */
+
+position: absolute;
+width: 1680px;
+height: 286px;
+left: 0px;
+top: 3960px;
+
+/* g5 */
+background: #2A2A2A;
+
+
+/* 행복한교회 로고-02 2 */
+
+position: absolute;
+width: 204px;
+height: 82px;
+left: 66px;
+top: 4060px;
+
+background: url(행복한교회 로고-02);
+
+
+/* Navigator */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 85px;
+height: 77px;
+left: calc(50% - 85px/2 - 311.5px);
+top: 4074px;
+
+
+
+/* 가정교회 */
+
+width: 85px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* 연합목장 */
+
+width: 85px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* 다음세대 */
+
+width: 85px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 22 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 77px;
+height: 77px;
+left: 467px;
+top: 4074px;
+
+
+
+/* 자료실 */
+
+width: 77px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 1;
+
+
+/* 예배영상 */
+
+width: 77px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 1;
+
+
+/* 교회안내 */
+
+width: 77px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+
+color: #FFFFFF;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 1;
+
+
+/* Vector */
+
+position: absolute;
+left: 74.44%;
+right: 23.68%;
+top: 94.94%;
+bottom: 4.64%;
+
+background: #E6E6E6;
+
+
+/* mingcute:instagram-fill */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 1037px;
+top: 4028px;
+
+
+
+/* Group */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 12.5%;
+bottom: 0.78%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 50.32%;
+right: 46.2%;
+top: 96.43%;
+bottom: 0.78%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 12.5%;
+bottom: 12.5%;
+
+background: #E6E6E6;
+
+
+/* 대한예수교 장로회(합동) 행복한교회 | 담임목사 손근석 대전 유성구 반석로 11번길 90-23 | 042)826-9191 개인정보취급방침  */
+
+position: absolute;
+width: 341px;
+height: 72px;
+left: 1042px;
+top: 4078px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 150%;
+/* 또는 24px */
+text-decoration-line: underline;
+
+/* g2 */
+color: #C0C0C0;
+
+
+
+/* ⓒ 2026 행복한교회. All Rights Reserved.  */
+
+position: absolute;
+width: 289px;
+height: 24px;
+left: 1042px;
+top: 4179px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 24px */
+
+/* g2 */
+color: #C0C0C0;
+
+
+
+/* mdi:youtube */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 783px;
+top: 3999px;
+
+
+
+/* Group 167 */
+
+position: absolute;
+width: 1680px;
+height: 553.07px;
+left: 0px;
+top: 178.93px;
+
+
+
+/* Rectangle 59 */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 4.21%;
+bottom: 82.76%;
+
+background: linear-gradient(180deg, rgba(217, 217, 217, 0) 3.81%, rgba(241, 241, 241, 0.634338) 51.9%, #FFFFFF 100%);
+
+
+/* ri:facebook-fill */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 1107px;
+top: 4028px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 29.17%;
+right: 27.08%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #E6E6E6;
+
+
+/* 우리 행복한교회는 대한예수교장로회 합동 측에 소속되어 있는 교회입니다. */
+
+position: absolute;
+width: 574px;
+height: 30px;
+left: 82px;
+top: 763px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 30px */
+
+/* B */
+color: #161616;
+
+
+
+/* 우리는 세상으로 부름 받은 하나님의 백성입니다. 또한 세상으로 보냄 받은 그리스도의 제자입니다. ‘나는 부르심을 받았다. 고로 나는 존재한다.’ 우리가 ‘생명’ 이라는 말을 쓰는데 이 단어는 삶으로 부르심을 받았기에 살고 있다는 뜻을 그 속에 담고 있다고 합니다. 만약 생명을 가지고 산다는 것이 이렇게 누군가에 의해서 부름을 받았기 때문에 가능한 것이라면, 우리들은 그 부름을 들을 필요가 있습니다. */
+
+position: absolute;
+width: 930px;
+height: 69px;
+left: 82px;
+top: 803px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 15px;
+line-height: 150%;
+/* 또는 22px */
+
+/* B */
+color: #161616;
+
+
+
+/* Frame 23 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 6px 14px;
+gap: 22px;
+
+position: absolute;
+width: 133px;
+height: 35px;
+left: 1154px;
+top: 831px;
+
+/* Main */
+background: #DB0000;
+border-radius: 25px;
+
+
+/* 더 알아보기 */
+
+width: 69px;
+height: 23px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 15px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 22px */
+
+/* White */
+color: #FBFBFB;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+width: 15px;
+height: 14px;
+
+/* White */
+background: #FBFBFB;
+transform: rotate(90deg);
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* 영혼구원하여 제자삼는 행복한 교회 */
+
+position: absolute;
+width: 478px;
+height: 130px;
+left: calc(50% - 478px/2 - 401px);
+top: 537px;
+
+font-family: 'NanumSquareOTF_ac';
+font-style: normal;
+font-weight: 800;
+font-size: 48px;
+line-height: 65px;
+/* 또는 135% */
+letter-spacing: 0.11em;
+
+/* Main */
+color: #DB0000;
+
+
+
+/* 감사 / 용납 / 기도 */
+
+position: absolute;
+width: 143px;
+height: 22px;
+left: calc(50% - 143px/2 - 566.5px);
+top: 500px;
+
+font-family: 'NanumSquareOTF_ac';
+font-style: normal;
+font-weight: 800;
+font-size: 20px;
+line-height: 22px;
+text-align: center;
+
+/* Sub1 */
+color: #870012;
+
+
+
+/* Ellipse 4 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 31px;
+height: 31px;
+left: 204px;
+top: 3693px;
+
+/* Main */
+border: 7.65432px solid #DB0000;
+
+
+/* pray */
+
+position: absolute;
+width: 288.39px;
+height: 230.98px;
+left: 604px;
+top: 3674px;
+
+
+
+/* Group 19 */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+backdrop-filter: blur(10px);
+/* 참고: 배경 필터는 최소한의 브라우저만 지원합니다 */
+
+
+/* Rectangle 25 */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #D90000;
+
+
+/* 선교지 기도 */
+
+position: absolute;
+left: 9.4%;
+right: 51.76%;
+top: 9.19%;
+bottom: 78.25%;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 24px;
+line-height: 29px;
+letter-spacing: -0.05em;
+
+color: #FFFFFF;
+
+
+
+/* mdi:arrow-up */
+
+position: absolute;
+left: 77.67%;
+right: 5.68%;
+top: 74.47%;
+bottom: 5.19%;
+
+transform: rotate(90deg);
+
+
+/* Vector */
+
+position: absolute;
+left: 16.32%;
+right: 17.68%;
+top: 17.36%;
+bottom: 16.64%;
+
+background: #FFFFFF;
+transform: rotate(90deg);
+
+
+/* ceminar */
+
+position: absolute;
+width: 287.59px;
+height: 230.98px;
+left: 904.8px;
+top: 3674px;
+
+
+
+/* Group 20 */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+backdrop-filter: blur(10px);
+/* 참고: 배경 필터는 최소한의 브라우저만 지원합니다 */
+
+
+/* Rectangle 26 */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #7B0000;
+
+
+/* 세미나 안내 */
+
+position: absolute;
+left: 9.46%;
+right: 51.6%;
+top: 9.09%;
+bottom: 78.35%;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 24px;
+line-height: 29px;
+letter-spacing: -0.05em;
+
+color: #FFFFFF;
+
+
+
+/* mdi:arrow-up */
+
+position: absolute;
+left: 78.65%;
+right: 4.66%;
+top: 74.47%;
+bottom: 5.19%;
+
+transform: rotate(90deg);
+
+
+/* Vector */
+
+position: absolute;
+left: 16.32%;
+right: 17.68%;
+top: 17.36%;
+bottom: 16.64%;
+
+background: #FFFFFF;
+transform: rotate(90deg);
+
+
+/* 선교지 기도 및 평신도 세미나 일정 */
+
+position: absolute;
+width: 236px;
+height: 96px;
+left: 257px;
+top: 3685px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 32px;
+line-height: 150%;
+/* 또는 48px */
+
+/* B */
+color: #161616;
+
+
+
+/* Calendar op2 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 13px;
+
+position: absolute;
+width: 305px;
+height: 95px;
+left: 100px;
+top: 1945px;
+
+
+
+/* 4월 1일 / 일일특새 및 공동체 금식 5:30am */
+
+width: 305px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+letter-spacing: -0.05em;
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* 4월 3일 / 고난일 성찬예배 8:00pm */
+
+width: 305px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 19px;
+/* 상자 높이와 동일 */
+letter-spacing: -0.05em;
+
+/* B */
+color: #161616;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 27 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 4px 14px 4px 0px;
+gap: 6px;
+
+width: 73px;
+height: 31px;
+
+border-radius: 2px;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* 더보기 */
+
+width: 39px;
+height: 23px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 700;
+font-size: 15px;
+line-height: 150%;
+/* 상자 높이와 동일 또는 22px */
+
+/* Main */
+color: #DB0000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+width: 15px;
+height: 14px;
+
+/* Main */
+background: #DB0000;
+transform: rotate(90deg);
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* New posts */
+
+position: absolute;
+width: 119px;
+height: 24px;
+left: 513px;
+top: 1891px;
+
+
+
+/* New Posts */
+
+position: absolute;
+width: 103px;
+height: 24px;
+left: 529px;
+top: 1891px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 24px;
+letter-spacing: -0.05em;
+
+/* B */
+color: #161616;
+
+
+
+/* Rectangle 22 */
+
+position: absolute;
+width: 4px;
+height: 24px;
+left: 513px;
+top: 1891px;
+
+/* Main */
+background: #DB0000;
+
+
+/* Quick links */
+
+position: absolute;
+width: 104px;
+height: 24px;
+left: 82px;
+top: 1891px;
+
+
+
+/* Calendar */
+
+position: absolute;
+width: 88px;
+height: 24px;
+left: 98px;
+top: 1891px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 24px;
+letter-spacing: -0.05em;
+
+/* B */
+color: #161616;
+
+
+
+/* Rectangle 22 */
+
+position: absolute;
+width: 4px;
+height: 24px;
+left: 82px;
+top: 1891px;
+
+/* Main */
+background: #DB0000;
+
+
+/* News */
+
+position: absolute;
+width: 1278px;
+height: 508px;
+left: 79px;
+top: 2166px;
+
+
+
+/* Mask group */
+
+position: absolute;
+left: 0.23%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* Rectangle 4147 */
+
+position: absolute;
+left: 0.23%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #D9D9D9;
+
+
+/* 스크린샷 2026-04-12 오후 10.23.21 1 */
+
+position: absolute;
+height: 954px;
+left: 0.23%;
+right: -12.21%;
+top: -193px;
+
+background: url(스크린샷 2026-04-12 오후 10.23.21.png);
+
+
+/* Component 108/Variant12 */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* Group 165 */
+
+position: absolute;
+width: 408px;
+height: 506.38px;
+left: 3px;
+top: 0px;
+
+
+
+/* Group 159 */
+
+position: absolute;
+left: 0.23%;
+right: 67.84%;
+top: 0%;
+bottom: 0.32%;
+
+
+
+/* Rectangle 25 */
+
+position: absolute;
+left: 0.23%;
+right: 67.84%;
+top: 0%;
+bottom: 0.32%;
+
+background: rgba(255, 255, 255, 0.03);
+backdrop-filter: blur(16px);
+/* 참고: 배경 필터는 최소한의 브라우저만 지원합니다 */
+transform: rotate(180deg);
+
+
+/* Rectangle 72 */
+
+position: absolute;
+left: 0.23%;
+right: 67.84%;
+top: 0%;
+bottom: 0.32%;
+
+background: linear-gradient(96.84deg, rgba(71, 0, 3, 0.5) 27.33%, rgba(234, 234, 234, 0) 124.71%);
+mix-blend-mode: multiply;
+
+
+/* 고난일 성찬예배 */
+
+position: absolute;
+left: 6.28%;
+right: 81.12%;
+top: 23.03%;
+bottom: 69.09%;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 400;
+font-size: 24px;
+line-height: 40px;
+/* 상자 높이와 동일 또는 167% */
+
+color: #FFFFFF;
+
+
+
+/* 2026.4.3 - 8pm 3층 본당 */
+
+position: absolute;
+left: 6.28%;
+right: 81.67%;
+top: 53.54%;
+bottom: 37.01%;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 24px;
+
+color: #FFFFFF;
+
+
+
+/* Group 160 */
+
+position: absolute;
+left: 5.57%;
+right: 88.31%;
+top: 11.61%;
+bottom: 82.27%;
+
+
+
+/* News */
+
+position: absolute;
+left: 5.57%;
+right: 88.31%;
+top: 11.61%;
+bottom: 82.27%;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 20px;
+text-align: right;
+
+color: #FFFFFF;
+
+
+
+/* Rectangle 36 */
+
+position: absolute;
+left: 6.47%;
+right: 93.14%;
+top: 12.11%;
+bottom: 84.93%;
+
+background: #FFFFFF;
+transform: matrix(1, 0, 0, 1, 0, 0);
+
+
+/* Vector */
+
+position: absolute;
+left: 6.37%;
+right: 91.38%;
+top: 84.66%;
+bottom: 10.26%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 10.15%;
+top: 0%;
+bottom: -11.3%;
+
+background: #FFFFFF;
+transform: rotate(90deg);
+
+
+/* Vector */
+
+position: absolute;
+left: 6.39%;
+right: 91.39%;
+top: 75.2%;
+bottom: 19.77%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 10.29%;
+top: 0%;
+bottom: -11.13%;
+
+background: #FFFFFF;
+transform: matrix(0, -1, 1, 0, 0, 0);
+
+
+/* 교회 안내 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 89px 126px;
+gap: 80px;
+isolation: isolate;
+
+position: absolute;
+width: 1680px;
+height: 340px;
+left: -2px;
+top: 1475px;
+
+
+
+/* Group 22 */
+
+position: absolute;
+width: 1680px;
+height: 340px;
+left: 0px;
+top: 0px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+z-index: 0;
+
+
+/* Mask group */
+
+position: absolute;
+width: 1680px;
+height: 340px;
+left: 0px;
+top: 0px;
+
+
+
+/* Rectangle 28 */
+
+position: absolute;
+width: 1680px;
+height: 340px;
+left: 0px;
+top: 0px;
+
+background: #D9D9D9;
+
+
+/* Vector 4 */
+
+position: absolute;
+width: 2387.25px;
+height: 1332.08px;
+left: -172.12px;
+top: -454.78px;
+
+border: 31px solid #FFE1E6;
+
+
+/* Rectangle 23 */
+
+position: absolute;
+width: 1680px;
+height: 340px;
+left: 0px;
+top: 0px;
+
+background: rgba(255, 238, 240, 0.3);
+backdrop-filter: blur(20px);
+/* 참고: 배경 필터는 최소한의 브라우저만 지원합니다 */
+
+
+/* 행복한교회에 오신 여러분을 진심으로 환영합니다. */
+
+width: 363px;
+height: 84px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 500;
+font-size: 32px;
+line-height: 130%;
+/* 또는 42px */
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+z-index: 1;
+
+
+/* Frame 16 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 45px;
+
+width: 703px;
+height: 114px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+z-index: 2;
+
+
+/* Frame 12 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 11px;
+isolation: isolate;
+
+width: 105px;
+height: 114px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Ellipse 17 */
+
+box-sizing: border-box;
+
+width: 80px;
+height: 80px;
+
+border: 1px solid #000000;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+z-index: 0;
+
+
+/* 예배 안내 */
+
+width: 105px;
+height: 23px;
+
+/* sub */
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 19px;
+text-align: center;
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+z-index: 1;
+
+
+/* mdi:cross */
+
+position: absolute;
+left: 29.52%;
+right: 29.52%;
+top: 14.04%;
+bottom: 44.74%;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+z-index: 2;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Frame 13 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 11px;
+isolation: isolate;
+
+width: 104px;
+height: 114px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Ellipse 18 */
+
+box-sizing: border-box;
+
+width: 80px;
+height: 80px;
+
+border: 1px solid #000000;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+z-index: 0;
+
+
+/* 등록 안내 */
+
+width: 104px;
+height: 23px;
+
+/* sub */
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 19px;
+text-align: center;
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+z-index: 1;
+
+
+/* lsicon:user-new-filled */
+
+position: absolute;
+left: 29.81%;
+right: 28.85%;
+top: 22.3%;
+bottom: 46.76%;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+z-index: 2;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.93%;
+right: 20.93%;
+top: 4.47%;
+bottom: 21.81%;
+
+background: #000000;
+
+
+/* Frame 14 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 11px;
+isolation: isolate;
+
+width: 104px;
+height: 114px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Ellipse 19 */
+
+box-sizing: border-box;
+
+width: 80px;
+height: 80px;
+
+border: 1px solid #000000;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+z-index: 0;
+
+
+/* 오시는 길 */
+
+width: 104px;
+height: 23px;
+
+/* sub */
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 19px;
+text-align: center;
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+z-index: 1;
+
+
+/* mdi:location */
+
+position: absolute;
+left: 25.96%;
+right: 26.92%;
+top: 19.3%;
+bottom: 45.61%;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+z-index: 2;
+
+
+/* Vector */
+
+position: absolute;
+left: 25.58%;
+right: 25.58%;
+top: 7.3%;
+bottom: 7.63%;
+
+background: #000000;
+
+
+/* Frame 16 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 11px;
+isolation: isolate;
+
+width: 105px;
+height: 114px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Ellipse 20 */
+
+box-sizing: border-box;
+
+width: 80px;
+height: 80px;
+
+border: 1px solid #000000;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+z-index: 0;
+
+
+/* 시설 안내 */
+
+width: 105px;
+height: 23px;
+
+/* sub */
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 19px;
+text-align: center;
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+z-index: 1;
+
+
+/* rivet-icons:building-solid */
+
+position: absolute;
+left: 29.52%;
+right: 29.52%;
+top: 20.55%;
+bottom: 48.52%;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+z-index: 2;
+
+
+/* Vector */
+
+position: absolute;
+left: 18.6%;
+right: 18.6%;
+top: 4.47%;
+bottom: 4.79%;
+
+background: #000000;
+
+
+/* Frame 15 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 11px;
+isolation: isolate;
+
+width: 105px;
+height: 114px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* Ellipse 20 */
+
+box-sizing: border-box;
+
+width: 80px;
+height: 80px;
+
+border: 1px solid #000000;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+z-index: 0;
+
+
+/* 온라인예배 */
+
+width: 105px;
+height: 23px;
+
+/* sub */
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 19px;
+text-align: center;
+
+color: #000000;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+z-index: 1;
+
+
+/* material-symbols-light:live-tv-sharp */
+
+position: absolute;
+left: 29.52%;
+right: 29.52%;
+top: 22.3%;
+bottom: 46.76%;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+z-index: 2;
+
+
+/* Vector */
+
+position: absolute;
+left: 16.28%;
+right: 16.28%;
+top: 12.97%;
+bottom: 18.97%;
+
+background: #000000;
+
+
+/* Rectangle 24 */
+
+position: absolute;
+width: 1441px;
+height: 526px;
+left: 0px;
+top: 2779px;
+
+/* sub3 */
+background: #EEE5DC;
+
+
+/* Gallery */
+
+position: absolute;
+width: 121px;
+height: 44px;
+left: 79px;
+top: 2824px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 36px;
+line-height: 44px;
+/* 상자 높이와 동일 */
+letter-spacing: -0.05em;
+
+/* Main */
+color: #DB0000;
+

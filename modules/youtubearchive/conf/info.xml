@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module version="0.2">
+    <title xml:lang="ko">유튜브 아카이브</title>
+    <title xml:lang="en">YouTube Archive</title>
+
+    <description xml:lang="ko">유튜브 영상 아카이브 모듈</description>
+    <description xml:lang="en">YouTube Archive Module</description>
+
+    <version>1.0.3</version>
+    <date>2026-03-31</date>
+
+    <author email_address="noreply@inhappy.org" link="https://www.inhappy.org">
+        <name xml:lang="ko">Inhappy Media</name>
+        <name xml:lang="en">Inhappy Media</name>
+    </author>
+
+    <default_index_act>dispYoutubearchiveIndex</default_index_act>
+
+    <!-- 🔥 이게 핵심 -->
+    <menu>
+        <menu name="youtubearchive" type="module">
+            <title xml:lang="ko">유튜브 아카이브</title>
+            <title xml:lang="en">YouTube Archive</title>
+            <act>dispYoutubearchiveIndex</act>
+        </menu>
+    </menu>
+	<actions>
+		<action name="dispYoutubearchiveIndex" type="view" />
+		<action name="dispYoutubearchiveAdminConfig" type="view" />
+		<action name="procYoutubearchiveAdminInsertConfig" type="controller" />
+		<action name="procYoutubearchiveAdminRefreshVideos" type="controller" />
+		<action name="procYoutubearchiveInsert" type="controller" />
+	</actions>
+</module>

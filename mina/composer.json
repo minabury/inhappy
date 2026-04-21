@@ -1,0 +1,6 @@
+{
+    "require": {
+        "google/apiclient": "2.16",
+        "textalk/websocket": "^1.6"
+    }
+}

@@ -1,0 +1,202 @@
+<!-- D:\htdocs\modules\youtubearchive\tpl\config.html //-->
+<include target="header.html" />
+
+<form id="configForm" action="./" method="post" class="x_form-horizontal">
+    <input type="hidden" name="module" value="admin" />
+    <input type="hidden" name="act" value="procYoutubearchiveAdminInsertConfig" />
+    <input type="hidden" name="success_return_url" value="{getRequestUriByServerEnviroment()}" />
+
+    <section class="section">
+        <div class="x_control-group">
+            <label class="x_control-label">YouTube API Key</label>
+            <div class="x_controls">
+                <input type="text" name="api_key" value="{$config->api_key}" class="x_form-control" />
+                <p class="x_help-block">{$lang->about_yta_api_key}</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">검색어</label>
+            <div class="x_controls">
+                <input type="text" name="target_keyword" value="{$config->target_keyword}" class="x_form-control" />
+                <p class="x_help-block">{$lang->about_yta_target_keyword}</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">검색 최대 건수</label>
+            <div class="x_controls">
+                <input type="number" name="max_results" value="{$config->max_results}" class="x_form-control" />
+                <p class="x_help-block">{$lang->about_yta_max_results}</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">페이지당 영상 수</label>
+            <div class="x_controls">
+                <input type="number" name="items_per_page" value="{$config->items_per_page}" class="x_form-control" />
+                <p class="x_help-block">{$lang->about_yta_items_per_page}</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">자동 갱신 시작</label>
+            <div class="x_controls">
+                <input type="text" name="refresh_start" value="{$config->refresh_start}" class="x_form-control"
+                    placeholder="05:00" />
+                <p class="x_help-block">{$lang->about_yta_refresh_start}</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">자동 갱신 종료</label>
+            <div class="x_controls">
+                <input type="text" name="refresh_end" value="{$config->refresh_end}" class="x_form-control"
+                    placeholder="11:00" />
+                <p class="x_help-block">{$lang->about_yta_refresh_end}</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">평일만 자동 갱신</label>
+            <div class="x_controls">
+                <select name="weekday_only" class="x_form-control">
+                    <option value="Y" selected="selected"|cond="$config->weekday_only=='Y'">예</option>
+                    <option value="N" selected="selected"|cond="$config->weekday_only!='Y'">아니오</option>
+                </select>
+                <p class="x_help-block">{$lang->about_yta_weekday_only}</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">채널 URL</label>
+            <div class="x_controls">
+                <input type="text" name="channel_url" value="{$config->channel_url}" class="x_form-control" />
+                <p class="x_help-block">{$lang->about_yta_channel_url}</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">제목 필터 1</label>
+            <div class="x_controls">
+                <input type="text" name="title_filter_1" value="{$config->title_filter_1}" class="x_form-control" />
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">제목 필터 2</label>
+            <div class="x_controls">
+                <input type="text" name="title_filter_2" value="{$config->title_filter_2}" class="x_form-control" />
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">제목 필터 3</label>
+            <div class="x_controls">
+                <input type="text" name="title_filter_3" value="{$config->title_filter_3}" class="x_form-control" />
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">LIVE 키워드</label>
+            <div class="x_controls">
+                <input type="text" name="include_live_keyword" value="{$config->include_live_keyword}"
+                    class="x_form-control" />
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">최소 일치 점수</label>
+            <div class="x_controls">
+                <select name="min_match_score" class="x_form-control">
+                    <option value="1" selected="selected"|cond="$config->min_match_score==1">1개 이상 일치</option>
+                    <option value="2" selected="selected"|cond="$config->min_match_score==2">2개 이상 일치</option>
+                    <option value="3" selected="selected"|cond="$config->min_match_score==3">3개 모두 일치</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">허용 채널 ID</label>
+            <div class="x_controls">
+                <textarea name="allowed_channel_ids" class="x_form-control"
+                    rows="4">{$config->allowed_channel_ids}</textarea>
+                <p>콤마 또는 줄바꿈으로 여러 개 입력</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">최근 N일만 수집</label>
+            <div class="x_controls">
+                <input type="number" name="days_limit" value="{$config->days_limit}" class="x_form-control" />
+                <p>0이면 제한 없음</p>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">Shorts 제외</label>
+            <div class="x_controls">
+                <select name="exclude_shorts" class="x_form-control">
+                    <option value="N" selected="selected"|cond="$config->exclude_shorts!='Y'">아니오</option>
+                    <option value="Y" selected="selected"|cond="$config->exclude_shorts=='Y'">예</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">콘텐츠 모드</label>
+            <div class="x_controls">
+                <select name="content_mode" class="x_form-control">
+                    <option value="all" selected="selected" |cond="$config->content_mode=='all'">전체</option>
+                    <option value="live_only" selected="selected"|cond="$config->content_mode=='live_only'">LIVE만
+                    </option>
+                    <option value="vod_only" selected="selected"|cond="$config->content_mode=='vod_only'">VOD만</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="x_control-group">
+            <label class="x_control-label">디버그 로그</label>
+            <div class="x_controls">
+                <select name="debug_mode" class="x_form-control">
+                    <option value="Y" selected="selected"|cond="$config->debug_mode=='Y'">사용</option>
+                    <option value="N" selected="selected"|cond="$config->debug_mode!='Y'">사용 안함</option>
+                </select>
+            </div>
+        </div>
+
+    </section>
+    <div class="btn-area">
+        <button type="submit" class="x_btn">저장</button>
+    </div>
+
+
+</form>
+
+<div class="btn-area" style="margin-top:8px;">
+    <input type="hidden" name="module" value="admin" />
+    <input type="hidden" name="act" value="procYoutubearchiveAdminRefreshVideos" />
+    <input type="hidden" name="success_return_url" value="{getRequestUriByServerEnviroment()}" />
+    <button type="button" class="x_btn" style="margin-top:8px;width:120px;" onclick="runRefreshAfterSave()"> 영상 가져오기
+    </button>
+</div>
+
+<script>
+    function runRefreshAfterSave() {
+        if (!confirm('설정을 먼저 저장한 후 영상 가져오기를 실행합니다.\n계속 진행하시겠습니까?')) {
+            return;
+        }
+
+        // config 저장용 hidden 추가
+        var form = document.getElementById('configForm');
+
+        // 저장 후 redirect 시 refresh 실행하도록 flag 전달
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'after_save_refresh';
+        input.value = 'Y';
+        form.appendChild(input);
+
+        form.submit();
+    }
+</script>

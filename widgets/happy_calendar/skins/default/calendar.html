@@ -1,0 +1,1221 @@
+<!-- widgets/happy_calendar/skins/default/calendar.html -->
+
+<!-- SweetAlert2: 로컬 있으면 로컬, 없으면 CDN -->
+<script src="/common/js/sweetalert2@11.js"></script>
+<script>
+if (typeof Swal === 'undefined') {
+  document.write('<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"><\/script>');
+}
+</script>
+
+<!-- jQuery easing -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+<block cond="$widget_title">
+{@$page_back_color = "background-color: rgba(5,55,155, 0.5);";}
+</block>
+
+<style>
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 45 920;
+	font-style: normal;
+	font-display: swap;
+	src: url('/fonts/Pretendard/variable/woff2/PretendardVariable.woff2') format('woff2-variations');
+}
+
+
+
+/* 위젯 컨테이너 */
+#happy_calendar_container{
+  {$page_back_color}
+  height:auto;
+  overflow-y:auto;
+  padding:2px;
+  border-radius:0 !important;
+  align-items:center;
+  justify-content:center;
+  min-width:300px;
+  max-width:100%;
+  font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+}
+
+/* 기본 레이아웃 */
+.hc-layout-flex{
+  display:grid;
+  gap:4px;
+  align-items:start;
+  width:100%;
+}
+
+.hc-layout-flex.has-side{
+  grid-template-columns:55% 22% 22%;
+}
+
+.hc-layout-flex.no-side{
+  grid-template-columns:100%;
+}
+
+.hc-calendar-pane{
+  min-width:0;
+  width:100%;
+}
+
+.hc-side-wrap{
+  display:contents;
+}
+
+.hc-side-pane{
+  min-width:0;
+  width:100%;
+}
+
+.hc-side-block{
+  border:1.5px solid rgba(155,155,255,0.3);
+  background:rgba(255,255,255,0.82);
+  padding-left:5px;
+  box-sizing:border-box;
+  width:100%;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  border-radius:2px;
+}
+
+.hc-side-title{
+  font-size:17px;
+  font-weight:800;
+  height: 40px;
+  margin-bottom:5px;
+  margin-left:-5px;
+  padding-top: 10px;
+  flex:0 0 auto;
+  text-align: center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  background:rgba(15,55,95,0.6);
+  border-bottom:1px solid rgba(20,90,90, 0.2);  
+  border-radius:0.01px;
+  font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+}
+.hc-side-title> a{color:#fff;}
+.hc-side-title> a:hover{color:#dd0;}
+
+.hc-side-list{
+  flex:1 1 auto;
+  overflow-y:auto;
+  overflow-x:hidden;
+  min-height:0;
+}
+
+.hc-side-item{
+  padding:5px 0;
+  height: 25px;
+  border-bottom:1px dotted rgba(100,100,100,0.3);
+  line-height:1;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:nowrap;
+  overflow:hidden;
+  font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+}
+
+.hc-side-item:last-child{
+  border-bottom:0;
+}
+
+.hc-side-date{
+  display:inline-block;
+  min-width:44px;
+  flex:0 0 44px;
+  font-size:11px;
+  font-weight:700;
+  color:#567;
+  white-space:nowrap;
+}
+
+.hc-side-text{
+  flex:1 1 auto;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align: left !important;
+  word-break:normal !important;
+  overflow-wrap:normal !important;
+  font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+}
+
+.hc-side-item.memorial .hc-side-text{
+  color:#55f;
+  font-size:12px;
+  font-weight:600;
+}
+
+.hc-side-item.memo .hc-side-text{
+  color:#d33;
+  font-size:12px;
+  font-weight:600;
+}
+
+.hc-side-item.event .hc-side-text{
+  color:#222;
+  font-size:13px;
+}
+
+.hc-side-item.auto .hc-side-text{
+  color:#2f6b2f;
+  font-size:13px;
+  font-weight:700;
+}
+
+.hc-side-empty{
+  color:#888;
+  font-size:12px;
+  padding:6px 0;
+}
+
+/* 달력 */
+.calendar-table{
+  width:100%;
+  border:1.5px solid rgba(155,155,255,0.3);
+  border-collapse:collapse;
+  table-layout:fixed;
+  border-radius:0.3px;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.87)),
+    url('/image/church_landscape_900_sch1.jpg');
+  background-position:right bottom;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+
+.calendar-table th{
+  border:1.2px solid rgba(148,124,165,0.2);
+  padding:8px;
+  font-size:15px;
+  background-color:#b4e4e4;
+}
+
+.calendar-table td{
+  border:1.2px solid rgba(148,124,165,0.2);
+  padding:2px;
+  font-size:13px;
+  line-height:1.0;
+}
+
+/* 날짜 셀 */
+.cal_cell{
+  height:50px;
+  vertical-align:top;
+  overflow-y:auto;
+  margin:3px;
+  padding:1px;
+  position:relative;
+  overflow:hidden;
+}
+
+.cal_cell:hover{
+  background-color:rgba(248,244,205,0.3);
+}
+
+.day-num{font-weight:bold;font-size:1.2em;}
+.sun{color:red;}
+.sat{color:blue;}
+
+/* 공휴일/대체휴일 */
+.day-num.holiday-day{
+  color:#d60000 !important;
+  font-weight:700;
+}
+
+/* 일요일 */
+.sun{color:#d60000;}
+.sun .day-num{
+  color:#d60000 !important;
+}
+
+/* 토요일 */
+.sat{color:#0066ff;}
+.sat .day-num{
+  color:#0066ff;
+}
+
+/* 공휴일 */
+.day-num.holiday-day,
+.sun .day-num.holiday-day,
+.sat .day-num.holiday-day{
+  color:#d60000 !important;
+  font-weight:700;
+}
+
+/* 음력 표시 */
+.lunar-badge{
+  display:inline-block;
+  margin-left:4px;
+  font-size:9px;
+  color:#999;
+  vertical-align:baseline;
+}
+
+/* [+] 버튼 */
+.add-btn{float:right;cursor:pointer;display:none;}
+.cal_cell:hover .add-btn{display:inline;}
+
+/* 이벤트 기본 */
+.event-item{
+  height:auto;
+  font-size:13px;
+  font-weight:470;
+  background:rgba(238,254,255,0.1);
+  margin:1px 0;
+  padding:3px 3px;
+  border-radius:1px;
+  cursor:pointer;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+  line-height:1.2;
+  border:0.7px dotted rgba(98,84,255,0.2);
+  box-sizing:border-box;
+  width:99%;
+  transition:background 0.2s ease, border-color 0.2s ease;
+}
+
+.event-item:hover{
+  background:rgba(180,230,255,1.0);
+  border-color:rgba(100,180,255,0.9);
+}
+
+/* memorial */
+.event-item.memorial{
+  height:auto;
+  color:#55f !important;
+  background:rgba(255,255,255,0);
+  border:0 solid rgba(208,224,255,0.7);
+  font-size:11px;
+  font-weight:550;
+  cursor:default;
+}
+
+/* memo */
+.event-item.memo{
+  height:18px;
+  color:#d66 !important;
+  border:0 solid rgba(208,224,255,0.7);
+  font-size:11px;
+  font-weight:550;
+  cursor:default;
+  background:rgba(255,255,255,0);
+}
+
+/* 일반 이벤트 */
+.event-item.event{
+  height:auto;
+  display:block !important;
+}
+
+/* auto */
+.event-item.auto{
+  background:rgba(232,245,233,0.6);
+}
+
+.event-item.auto:hover{
+  background:rgba(180,230,185,0.85);
+  border-color:rgba(100,200,110,0.9);
+}
+
+/* 오늘 */
+.cal_cell.today{
+  background-color:#fffacd !important;
+  border:2px solid #eec999;
+  box-shadow:0 0 8px rgba(255,165,0,0.4);
+}
+
+.cal_cell.today .day-num{
+  color:#02a9ee;
+  font-weight:bold;
+  font-size:1.1em;
+  background:rgba(255,255,255,0.7);
+  padding:2px 6px;
+  border-radius:50%;
+  display:inline-block;
+}
+
+/* 셀 안 이벤트 세로 쌓기 */
+.cal_cell .event-item{
+  display:block !important;
+  position:relative;
+  clear:both;
+  width:100%;
+  margin:2px 0;
+  padding:2px 6px;
+  box-sizing:border-box;
+  line-height:1.25;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.cal_cell a.event-item{
+  display:block !important;
+}
+
+/* 헤더 버튼 */
+.happycal-btn{
+  display:inline-block;
+  padding:2px 2px;
+  margin-left:4px;
+  font-size:12px;
+  border:1px solid #ccc;
+  border-radius:3px;
+  background:#e8f8e8;
+  cursor:pointer;
+  font-weight:900;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);
+}
+
+.happycal-btn:hover{background:#eee;}
+.happycal-btn:active{background:#e0e0e0;}
+
+.cal_cell.holiday-cell .day-num{color:#d00 !important;}
+
+.event-item.holiday-top{
+  position:sticky;
+  top:0;
+  z-index:5;
+  border-color:rgba(255,120,120,0.55);
+  background:rgba(255,255,255,0);
+}
+
+/* 연/월 셀렉트 */
+#hc-jump-year,#hc-jump-month{
+  font-size:16px;
+  padding:6px 8px;
+  width:100%;
+  box-sizing:border-box;
+}
+
+.swal2-icon{display:none !important;}
+
+.hc-event-popup-wrap{
+  text-align:center;
+}
+
+.hc-event-popup-content{
+  min-height:22px;
+  line-height:1.5;
+  word-break:break-word;
+}
+
+.hc-event-popup-meta{
+  margin-top:12px;
+  text-align:right;
+  font-size:10px;
+  color:gray;
+  line-height:1.4;
+}
+
+/* 1100 ~ 861 포함: no-side만 1열 변경 */
+@media (max-width:1100px){
+  .hc-layout-flex.no-side{
+    grid-template-columns:1fr;
+  }
+}
+
+/* 860 ~ 481: 달력 1줄 + 아래 이전달|다음달 2칸 + 동일 높이 + 내부스크롤 */
+@media (max-width:860px){
+  .hc-layout-flex.has-side{
+    grid-template-columns:1fr;
+  }
+
+  .hc-side-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4px;
+    width:100%;
+    align-items:stretch;
+  }
+
+  .hc-side-pane{
+    width:100%;
+    min-width:0;
+    display:flex;
+  }
+
+  .hc-side-block{
+    width:100%;
+    height:360px !important;
+    min-height:360px;
+    max-height:360px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+
+  .hc-side-list{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+  }
+}
+
+/* 768 이하 달력 셀 폰트 축소 */
+@media (max-width:768px){
+  .calendar-table td:not(:first-child) .event-item{
+    font-size:10px;
+    padding:3px 4px;
+    margin:2px 0;
+    margin-left:0;
+    margin-right:0;
+    word-break:break-all;
+    width:100%;
+  }
+}
+
+/* 480 이하: 세로 1칸씩 */
+@media (max-width:480px){
+  .swal2-popup{width:88vh !important;}
+
+  .calendar-table td:not(:first-child) .event-item{
+    font-size:10px;
+    padding:3px 3px;
+    line-height:1.1;
+    word-break:break-all;
+  }
+
+  .day-num{font-size:1em;}
+
+  .hc-layout-flex,
+  .hc-layout-flex.has-side,
+  .hc-layout-flex.no-side{
+    grid-template-columns:1fr;
+  }
+
+  .hc-side-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:4px;
+    width:100%;
+  }
+
+  .hc-side-pane{
+    display:block;
+  }
+
+  .hc-side-block{
+    height:auto !important;
+    min-height:0;
+    max-height:none;
+  }
+
+  .hc-side-list{
+    overflow:visible;
+  }
+}
+</style>
+
+<style>
+/* SweetAlert2 모바일 최적화 */
+@media (max-width:768px){
+  .swal2-popup{
+    width:min(88vh, 400px) !important;
+    max-height:88vh !important;
+    padding:10px !important;
+    border-radius:0 !important;
+    box-sizing:border-box !important;
+  }
+  .swal2-title{
+    font-size:19px !important;
+    line-height:1.2 !important;
+    margin:0 0 10px 0 !important;
+  }
+  .swal2-html-container{
+    margin:0 !important;
+    max-height:50vh !important;
+    overflow-y:auto !important;
+    padding:0 !important;
+  }
+  .swal2-input,.swal2-textarea{
+    width:100% !important;
+    box-sizing:border-box !important;
+    font-size:15px !important;
+    border-radius:10px !important;
+  }
+  .swal2-input{
+    height:46px !important;
+    margin:8px 0 10px 0 !important;
+  }
+  .swal2-textarea{
+    min-height:220px !important;
+    resize:vertical !important;
+    margin:0 !important;
+  }
+  .swal2-actions{
+    margin-top:12px !important;
+    gap:10px !important;
+    flex-wrap:nowrap !important;
+  }
+  .swal2-actions .swal2-styled{
+    font-size:16px !important;
+    padding:10px 14px !important;
+    min-width:110px !important;
+  }
+}
+</style>
+
+<div id="happy_calendar_container">
+
+  <block cond="$widget_title">
+    <div style="text-align:center;margin-bottom:5px;">
+      <a href="/happy_calendar">
+        <span style="font-size:24px;font-weight:700;color:#FFF;">
+          {$widget_title}({$month}월)
+        </span>
+      </a>
+    </div>
+  </block>
+
+  {@$show_lunar = (Context::get('show_lunar')=='Y');}
+
+  <block cond="!$widget_title">
+    {@$page_back_color = "background-color:#FF0;";}
+    <div style="margin-left:auto; display:flex; align-items:center; gap:5px; margin-bottom:5px; border:0 solid #ddd; flex-wrap:wrap;">
+
+      <span style="margin-right:auto; user-select:none; font-size:12px; color:#500; white-space:nowrap;">
+        <span id="happyCalRplashBtn" class="happycal-btn" onclick="location.reload();">&nbsp;&nbsp;<img src="/images/reflash.png" style="height:10px;width:auto;">&nbsp;&nbsp;</span>
+        <span id="happyCalTodayBtn" class="happycal-btn" style="height:23px;width:auto;">&nbsp;오늘&nbsp;</span>
+      </span>
+      <a href="{$prev_url}" title="이전 달로 이동">◀</a>
+      <span id="happyCalJumpBtn" style="font-size:19px;font-weight:bold;margin:0 5px; cursor:pointer;">
+        <span id="happyCalYear">{$year}</span>년
+        <span id="happyCalMonth">{$month}</span>월
+      </span>
+      <a href="{$next_url}" title="다음 달로 이동">▶</a>
+
+      <label style="margin-left:auto; cursor:pointer; user-select:none; font-size:12px; color:#aa0; white-space:nowrap;">
+        <input type="checkbox" id="hcToggleLunar" style="vertical-align:middle;">
+        음력 표시 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      </label>
+    </div>
+  </block>
+
+  <div class="hc-layout-flex <!--@if(Context::get('show_side_lists') == 'Y')-->has-side<!--@else-->no-side<!--@end-->">
+    <div class="hc-calendar-pane">
+      <table class="calendar-table">
+        <colgroup id="happyCalCols">
+          <col id="hc-col-0">
+          <col id="hc-col-1">
+          <col id="hc-col-2">
+          <col id="hc-col-3">
+          <col id="hc-col-4">
+          <col id="hc-col-5">
+          <col id="hc-col-6">
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th class="sun">주일</th>
+            <th>월</th><th>화</th><th>수</th>
+            <th>목</th><th>금</th>
+            <th class="sat">토</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <block loop="$weeks => $week">
+            <tr>
+              <block loop="$week => $cell">
+
+                <block cond="!$cell">
+                  <td></td>
+                </block>
+
+                <block cond="$cell">
+                  <td class="cal_cell" id="cell_{$cell->day}">
+                    <span class="day-num {$cell->class} <!--@if($cell->is_holiday)-->holiday-day<!--@end-->">{$cell->day}</span>
+
+                    <block cond="$show_lunar && $cell->lunar_day">
+                      <span class="lunar-badge">{$cell->lunar_day}</span>
+                    </block>
+
+                    <block cond="$cal_admin == 'Y'">
+                      <span class="add-btn" onclick="HappyCalAddEvent('{$cell->pad_date}')">[+]</span>
+                    </block>
+
+                    <block loop="$cell->events => $ev">
+
+                      <block cond="$ev->type=='memorial' || $ev->memorial">
+                        <div class="event-item {$ev->css} memorial"
+                             data-title="{$ev->title}"
+                             data-content="{$ev->content}"
+                             data-id="{$ev->id}"
+                             data-type="{$ev->type}"
+                             data-can-edit="{$ev->can_edit}">
+                          {$ev->title}
+                        </div>
+                      </block>
+
+                      <block cond="$ev->type=='memo' || $ev->memo">
+                        <div class="event-item {$ev->css} memo"
+                             data-title="{$ev->title}"
+                             data-content="{$ev->content}"
+                             data-id="{$ev->id}"
+                             data-type="{$ev->type}"
+                             data-can-edit="{$ev->can_edit}">
+                          {$ev->title}
+                        </div>
+                      </block>
+
+                      <block cond="!($ev->type=='memo' || $ev->memo) && !($ev->type=='memorial' || $ev->memorial)">
+                        <div class="event-item {$ev->css}"
+                             data-title="{$ev->title}"
+                             data-content="{$ev->content}"
+                             data-id="{$ev->id}"
+                             data-type="{$ev->type}"
+                             data-can-edit="{$ev->can_edit}"
+                             data-writer="{$ev->writer}"
+                             data-write-time="{$ev->write_time}"
+                             onclick="HappyCalViewEventFromEl(this);"
+                             title="{$ev->content}">
+                          {$ev->title}
+                        </div>
+                      </block>
+
+                    </block>
+                  </td>
+                </block>
+
+              </block>
+            </tr>
+          </block>
+        </tbody>
+      </table>
+    </div>
+
+    <block cond="Context::get('show_side_lists') == 'Y'">
+      <div class="hc-side-wrap">
+
+        <div class="hc-side-pane">
+          <div class="hc-side-block">
+            <div class="hc-side-title">
+			<a href="/happy_calendar/?year={$prev_event_year}&month={$prev_event_month}">
+			{$prev_event_year}년 {$prev_event_month}월 일정
+			</a>
+			</div>
+
+            <block cond="$prev_event_count > 0">
+              <div class="hc-side-list">
+                <block loop="$prev_event_list => $it">
+                  <div class="hc-side-item {$it['type']}">
+                    <span class="hc-side-date">{$it['mmdd']}</span>
+                    <span class="hc-side-text">{$it['title']}</span>
+                  </div>
+                </block>
+              </div>
+            </block>
+
+            <block cond="$prev_event_count < 1">
+              <div class="hc-side-empty">등록된 일정이 없습니다.</div>
+            </block>
+          </div>
+        </div>
+
+        <div class="hc-side-pane">
+          <div class="hc-side-block">
+            <div class="hc-side-title">
+			<a href="/happy_calendar/?year={$next_event_year}&month={$next_event_month}">			
+			{$next_event_year}년 {$next_event_month}월 일정
+			</a>
+			</div>
+
+            <block cond="$next_event_count > 0">
+              <div class="hc-side-list">
+                <block loop="$next_event_list => $it">
+                  <div class="hc-side-item {$it['type']}">
+                    <span class="hc-side-date">{$it['mmdd']}</span>
+                    <span class="hc-side-text">{$it['title']}</span>
+                  </div>
+                </block>
+              </div>
+            </block>
+
+            <block cond="$next_event_count < 1">
+              <div class="hc-side-empty">등록된 일정이 없습니다.</div>
+            </block>
+          </div>
+        </div>
+
+      </div>
+    </block>
+  </div>
+</div>
+
+<script>
+/* 음력 토글 */
+(function(){
+  var cb = document.getElementById('hcToggleLunar');
+  if (!cb) return;
+
+  var url = new URL(location.href);
+  cb.checked = (url.searchParams.get('lunar') === '1');
+
+  cb.addEventListener('change', function(){
+    var next = new URL(location.href);
+    if (cb.checked) next.searchParams.set('lunar', '1');
+    else next.searchParams.delete('lunar');
+    location.href = next.toString();
+  });
+})();
+</script>
+
+<script>
+/* 달력 네비게이션 */
+var HappyCalendarNav = (function(){
+  function parseIntSafe(v, def){
+    var n = parseInt(v, 10);
+    return isNaN(n) ? def : n;
+  }
+
+  function getParams(){
+    return new URLSearchParams(location.search);
+  }
+
+  function go(year, month){
+    var params = getParams();
+    if (year != null) params.set('year', year);
+    if (month != null) params.set('month', month);
+    location.search = params.toString();
+  }
+
+  function goToday(){
+    var now = new Date();
+    go(now.getFullYear(), now.getMonth()+1);
+  }
+
+  function jumpByCalendar(){
+    var now = new Date();
+
+    var curY = (function(){
+      var yEl = document.getElementById('happyCalYear');
+      return parseIntSafe(yEl && yEl.textContent, now.getFullYear());
+    })();
+
+    var curM = (function(){
+      var mEl = document.getElementById('happyCalMonth');
+      return parseIntSafe(mEl && mEl.textContent, now.getMonth()+1);
+    })();
+
+    var startYear = curY - 5;
+    var endYear   = curY + 5;
+
+    var yearOptions = '';
+    for (var y = startYear; y <= endYear; y++){
+      yearOptions += '<option value="'+y+'"'+(y===curY?' selected':'')+'>'+y+'</option>';
+    }
+
+    var monthNames = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+    var monthOptions = '';
+    for (var m = 1; m <= 12; m++){
+      monthOptions += '<option value="'+m+'"'+(m===curM?' selected':'')+'>'+monthNames[m-1]+'</option>';
+    }
+
+    var html =
+      '<div style="text-align:left;">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<div style="flex:1 1 90px;">' +
+            '<label style="font-size:13px;">연도</label><br>' +
+            '<select id="hc-jump-year">'+ yearOptions +'</select>' +
+          '</div>' +
+          '<div style="flex:1 1 90px;">' +
+            '<label style="font-size:13px;">월</label><br>' +
+            '<select id="hc-jump-month">'+ monthOptions +'</select>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    Swal.fire({
+      title:'연/월 선택',
+      html:html,
+      showCancelButton:true,
+      confirmButtonText:'이동',
+      cancelButtonText:'취소',
+      focusConfirm:false,
+      preConfirm:function(){
+        var y = parseIntSafe(document.getElementById('hc-jump-year').value, curY);
+        var m = parseIntSafe(document.getElementById('hc-jump-month').value, curM);
+        if (y < 1900 || y > 2100 || m < 1 || m > 12){
+          Swal.showValidationMessage('연도/월을 다시 선택해주세요');
+          return false;
+        }
+        return { year:y, month:m };
+      }
+    }).then(function(res){
+      if (!res.isConfirmed || !res.value) return;
+      go(res.value.year, res.value.month);
+    });
+  }
+
+  return {
+    go:go,
+    goToday:goToday,
+    jumpByCalendar:jumpByCalendar
+  };
+})();
+
+/* 버튼 바인딩 */
+(function(){
+  var todayBtn = document.getElementById('happyCalTodayBtn');
+  var jumpBtn  = document.getElementById('happyCalJumpBtn');
+
+  if (jumpBtn){
+    jumpBtn.addEventListener('click', function(){
+      HappyCalendarNav.jumpByCalendar();
+    });
+  }
+  if (todayBtn){
+    todayBtn.addEventListener('click', function(){
+      HappyCalendarNav.goToday();
+    });
+  }
+})();
+
+/* 오늘 날짜 강조 */
+(function markToday(){
+  var now   = new Date();
+  var year  = now.getFullYear();
+  var month = now.getMonth() + 1;
+  var day   = now.getDate();
+
+  var calYear = parseInt(
+    document.getElementById('happyCalYear') ? document.getElementById('happyCalYear').textContent : year, 10);
+  var calMonth = parseInt(
+    document.getElementById('happyCalMonth') ? document.getElementById('happyCalMonth').textContent : month, 10);
+
+  if (calYear !== year || calMonth !== month) return;
+
+  var cell = document.getElementById('cell_' + day);
+  if (cell) cell.classList.add('today');
+})();
+
+/* 요일별 이벤트 수 기반 col 너비 자동 적용 */
+(function applyHappyCalColWidths(){
+  var counts = {$dow_counts};
+  if (!counts || !counts.length) return;
+
+  var MIN_ZERO = 12;
+  var MIN_NONZERO = 40;
+  var MAX = 28;
+  var SUNDAY_BONUS = 2.25;
+  var SATURDAY_BONUS = 1.15;
+  var REDISTRIBUTE_RATIO = 0.8;
+
+  var weights = [];
+  var totalWeight = 0;
+
+  for (var i=0; i<7; i++){
+    var c = parseInt(counts[i],10) || 0;
+    var w = 0;
+    if (c > 0){
+      w = c;
+      if (i === 0) w *= SUNDAY_BONUS;
+      if (i === 6) w *= SATURDAY_BONUS;
+    }
+    weights[i] = w;
+    totalWeight += w;
+  }
+
+  var widths = [];
+  if (totalWeight <= 0){
+    for (var j=0; j<7; j++) widths[j] = 100/7;
+  } else {
+    for (var k=0; k<7; k++){
+      widths[k] = (weights[k] / totalWeight) * 100;
+    }
+  }
+
+  var reducedFromZeroCols = 0;
+  for (var a=0; a<7; a++){
+    var c2 = parseInt(counts[a],10) || 0;
+    var before = widths[a];
+    if (c2 <= 0){
+      if (before > MIN_ZERO) reducedFromZeroCols += (before - MIN_ZERO);
+      widths[a] = MIN_ZERO;
+    } else {
+      if (widths[a] < MIN_NONZERO) widths[a] = MIN_NONZERO;
+    }
+    if (widths[a] > MAX) widths[a] = MAX;
+  }
+
+  widths[0] += reducedFromZeroCols * REDISTRIBUTE_RATIO;
+
+  var sum = 0;
+  for (var b=0; b<7; b++) sum += widths[b];
+
+  var factor = 100 / sum;
+  for (var b2=0; b2<7; b2++) widths[b2] = widths[b2] * factor;
+
+  for (var d=0; d<7; d++){
+    var colEl = document.getElementById('hc-col-'+d);
+    if (colEl) colEl.style.width = widths[d].toFixed(2) + '%';
+  }
+})();
+
+/* 달력 높이에 맞춰 side block 동기화
+   - 1100px ~ 861px : 달력 | 이전달 | 다음달 에서 적용
+   - 860px 이하는 별도 고정높이 사용 */
+function HappyCalSyncPaneHeights(){
+  var w = window.innerWidth || document.documentElement.clientWidth;
+
+  if (w <= 860) return;
+  if (document.querySelectorAll('.hc-side-block').length < 1) return;
+
+  var calPane = document.querySelector('.hc-calendar-pane');
+  if (!calPane) return;
+
+  var table = calPane.querySelector('.calendar-table');
+  if (!table) return;
+
+  var targetHeight = table.offsetHeight;
+  if (!targetHeight || targetHeight < 50) return;
+
+  document.querySelectorAll('.hc-side-block').forEach(function(block){
+    block.style.height = targetHeight + 'px';
+    block.style.minHeight = targetHeight + 'px';
+    block.style.maxHeight = targetHeight + 'px';
+  });
+}
+
+window.addEventListener('load', HappyCalSyncPaneHeights);
+window.addEventListener('resize', HappyCalSyncPaneHeights);
+setTimeout(HappyCalSyncPaneHeights, 150);
+setTimeout(HappyCalSyncPaneHeights, 400);
+
+/* 일정 CRUD */
+function HappyCalAddEvent(date){
+  if (typeof Swal === 'undefined') { alert('SweetAlert2 로드 실패'); return; }
+
+  Swal.fire({
+    title: date + ' 일정 추가',
+    html:
+      '<input id="t" class="swal2-input" placeholder="제목">' +
+      '<textarea id="c" class="swal2-textarea" placeholder="내용"></textarea>',
+    showCancelButton:true
+  }).then(function(r){
+    if (!r.isConfirmed) return;
+
+    jQuery.post('{$process_url}',{
+      mode:'add',
+      date:date,
+      title:jQuery('#t').val(),
+      content:jQuery('#c').val()
+    },function(res){
+      if (res && res.ok) location.reload();
+      else Swal.fire('오류', (res && res.msg) ? res.msg : '저장 실패', 'error');
+    },'json');
+  });
+}
+
+function HappyCalViewEvent(title, content, id, type, can_edit, writer, write_time){
+  if (typeof Swal === 'undefined') {
+    alert(title + "\n\n" + content);
+    return;
+  }
+
+  var readOnly = (String(type) !== 'event') || (parseInt(id, 10) <= 0);
+  var safeTitle = escapeHtml(title);
+  var safeHtml = escapeHtml(String(content || '')).replace(/\n/g, '<br>');
+
+  var metaHtml = '';
+  if (String(type) === 'event') {
+    var safeWriter = escapeHtml(writer || '');
+    var safeWriteTime = escapeHtml(write_time || '');
+
+    if (safeWriter || safeWriteTime) {
+      metaHtml =
+        '<div class="hc-event-popup-meta">' +
+          (safeWriter ? ('작성자: ' + safeWriter) : '') +
+          ((safeWriter && safeWriteTime) ? '<br>' : '') +
+          (safeWriteTime ? ('작성일시: ' + safeWriteTime) : '') +
+        '</div>';
+    }
+  }
+
+  var popupHtml =
+    '<div class="hc-event-popup-wrap">' +
+      '<div class="hc-event-popup-content">' + safeHtml + '</div>' +
+      metaHtml +
+    '</div>';
+
+  if (readOnly) {
+    Swal.fire({
+      title: safeTitle,
+      html: popupHtml,
+      icon: false
+    });
+    return;
+  }
+
+  var editable = (parseInt(can_edit, 10) === 1);
+  if (!editable) {
+    Swal.fire({
+      title: safeTitle,
+      html: popupHtml,
+      icon: false
+    });
+    return;
+  }
+
+  Swal.fire({
+    title: safeTitle,
+    html: popupHtml,
+    icon: false,
+    showConfirmButton: true,
+    confirmButtonText: '수정',
+    showDenyButton: true,
+    denyButtonText: '삭제',
+    showCancelButton: true,
+    cancelButtonText: '취소',
+    focusConfirm: false
+  }).then(function(r){
+    if (r.isConfirmed) editEvent(id, title, content);
+    else if (r.isDenied) deleteEvent(id);
+  });
+}
+
+function editEvent(id, title, content){
+  Swal.fire({
+    title:'일정 수정',
+    html:
+      '<input id="t" class="swal2-input" value="'+escapeHtml(title)+'">' +
+      '<textarea id="c" class="swal2-textarea">'+escapeHtml(content)+'</textarea>',
+    icon:false,
+    showCancelButton:true,
+    confirmButtonText:'저장',
+    cancelButtonText:'취소'
+  }).then(function(r){
+    if (!r.isConfirmed) return;
+
+    jQuery.post('{$process_url}',{
+      mode:'update',
+      id:id,
+      title:jQuery('#t').val(),
+      content:jQuery('#c').val()
+    },function(res){
+      if (res && res.ok) location.reload();
+      else Swal.fire('오류', (res && res.msg) ? res.msg : '수정 실패', 'error');
+    },'json');
+  });
+}
+
+function deleteEvent(id){
+  Swal.fire({
+    title:'삭제하시겠습니까?',
+    icon:'warning',
+    showCancelButton:true
+  }).then(function(r){
+    if (!r.isConfirmed) return;
+
+    jQuery.post('{$process_url}',{
+      mode:'delete',
+      id:id
+    },function(res){
+      if (res && res.ok) location.reload();
+      else Swal.fire('오류', (res && res.msg) ? res.msg : '삭제 실패', 'error');
+    },'json');
+  });
+}
+
+function escapeHtml(s){
+  s = (s === null || typeof s === 'undefined') ? '' : String(s);
+  return s.replace(/&/g,'&amp;')
+          .replace(/</g,'&lt;')
+          .replace(/>/g,'&gt;')
+          .replace(/"/g,'&quot;')
+          .replace(/'/g,'&#039;');
+}
+
+/* 모바일에서 제목 말줄임 */
+(function truncateEventTitles(){
+  if (window.innerWidth > 420) return;
+
+  var MAX_LEN = 10;
+  var rows = document.querySelectorAll('.calendar-table tbody tr');
+
+  rows.forEach(function(tr){
+    var cells = tr.querySelectorAll('td');
+    cells.forEach(function(td, colIndex){
+      if (colIndex === 0) return;
+      td.querySelectorAll('.event-item').forEach(function(item){
+        var title = item.textContent.trim();
+        if (title.length > MAX_LEN) item.textContent = title.slice(0, MAX_LEN) + '...';
+      });
+    });
+  });
+})();
+
+function HappyCalViewEventFromEl(el){
+  if (!el) return;
+  HappyCalViewEvent(
+    el.getAttribute('data-title') || '',
+    el.getAttribute('data-content') || '',
+    el.getAttribute('data-id') || '0',
+    el.getAttribute('data-type') || '',
+    el.getAttribute('data-can-edit') || '0',
+    el.getAttribute('data-writer') || '',
+    el.getAttribute('data-write-time') || ''
+  );
+}
+
+(function pinHolidayMemoToTop(){
+  var HOLI_KEYS = [
+    '신정',
+    '삼일절','광복절','개천절','한글날',
+    '설날','추석','어린이날','석가탄신일','성탄절',
+    '대체휴일'
+  ];
+
+  function isHolidayTitle(title){
+    title = String(title || '').trim();
+    if (!title) return false;
+    for (var i=0; i<HOLI_KEYS.length; i++){
+      if (title.indexOf(HOLI_KEYS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  var monthEl = document.getElementById('happyCalMonth');
+  if (monthEl && parseInt(monthEl.textContent,10) === 1) {
+    var c1 = document.getElementById('cell_1');
+    if (c1) c1.classList.add('holiday-cell');
+  }
+
+  var cells = document.querySelectorAll('td.cal_cell');
+  cells.forEach(function(td){
+    var items = Array.prototype.slice.call(td.querySelectorAll('.event-item'));
+    if (!items.length) return;
+
+    var holidayItems = [];
+    items.forEach(function(el){
+      var title = (el.textContent || '').trim();
+      var isMemo = el.classList.contains('memo') || el.className.indexOf(' memo') !== -1;
+      if (isMemo && isHolidayTitle(title)) holidayItems.push(el);
+    });
+
+    if (!holidayItems.length) return;
+
+    td.classList.add('holiday-cell');
+
+    var firstEvent = td.querySelector('.event-item');
+    holidayItems.forEach(function(el, idx){
+      el.classList.add('holiday-top');
+      el.style.top = (idx * 18) + 'px';
+      if (firstEvent && firstEvent !== el) td.insertBefore(el, firstEvent);
+      firstEvent = td.querySelector('.event-item');
+    });
+  });
+})();
+</script>

@@ -1,27 +1,51 @@
-.DS_Store
-Thumbs.db
+# ==========================================
+# 전체 제외 (Rhymix 코어)
+# ==========================================
+/*
 
-/config/config.user.inc.php
-/config/install.config.php
-/files/
-/build/
-/libs/
+# ==========================================
+# 허용 목록 (! = 제외에서 제외 = 포함)
+# ==========================================
 
-codeception.yml
-/tests/_output/
-/tests/*.suite.yml
-/tests/_support/InstallTester.php
-/tests/_support/UnitTester.php
-/tests/_support/_generated/
+# 최상위 설정파일
+!.gitignore
 
-/node_modules/
-/bower_components/
-composer.phar
-codecept.phar
+# files/faceOff/130
+!files/
+files/*
+!files/faceOff/
+files/faceOff/*
+!files/faceOff/130/
+!files/faceOff/130/**
 
-.idea
-*.sublime-workspace
-*.sublime-project
-.codeintel
-.vscode
-error_log
+# css
+!css/
+!css/**
+
+# js
+!js/
+!js/**
+
+# images / image
+!image/
+!image/**
+!images/
+!images/**
+
+# mina
+!mina/
+!mina/**
+
+# widgets
+!widgets/
+widgets/*
+!widgets/happy_calendar/
+!widgets/happy_calendar/**
+
+# modules
+!modules/
+modules/*
+!modules/youtubearchive/
+!modules/youtubearchive/**
+!modules/member/
+!modules/member/**

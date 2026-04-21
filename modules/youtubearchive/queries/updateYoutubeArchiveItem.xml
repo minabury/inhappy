@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<query id="updateYoutubeArchiveItem" action="update">
+    <tables>
+        <table name="youtubearchive_items" />
+    </tables>
+    <columns>
+        <column name="videotitle" var="videotitle" />
+        <column name="title_prefix" var="title_prefix" />
+        <column name="thumbnail" var="thumbnail" />
+        <column name="videodate" var="videodate" />
+        <column name="up_date" var="up_date" />
+    </columns>
+    <conditions>
+        <condition operation="equal" column="videoid" var="videoid" />
+    </conditions>
+</query>

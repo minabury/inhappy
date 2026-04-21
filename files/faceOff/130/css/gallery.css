@@ -1,0 +1,156 @@
+/* =============================================
+   GALLERY – title 썸네일 하단 오버레이
+   구조: ul.widgetGalleryA > li > a.thumb > img + span.title-overlay
+============================================= */
+
+.section-gallery {
+  width: 100%;
+  padding: 40px 0 70px;
+  background: #EEE5DC;
+  box-sizing: border-box;
+}
+
+.gallery-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 69px;
+  box-sizing: border-box;
+}
+
+.gallery-title {
+  margin: 0 0 18px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #DB0000;
+}
+
+.gallery-grid { width: 100%; }
+.gallery-grid .xe-widget-wrapper,
+.gallery-grid .widgetContainer { width: 100% !important; }
+
+/* ── ul 그리드 ── */
+.gallery-grid .widgetGalleryA {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  float: none !important;
+}
+
+/* ── li: 비율 고정 + 기준점 ── */
+.gallery-grid .widgetGalleryA li {
+  position: relative !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+  aspect-ratio: 370 / 285 !important;
+}
+.gallery-grid .widgetGalleryA li[style*="display:none"] {
+  display: none !important;
+}
+
+/* ── a.thumb: li를 꽉 채우는 기준 블록 ── */
+.gallery-grid .widgetGalleryA li a.thumb {
+  display: block !important;
+  position: absolute !important;  /* ← li를 꽉 채움 */
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  text-decoration: none !important;
+}
+
+/* ── img ── */
+.gallery-grid .widgetGalleryA li a.thumb img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: cover !important;
+  transition: transform .35s ease !important;
+}
+.gallery-grid .widgetGalleryA li:hover a.thumb img {
+  transform: scale(1.04) !important;
+}
+
+/* ── span.title-overlay: 하단 오버레이 ─────────────
+   a.thumb { position:absolute } 이 기준이므로
+   span도 a.thumb 기준 absolute 배치              */
+.gallery-grid .widgetGalleryA li a.thumb span.title-overlay {
+  /* 위치 */
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: auto !important;
+  z-index: 5 !important;
+
+  /* 그라디언트 배경 */
+  padding: 44px 14px 12px !important;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.80) 0%,
+    rgba(0,0,0,0)   100%
+  ) !important;
+  border-radius: 0 0 8px 8px !important;
+
+  /* 텍스트
+     display:-webkit-box 대신 display:block 사용
+     → position:absolute 환경에서 안전                */
+  display: block !important;
+  max-height: calc(1.4em * 2 + 24px) !important;  /* 2줄 높이 */
+  overflow: hidden !important;
+
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  word-break: keep-all !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,.5) !important;
+}
+
+/* 기존 a.title 혹시 남은 경우 숨김 */
+.gallery-grid .widgetGalleryA li > a.title,
+.gallery-grid .widgetGalleryA .replyNum,
+.gallery-grid .widgetGalleryA .trackbackNum,
+.gallery-grid .widgetGalleryA .icon { display: none !important; }
+
+
+/* ─── 반응형 ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .gallery-inner { padding: 0 32px; }
+}
+
+@media (max-width: 1119px) and (min-width: 641px) {
+  .gallery-grid .widgetGalleryA {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .gallery-grid .widgetGalleryA li a.thumb span.title-overlay {
+    font-size: 13px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-title { font-size: 36px; }
+  .gallery-inner { padding: 0 16px; }
+  .gallery-grid .widgetGalleryA {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .gallery-grid .widgetGalleryA li a.thumb span.title-overlay {
+    font-size: 11px !important;
+    padding: 28px 10px 8px !important;
+    border-radius: 0 0 6px 6px !important;
+  }
+}

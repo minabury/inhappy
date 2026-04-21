@@ -1,0 +1,20 @@
+@CHARSET "UTF-8"; 
+<link rel="stylesheet" href="fonts.googleapis.com/earlyaccess/nanumgothic.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/hanna.css">
+
+.hanna { font-family: 'hanna'; } 
+.nanum { font-family: 'Nanum Barun Gothic'; } 
+
+body {
+			font-family: 'Nanum Barun Gothic';
+            margin: 10 10 10 10;
+			max-width: 1000px;
+			min-width: 100px;			
+			 box-sizing: border-box;
+			margin:  auto;
+			font-size: 20px;
+			color: #005;
+			font-weight: 900;
+}
+
+ 

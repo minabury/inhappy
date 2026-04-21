@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module>
+    <grants>
+        <grant name="view" default="guest">
+            <title xml:lang="ko">보기</title>
+            <title xml:lang="en">View</title>
+        </grant>
+        <grant name="manage" default="manager">
+            <title xml:lang="ko">관리</title>
+            <title xml:lang="en">Manage</title>
+        </grant>
+    </grants>
+
+    <actions>
+        <action name="dispYoutubearchiveIndex" type="view" permission="view" index="true" />
+        <action name="dispYoutubearchiveAdminConfig" type="view" permission="manage" admin_index="true" menu_name="youtubearchive" menu_index="true" />
+        <action name="procYoutubearchiveAdminInsertConfig" type="controller" permission="manage" />
+        <action name="procYoutubearchiveAdminRefreshVideos" type="controller" permission="manage" />
+		
+		<action name="procYoutubearchiveRefreshFromFront" type="controller" permission="view" standalone="true" />
+		<action name="procYoutubearchiveInsertItem" type="controller" permission="view" standalone="true" />
+		<action name="procYoutubearchiveUpdateItem" type="controller" permission="view" standalone="true" />
+		<action name="procYoutubearchiveDeleteItem" type="controller" permission="view" standalone="true" />		
+    </actions>
+
+    <menus>
+        <menu name="youtubearchive">
+            <title xml:lang="ko">유튜브 아카이브</title>
+            <title xml:lang="en">YouTube Archive</title>
+        </menu>
+    </menus>
+</module>

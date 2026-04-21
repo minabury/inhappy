@@ -1,0 +1,1923 @@
+<!-- bxSlider CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.css">
+
+<!-- bxSlider JS (jQuery는 XE가 이미 로드하므로 생략) -->
+<script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/css/layout-rebuild.css" />
+
+<style>
+/* ??? Gallery Slider ??????????????????????????? */
+.section-gallery { padding: 48px 0; }
+
+.gallery-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.gallery-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.gallery-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-slider-viewport {
+  flex: 1;
+  overflow: hidden;
+}
+
+.gallery-slider-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.gallery-card {
+  flex: 0 0 calc(25% - 12px);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 370 / 285;
+  background: #eee;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.gallery-card:hover img { transform: scale(1.04); }
+
+.gallery-card-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.gallery-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.2);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  z-index: 2;
+}
+
+.gallery-btn:hover { background: #f0f0f0; }
+
+.gallery-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: #333;
+  stroke-width: 2;
+  fill: none;
+}
+
+.gallery-btn:disabled { opacity: 0.3; cursor: default; }
+
+.gallery-pager {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.gallery-pager-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.gallery-pager-dot.active {
+  background: #333;
+  transform: scale(1.3);
+}
+
+@media (max-width: 1024px) {
+  .gallery-card { flex: 0 0 calc(33.333% - 11px); }
+}
+
+@media (max-width: 768px) {
+  .gallery-inner { padding: 0 16px; }
+  .gallery-card { flex: 0 0 calc(50% - 8px); }
+}
+
+@media (max-width: 480px) {
+  .gallery-card { flex: 0 0 100%; }
+}
+  --theme-bg-top: #f3ede3;
+  --theme-bg-bottom: #eef3f8;
+  --theme-surface: rgba(255, 255, 255, 0.86);
+  --theme-ink: #1c2733;
+  --theme-muted: #617284;
+  --theme-primary: #204c73;
+  --theme-primary-deep: #153752;
+  --theme-accent: #c7a46a;
+  --theme-shadow: 0 18px 42px rgba(20, 40, 62, 0.12);
+  --theme-shadow-soft: 0 10px 24px rgba(20, 40, 62, 0.08);
+}
+
+html,
+body {
+  background:
+    radial-gradient(circle at top left, rgba(199, 164, 106, 0.16), transparent 26%),
+    linear-gradient(180deg, var(--theme-bg-top) 0%, #f8fafc 34%, var(--theme-bg-bottom) 100%) !important;
+  color: var(--theme-ink) !important;
+}
+
+body { margin: 0 !important; }
+button[onclick="capturePage()"] { display: none !important; }
+
+#header-top {
+  height: 46px !important;
+  background: rgba(21, 55, 82, 0.94) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.16) !important;
+  backdrop-filter: blur(12px);
+}
+
+#header-top .ht-left a,
+#header-top .ht-left span,
+.ht-dropdown > a,
+.ht-logged-info {
+  color: rgba(255,255,255,0.84) !important;
+  font-size: 13px !important;
+}
+
+.ht-btn-login,
+.ht-btn-join {
+  height: 46px !important;
+  padding: 0 22px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.ht-btn-login { background: rgba(255,255,255,0.1) !important; }
+.ht-btn-join { background: var(--theme-accent) !important; color: #1b2733 !important; }
+
+#header {
+  height: 88px !important;
+  background: rgba(248, 250, 252, 0.82) !important;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,0.45) !important;
+  box-shadow: 0 10px 24px rgba(17, 34, 51, 0.05);
+}
+
+#header .header-inner,
+.hero-inner,
+.section-intro .intro-inner,
+.section-quicklinks .ql-inner,
+.section-welcome .welcome-inner,
+.section-calendar-posts .cp-inner,
+.gallery-inner {
+  max-width: 1360px !important;
+}
+
+#header .header-inner { padding: 0 40px !important; }
+#header .logo img { height: 50px !important; width: auto !important; }
+
+#header .nav > ul > li > a {
+  height: 52px !important;
+  padding: 0 18px !important;
+  border-radius: 999px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #223446 !important;
+}
+
+#header .nav > ul > li > a:hover,
+#header .nav > ul > li.active > a {
+  background: rgba(32, 76, 115, 0.08) !important;
+  color: var(--theme-primary) !important;
+}
+
+#header .nav .sub_nav {
+  top: calc(100% + 12px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  min-width: 190px !important;
+  padding: 10px !important;
+  border: 1px solid rgba(32, 76, 115, 0.08) !important;
+  border-top: 0 !important;
+  border-radius: 22px !important;
+  background: rgba(255,255,255,0.96) !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+#header .nav .sub_nav li a {
+  border-bottom: 0 !important;
+  border-radius: 14px !important;
+  color: #465669 !important;
+}
+
+#header .nav .sub_nav li a:hover {
+  background: rgba(32, 76, 115, 0.08) !important;
+  color: var(--theme-primary) !important;
+}
+/* ─── Gallery Slider ─────────────────────────── */
+.section-gallery { padding: 48px 0; }
+
+.gallery-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.gallery-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.gallery-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-slider-viewport {
+  flex: 1;
+  overflow: hidden;
+}
+
+.gallery-slider-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* 카드 — 4열 기준 */
+.gallery-card {
+  flex: 0 0 calc(25% - 12px);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 370 / 285;
+  background: #eee;
+}
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+.gallery-card:hover img { transform: scale(1.04); }
+.gallery-card-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* 버튼 */
+.gallery-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.2);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  z-index: 2;
+}
+.gallery-btn:hover { background: #f0f0f0; }
+.gallery-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: #333;
+  stroke-width: 2;
+  fill: none;
+}
+.gallery-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* 페이저 */
+.gallery-pager {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.gallery-pager-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.gallery-pager-dot.active {
+  background: #333;
+  transform: scale(1.3);
+}
+
+/* 반응형 */
+.section-hero { padding: 44px 0 24px !important; background: transparent !important; }
+
+.hero-inner {
+  position: relative !important;
+  min-height: 620px !important;
+  margin: 0 auto !important;
+  border-radius: 38px !important;
+  overflow: hidden !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+.hero-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(19, 47, 70, 0.84) 0%, rgba(32, 76, 115, 0.52) 42%, rgba(32, 76, 115, 0.18) 72%, rgba(255,255,255,0.04) 100%),
+    radial-gradient(circle at top right, rgba(199, 164, 106, 0.16), transparent 28%);
+  z-index: 1;
+}
+
+.hero-text {
+  position: absolute !important;
+  left: 72px !important;
+  bottom: 74px !important;
+  z-index: 3 !important;
+  max-width: 620px !important;
+}
+
+.hero-label {
+  display: inline-block !important;
+  margin-bottom: 20px !important;
+  padding: 9px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,0.12) !important;
+  color: #f4dfba !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+}
+
+.hero-text h2,
+.section-intro h4,
+.section-title h3,
+.cp-label h3,
+.gallery-title,
+.news-title,
+.welcome-text h2 {
+  font-family: "Noto Serif KR", "Cormorant Garamond", serif !important;
+}
+
+.hero-text h2 {
+  margin: 0 !important;
+  font-size: clamp(40px, 4.2vw, 68px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.04em !important;
+  text-align: left !important;
+  color: #ffffff !important;
+  text-shadow: 0 14px 34px rgba(0,0,0,0.22) !important;
+}
+
+.section-intro { padding: 34px 0 24px !important; }
+
+.section-intro .intro-wrap,
+a.ql-card,
+.ql-card,
+.np-card,
+.np-panel,
+.gallery-card {
+  background: var(--theme-surface) !important;
+  box-shadow: var(--theme-shadow-soft) !important;
+}
+
+.section-intro .intro-wrap {
+  padding: 34px 40px !important;
+  border-radius: 30px !important;
+}
+
+.section-intro h4 {
+  margin-bottom: 14px !important;
+  font-size: clamp(28px, 2.6vw, 42px) !important;
+  line-height: 1.25 !important;
+  color: var(--theme-primary-deep) !important;
+  text-align: left !important;
+}
+
+.section-intro p {
+  font-size: 17px !important;
+  line-height: 1.9 !important;
+  color: var(--theme-muted) !important;
+}
+
+.btn-more {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 52px !important;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+  background: var(--theme-primary) !important;
+  color: #fff !important;
+}
+
+.section-quicklinks { padding: 30px 0 26px !important; }
+
+.ql-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+a.ql-card,
+.ql-card {
+  min-height: 146px !important;
+  padding: 24px !important;
+  border-radius: 24px !important;
+}
+
+.ql-card h4 {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--theme-primary-deep) !important;
+}
+
+.section-welcome { padding: 44px 0 !important; }
+
+.welcome-inner {
+  padding: 42px 46px !important;
+  border-radius: 34px !important;
+  background: linear-gradient(135deg, rgba(21, 55, 82, 0.96), rgba(32, 76, 115, 0.82)) !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+.welcome-text h2 {
+  color: #ffffff !important;
+  font-size: clamp(30px, 2.8vw, 46px) !important;
+  line-height: 1.22 !important;
+  text-align: left !important;
+}
+
+.w-icon-item { color: rgba(255,255,255,0.94) !important; }
+
+.w-icon-item .circle {
+  width: 88px !important;
+  height: 88px !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  background: rgba(255,255,255,0.09) !important;
+}
+
+.section-calendar-posts { padding: 48px 0 !important; }
+
+.np-card { min-height: 86px !important; padding: 20px 22px !important; border-radius: 24px !important; }
+.np-panel { margin-top: 10px !important; padding: 18px 20px !important; border-radius: 20px !important; }
+.gallery-card { border-radius: 24px !important; }
+
+#footer { background: transparent !important; }
+
+#footer .footer-inner,
+.footer-inner {
+  border-radius: 30px !important;
+  background: rgba(21, 55, 82, 0.96) !important;
+  box-shadow: var(--theme-shadow) !important;
+  color: rgba(255,255,255,0.84) !important;
+}
+
+@media (max-width: 1024px) {
+  .gallery-card { flex: 0 0 calc(33.333% - 11px); }
+}
+@media (max-width: 768px) {
+  #header-top { display: none !important; }
+  #header { height: 78px !important; }
+  #header .header-inner { padding: 0 18px !important; }
+  .hero-inner { min-height: 420px !important; border-radius: 24px !important; }
+  .hero-text {
+    left: 24px !important;
+    right: 24px !important;
+    bottom: 28px !important;
+    max-width: none !important;
+  }
+  .section-intro .intro-wrap,
+  .welcome-inner {
+    padding: 28px 22px !important;
+    border-radius: 24px !important;
+  }
+  .ql-grid { grid-template-columns: 1fr !important; }
+  .gallery-inner { padding: 0 16px; }
+  .gallery-card { flex: 0 0 calc(50% - 8px); }
+}
+@media (max-width: 480px) {
+  .gallery-card { flex: 0 0 calc(100%); }
+}
+
+</style>
+
+<script>
+function capturePage() {
+  html2canvas(document.body, {
+    scrollY: -window.scrollY,
+    useCORS: true,
+    allowTaint: true
+  }).then(function(canvas) {
+    var link = document.createElement('a');
+    link.download = 'capture.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }).catch(function(err) {
+    console.error('캡처 실패:', err);
+    alert('캡처 중 오류가 발생했습니다.');
+  });
+}
+</script>
+<button type="button" onclick="capturePage()">캡처</button>
+
+<!-- layout.html //-->
+<!--
+  ★ 서버 조치 필요 ★
+  /layouts/user_layout/new-layout.css 파일을 삭제하거나
+  다른 폴더로 이동하세요.
+  Rhymix가 레이아웃 폴더의 .css 파일을 자동 로드하는데,
+  해당 파일이 Figma 스펙 텍스트(text/html MIME)라서
+  "Refused to apply style" 오류가 발생합니다.
+  모든 CSS는 이 파일의 
+
+<!--@if($mid == "index")-->
+<div id="divpop" style="display:none;">
+  <div class="br-area">
+    <div class="br-copy">지금 사용하고 계신 브라우저는 오래되었습니다.<br>알려진 보안 취약점이 존재하며, 새로운 웹사이트가 깨져 보일 수도 있습니다.<br>최신 브라우저로 업데이트 하세요!</div>
+    <div class="br-icon">
+      <ul>
+        <li><p><a href="https://www.google.com/chrome/browser/desktop/index.html" target="_blank"><img src="/images/browser1.png"></a></p><p><a href="https://www.google.com/chrome/browser/desktop/index.html" target="_blank">Chrome</a></p></li>
+        <li><p><a href="http://www.mozilla.com/firefox/" target="_blank"><img src="/images/browser2.png"></a></p><p><a href="http://www.mozilla.com/firefox/" target="_blank">Firefox</a></p></li>
+        <li><p><a href="https://www.microsoft.com/ko-kr/download/internet-explorer.aspx" target="_blank"><img src="/images/browser3.png"></a></p><p><a href="https://www.microsoft.com/ko-kr/download/internet-explorer.aspx" target="_blank">Edge</a></p></li>
+        <li><p><a href="http://www.opera.com/ko" target="_blank"><img src="/images/browser4.png"></a></p><p><a href="http://www.opera.com/ko" target="_blank">Opera</a></p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="br-close">
+    <input type="checkbox" id="chkbox" value="checkbox">오늘 하루 이 창을 열지 않음
+    <a href="javascript:closeWin('divpop', 'chkbox', 'maindiv');"><img src="/images/browser_close.png" class="c-bt"></a>
+  </div>
+</div>
+<!--@end-->
+
+
+
+<!-- 로그인 사용자 정보 //-->
+{@eval(base64_decode('JF9fQ29udGV4dC0+X1NFU1NJT04gPSAmJF9TRVNTSU9OOw=='))}
+{@$logged_info = Context::get('logged_info');}
+{@$user_name = $logged_info->user_name; }
+{@$mokjang = $logged_info->mokjang; }
+{@$phone_number = $logged_info->phone_number; }
+{@$login_name = $_SESSION['login_name']; }
+{@$login_phone = $_SESSION['login_phone']; }
+{@$login_usr = "";}
+
+<!--@if(strlen($logged_info->nick_name) > 0 )-->
+  <!--@if($mokjang =='교역자' )-->
+    <!--@if(trim($logged_info->user_name) =='이성호')-->
+      {@$login_usr = trim($logged_info->nick_name)."님"}
+    <!--@else-->
+      {@$login_usr = trim($logged_info->nick_name)."님"}
+    <!--@end-->
+  <!--@else if($mokjang =='목장미소속' || !$mokjang)-->
+    {@$login_usr = trim($logged_info->nick_name)."님"}
+  <!--@else-->
+    <!--@if(trim($logged_info->nick_name) =='휴대폰인증')-->
+      {@$login_usr = $login_name."님"}
+    <!--@else-->
+      {@$login_usr = trim($logged_info->nick_name)."님"}
+    <!--@end-->
+  <!--@end-->
+<!--@end-->
+<!--@if(Context::get('logged_info')->is_admin =='Y')-->
+  {@$login_usr .= "<a href='/admin'>[관리자]</a>";}
+<!--@end-->
+
+<!-- ==============================
+     TOP UTILITY BAR
+============================== -->
+<div id="header-top">
+  <div class="ht-inner">
+    <div class="ht-left">
+      <div class="ht-dropdown">
+        <a href="#">교회 정보</a>
+        <div class="ht-dropdown-menu">
+          <a href="?mid=intro">교회소개</a>
+          <a href="?mid=today">오늘의 말씀</a>
+          <a href="?mid=vision">비전/사명</a>
+        </div>
+      </div>
+      <a href="?mid=church_rule">교회정관</a>
+      <a href="http://www.housechurchministries.org" target="_blank">가정교회사역원</a>
+      <a href="https://inhappy.dimode.co.kr" target="_new">디모데</a>
+    </div>
+    <div class="ht-right">
+      <!--@if($logged_info->user_id == "")-->
+        <a href="?mid=login&act=dispMemberLoginForm" class="ht-btn-login">로그인</a>
+        <a href="?mid=login&act=dispMemberSignUpForm" class="ht-btn-join">회원가입</a>
+      <!--@else-->
+        <span class="ht-logged-info">{$login_usr;}</span>
+        <a href="?mid=login&act=dispMemberLogout" class="ht-btn-login">로그아웃</a>
+        <a href="?mid=login&act=dispMemberInfo" class="ht-btn-join">내 정보</a>
+      <!--@end-->
+    </div>
+  </div>
+</div>
+
+<div id="header">
+  <div class="header-inner">
+    <h1 class="logo">
+      <a href="/"><img src="/images/logo_white01.png" alt="행복한교회 로고"></a>
+    </h1>
+
+    <nav class="nav">
+      <!--@if(Context::get('logged_info')->is_admin =='Y')-->
+      <ul>
+        <li loop="$global_menu->list=>$key1,$val1" class="active"|cond="$val1['selected']">
+          <a href="{$val1['href']}" target="_blank"|cond="$val1['open_window']=='Y'">{$val1['link']}</a>
+          <ul cond="$val1['list']" class="sub_nav">
+            <li loop="$val1['list']=>$key2,$val2"
+                class="active"|cond="$val2['selected']"
+                style="display:none"|cond="$val2['text']=='개인정보취급방침' || $val2['text']=='교회연혁' || $val2['text']=='교회비전'">
+              <a href="{$val2['href']}" target="_blank"|cond="$val2['open_window']=='Y'">{$val2['link']}</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <!--@else-->
+      <ul>
+        <li loop="$global_menu->list=>$key1,$val1" class="active"|cond="$val1['selected']">
+          <a href="{$val1['href']}" target="_blank"|cond="$val1['open_window']=='Y'" class="main">{$val1['link']}</a>
+          <ul cond="$val1['list']" class="sub_nav">
+            <li loop="$val1['list']=>$key2,$val2"
+                class="active"|cond="$val2['selected']"
+                style="display:none"|cond="$val2['text']=='개인정보취급방침' || $val2['text']=='교회연혁' || $val2['text']=='교회비전'">
+              <a href="{$val2['href']}" target="_blank"|cond="$val2['open_window']=='Y'">{$val2['link']}</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <!--@end-->
+    </nav>
+  </div>
+</div>
+
+<button class="mb_hamburger" id="mbHamburger" aria-label="모바일 메뉴 열기">
+  <span class="menu-bt-line menu-bt-line1"></span>
+  <span class="menu-bt-line menu-bt-line2"></span>
+  <span class="menu-bt-line menu-bt-line3"></span>
+</button>
+
+<div class="mb_nav_bg" id="mbNavBg"></div>
+
+<div class="mb_nav_view" id="mbNavView">
+  <div class="menu-bt-wrapper">
+    <div class="menu-bt" aria-label="모바일 메뉴 열기" role="button" tabindex="0">
+      <span class="menu-bt-line menu-bt-line1"></span>
+      <span class="menu-bt-line menu-bt-line2"></span>
+      <span class="menu-bt-line menu-bt-line3"></span>
+    </div>
+  </div>
+
+  <div class="top">
+    <div style="font-size:13px;color:#333;margin-bottom:8px;">{$login_usr;}</div>
+    <ul>
+      <!--@if($logged_info->user_id == "")-->
+        <li><a href="?mid=login&act=dispMemberLoginForm">로그인</a></li>
+        <li><a href="?mid=login&act=dispMemberSignUpForm">회원가입</a></li>
+      <!--@else-->
+        <li><a href="?mid=login&act=dispMemberLogout">로그아웃</a></li>
+        <li><a href="/myapp/call_sms.php" target="sms">문자발송</a></li>
+        <li><a href="?mid=login&act=dispMemberInfo">내 정보</a></li>
+      <!--@end-->
+      <li><a href="https://inhappy.dimode.co.kr" target="_new">디모데</a></li>
+      <!--@if($logged_info->is_admin == "Y")-->
+        <li><a href="/admin">관리자</a></li>
+      <!--@end-->
+    </ul>
+  </div>
+
+  <div class="bottom">
+    <ul>
+      <li loop="$global_menu->list=>$key1,$val1" class="active"|cond="$val1['selected']">
+        <a href="{$val1['href']}" target="_blank"|cond="$val1['open_window']=='Y'" data-href="{$val1['href']}">
+          {$val1['link']}
+          <span cond="$val1['list']"></span>
+        </a>
+        <ul cond="$val1['list']">
+          <li loop="$val1['list']=>$key2,$val2"
+              class="active"|cond="$val2['selected']"
+              style="display:none"|cond="$val2['text']=='개인정보처리방침' ">
+            <a href="{$val2['href']}" target="_blank"|cond="$val2['open_window']=='Y'">{$val2['link']}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="mb_nav_bg"></div>
+
+<!-- ==============================
+     MAIN INDEX CONTENTS
+============================== -->
+<!--@if($mid == "index")-->
+<div id="contents">
+<!-- 관리자/편집권한 여부를 JS에 전달 -->
+<script>
+/* 로그인 여부 전달 */
+var HERO_IS_LOGGED = <!--@if($logged_info->user_id != '')-->true<!--@else-->false<!--@end-->;
+var HERO_IS_EDITOR = <!--@if(Context::get('logged_info')->is_admin == 'Y')-->true<!--@else-->false<!--@end-->;
+</script>
+<!-- hero-widget-hidden을 section-hero 밖으로 이동 -->
+<!-- hero-widget-hidden: display:none 인라인 필수 -->
+<div id="hero-widget-hidden" style="display:none !important; position:fixed !important; left:-9999px !important; top:-9999px !important; width:0 !important; height:0 !important; overflow:hidden !important; visibility:hidden !important; opacity:0 !important; z-index:-9999 !important; pointer-events:none !important;">
+  <img class="zbxe_widget_output"
+    widget="content" skin="slide" colorset="white"
+    content_type="document" module_srls="263"
+    list_type="gallery" tab_type="none" markup_type="list"
+    list_count="20" cols_list_count="20" page_count="1"
+    option_view="thumbnail" order_target="regdate" order_type="desc"
+    thumbnail_width="1500" thumbnail_height="930" />
+</div>
+
+<!-- HERO SLIDER -->
+<div class="section-hero">
+  <div class="hero-inner">
+    <div class="hero-overlay"></div>
+    <div class="hero-fade-sides"></div>
+    <div class="hero-fade-bottom"></div>
+    <button class="hero-btn hero-btn-prev" aria-label="이전">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="hero-btn hero-btn-next" aria-label="다음">
+      <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+    </button>
+    <div class="hero-text">
+      <p class="hero-label">감사 / 용납 / 기도</p>
+      <h2>영혼구원하여 제자삼는<br>행복한교회</h2>
+    </div>
+    <div class="hero-pager"></div>
+  </div>
+</div>
+
+
+<!-- CHURCH INTRO -->
+<div class="section-intro">
+<div class="intro-inner">
+<div class="intro-wrap">
+  <div class="intro-text">
+  <h4>행복한교회에 오신 여러분을 진심으로 환영합니다.</h4>
+     <p>행복한교회는 어두운 세상을 밝히는 빛으로서 하나님 나라를 이루어 가는 공동체입니다.<br>
+	   신약교회 회복을 위해 세 축과 네 기둥 위에 세워진 가정교회로 나아가며,<br>
+	      목장을 통해 영혼을 구원하고 제자를 세워 삶의 모든 영역에 하나님의 공의가 이루어지도록 사명을 감당합니다.
+	    </p>
+  </div>
+
+  <a href="/church_intro" class="btn-more">더 알아보기&nbsp;&nbsp;&nbsp;→</a>
+</div>
+    </div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="section-quicklinks">
+    <div class="ql-inner">
+      <div class="section-title">
+        <span class="bar"></span>
+        <h3>Quick Links</h3>
+      </div>
+      <div class="ql-grid">
+        <a href="/sermonvod" class="ql-card">
+          <h4>담임목사 설교</h4>
+          <span class="ql-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="?mid=column2" class="ql-card">
+          <h4>목회자 컬럼</h4>
+          <span class="ql-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="/famchurch" class="ql-card">
+          <h4>가정교회</h4>
+          <span class="ql-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="?mid=lifestudy" class="ql-card">
+          <h4>삶공부, 간증</h4>
+          <span class="ql-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="?mid=sermonvod" class="ql-card">
+          <h4>주일연합예배</h4>
+          <span class="ql-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="/wed_worship" class="ql-card">
+          <h4>수요기도회</h4>
+          <span class="ql-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="/myapp/worship_review.php" class="ql-card">
+          <h4>새벽기도회</h4>
+          <span class="ql-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="?mid=happysongs" class="ql-card">
+          <h4>찬양대</h4>
+          <span class="ql-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELCOME SECTION -->
+  <div class="section-welcome">
+    <div class="welcome-inner">
+      <div class="welcome-text">
+        <h2>행복한교회를 안내드립니다.</h2>
+      </div>
+      <div class="welcome-icons">
+        <a href="/sermonvod" class="w-icon-item">
+          <div class="circle">
+            <svg viewBox="0 0 24 24"><path d="M3 6L12 3L21 6V12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12V6Z"></path></svg>
+          </div>
+          <span>예배 안내</span>
+        </a>
+        <a href="lives/62134" class="w-icon-item">
+          <div class="circle">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg>
+          </div>
+          <span>등록 안내</span>
+        </a>
+        <a href="/" class="w-icon-item">
+          <div class="circle">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg>
+          </div>
+          <span>목장소개</span>
+        </a>
+		
+        <a href="?mid=location" class="w-icon-item">
+          <div class="circle">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+          </div>
+          <span>오시는 길</span>
+        </a>
+        <a href="?mid=facility" class="w-icon-item">
+          <div class="circle">
+            <svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"></rect><path d="M3 9L12 3L21 9"></path><line x1="9" y1="21" x2="9" y2="15"></line><line x1="15" y1="21" x2="15" y2="15"></line></svg>
+          </div>
+          <span>시설 안내</span>
+        </a>
+        <a href="/live2" class="w-icon-item">
+          <div class="circle">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"></rect><polyline points="16 3 12 7 8 3"></polyline></svg>
+          </div>
+          <span>온라인예배</span>
+        </a>
+		
+      </div>
+    </div>
+  </div>
+
+<!-- NEW POSTS -->
+<div class="section-calendar-posts">
+  <div class="cp-inner">
+    
+    <!-- LEFT : New Posts Title -->
+    <div class="cp-block cp-posts-title">
+      <div class="cp-label">
+        <span class="bar"></span>
+        <h3>New Posts</h3>
+      </div>
+    </div>
+    <!-- RIGHT : New Posts -->
+    <div class="cp-block cp-posts">
+
+      <div class="np-grid">
+        <!-- 주보 및 공지 -->
+        <div class="np-item">
+          <div class="np-card">
+            <a href="/news" class="np-title-link">
+              <h4>주보 및 공지</h4>
+            </a>
+
+            <button type="button" class="np-toggle" aria-expanded="false" aria-controls="np-panel-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div id="np-panel-1" class="np-panel">
+            <div class="np-widget">
+              <img class="zbxe_widget_output"
+                   widget="content"
+                   skin="default"
+                   colorset="white"
+                   content_type="document"
+                   module_srls="325,173"
+                   list_type="normal"
+                   tab_type="none"
+                   markup_type="list"
+                   list_count="2"
+                   page_count="1"
+                   option_view="title"
+                   order_target="module_srls,regdate"
+                   order_type="desc"
+                   thumbnail_type="crop" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 목장모임 나눔지 -->
+        <div class="np-item">
+          <div class="np-card">
+            <a href="/pasture" class="np-title-link">
+              <h4>목장모임 나눔지</h4>
+            </a>
+
+            <button type="button" class="np-toggle" aria-expanded="false" aria-controls="np-panel-2">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div id="np-panel-2" class="np-panel">
+            <div class="np-widget">
+              <img class="zbxe_widget_output"
+                   widget="content"
+                   skin="default"
+                   colorset="white"
+                   content_type="document"
+                   module_srls="317"
+                   list_type="normal"
+                   tab_type="none"
+                   markup_type="list"
+                   list_count="2"
+                   page_count="1"
+                   option_view="title"
+                   order_target="module_srls,regdate"
+                   order_type="desc"
+                   thumbnail_type="crop" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="scroll-fade-section">
+
+<!--News //-->
+<div class="section-news">
+  <div class="news-container">
+    <div class="news-image-wrap">
+
+      <div class="news-gradient"></div>
+	  <div class="news-edge-fade"></div>
+      <div class="news-overlay">
+        <div class="news-overlay-inner">
+          <div class="news-tag">News</div>
+          <div class="news-title">부활절 감사예배</div>
+          <div class="news-meta">2026.4.5 · 11pm · 3층 본당</div>
+          <div class="news-nav">
+            <button aria-label="이전">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button aria-label="다음">
+              <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 위젯을 완전히 독립적으로 페이지 어딘가에 숨겨서 렌더링 -->
+<div id="news-widget-hidden" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;visibility:hidden;">
+  <img class="zbxe_widget_output" 
+    widget="content"
+    skin="event"
+    colorset="white"
+    content_type="document"
+    module_srls="263"
+    list_type="gallery"
+    tab_type="none"
+    markup_type="list"
+    page_count="1"
+    option_view="title,regdate,thumbnail"
+    order_target="regdate"
+    order_type="desc"
+    thumbnail_width="1500"
+    thumbnail_height="930"
+    list_count="1"
+    cols_list_count="2"
+    is_notice="N" />
+</div>
+
+<!-- GALLERY -->
+<div class="section-gallery">
+  <div class="gallery-inner">
+    <div class="gallery-title">Gallery</div>
+
+    <!-- zbxe 위젯 숨김 렌더링 -->
+    <div id="gallery-widget-hidden" style="display:none !important; position:fixed !important; left:-9999px !important; top:-9999px !important; width:0 !important; height:0 !important; overflow:hidden !important; visibility:hidden !important; opacity:0 !important; z-index:-9999 !important;">
+      <img class="zbxe_widget_output"
+        widget="content" skin="default" colorset="white"
+        content_type="document" module_srls="59218"
+        list_type="gallery" tab_type="none" markup_type="list"
+        page_count="1" option_view="title,thumbnail"
+        show_category="Y" show_icon="N"
+        order_target="regdate" order_type="desc"
+        thumbnail_width="370" thumbnail_height="285"
+        list_count="12" cols_list_count="4" is_notice="Y" />
+    </div>
+
+    <!-- 슬라이더 -->
+    <div class="gallery-slider-wrap">
+      <button class="gallery-btn gallery-btn-prev" aria-label="이전">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="gallery-slider-viewport">
+        <div class="gallery-slider-track" id="galleryTrack"></div>
+      </div>
+      <button class="gallery-btn gallery-btn-next" aria-label="다음">
+        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- 페이저 -->
+    <div class="gallery-pager" id="galleryPager"></div>
+  </div>
+</div>
+
+  <!-- MISSION CARDS -->
+  <div class="section-mission">
+    <div class="mission-inner">
+      <div class="mission-label">
+        <h2 class="title"><span class="dot">⭕</span> 선교지 기도 및 <br>평신도 세미나 일정 </h2>
+      </div>
+      <div class="mission-cards">
+        <a href="/missionary_prayer" class="mission-card">
+          <h3>선교지 소식 및 <br>기도</h3>
+          <div class="mc-arrow">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </a>
+        <a href="?mid=semina" class="mission-card">
+          <h3>평신도 세미나 <br>안내</h3>
+          <div class="mc-arrow">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+
+<!--@if($mid == "index")-->
+  <!-- CALENDAR TOGGLE (full widget) -->
+  <div class="section-mission">
+    <div class="mission-inner">
+
+  <div class="calendar_toggle_box" id="calendarToggleBox">
+    <button type="button" class="calendar_toggle_btn" id="calendarToggleBtn" aria-expanded="false">
+      <span class="calendar_toggle_title" id="calendarToggleText">행복한교회 행사일정 보기</span>
+      <span class="calendar_toggle_icon" id="calendarToggleIcon">▾</span>
+    </button>
+    <div class="calendar_inner" id="calendarInner">
+      <img class="zbxe_widget_output" widget="happy_calendar" skin="default"
+        event_table="tbl_events" widget_title="행복한교회 행사일정"
+        widget_cache="0m" widget_mode="basic" widget_sequence="105237" />
+    </div>
+  </div>
+    </div>
+  </div>
+  
+<!--@end-->
+
+
+</div><!-- .scroll-fade-section -->
+
+</div><!-- #contents -->
+
+<iframe name="sms" id="sms" src="" style="width:1px;height:1px;border:none;"></iframe>
+
+<!--@else-->
+<!-- SUB PAGE -->
+<div class="visual">
+  <!--@if($mid == "intro" || $mid == "church_intro" || $mid == "serve" || $mid == "today" || $mid == "vision" || $mid == "sermon" || $mid == "bus" || $mid == "location" || $mid == "elder")-->
+    <img alt="교회안내" src="/images/sub/visual1.jpg" />
+  <!--@else if($mid == "school" || $mid == "bbs_childs" || $mid == "bbs_babys" || $mid == "bbs_highteen" || $mid == "bbs_youth")-->
+    <img alt="교회학교" src="/images/sub/visual2.jpg" />
+  <!--@else if($mid == "sermonvod" || $mid == "column2" || $mid == "topastor" || $mid == "jubo" || "wed_worship")-->
+    <img alt="연합목장" src="/images/sub/visual3.jpg" />
+  <!--@else if($mid == "famchurch" || $mid == "semina" || $mid == "lifestudy" || $mid == "pasture" || $mid == "farmdirary")-->
+    <img alt="가정교회" src="/images/sub/visual4.jpg" />
+  <!--@else if($mid == "deboard" || $mid == "minews" || $mid == "event" || $mid == "frgallery" || $mid == "credit" || $mid == "newfam" || $mid == "religious" || $mid == "news" || $mid == "praise" || $mid == "warehouse" || $mid == "finance" || $mid == "upgrade" || $mid == "photos")-->
+    <img alt="나눔터" src="/images/sub/visual5.jpg" />
+  <!--@else if($mid == "happy1")-->
+    <img alt="행복한방송국" src="/images/sub/visual6.jpg" />
+  <!--@else-->
+    <img src="/images/sub/visual7.jpg" />
+  <!--@end-->
+</div>
+
+<div class="sub_menu">
+  <div class="inner">
+    <ul loop="$global_menu->list=>$key1,$val1" cond="$val1['selected'] && $val1['list']">
+      <li loop="$val1['list']=>$key2,$val2" class="active"|cond="$val2['selected']" style="display:none"|cond="$val2['text']=='개인정보처리방침' ">
+        <a href="{$val2['href']}" target="_blank"|cond="$val2['open_window']=='Y'">{$val2['link']}</a>
+        <ul cond="$val2['list']">
+          <li loop="$val2['list']=>$key3,$val3" class="active"|cond="$val3['selected']">
+            <a href="{$val3['href']}" target="_blank"|cond="$val3['open_window']=='Y'">{$val3['link']}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!--@if($mid == "index")-->
+	<link rel="stylesheet" href="/css/main.css" />
+<!--@else-->
+	<link rel="stylesheet" href="/css/sub.css" />
+<!--@end-->
+
+
+<div id="container">
+  <div class="sub_page_view">
+    <span><!--@if($mid != "login")--><a href="/">홈</a> > <a href="{$val1['href']}" target="_blank"|cond="$val1['open_window']=='Y'" loop="$global_menu->list=>$key1,$val1" cond="$val1['selected']">{$val1['link']}</a> > {$module_info->browser_title}<!--@end--></span>
+  </div>
+  <!--@if($mid != "login")-->
+  <div class="line"></div>
+  <div align="center" style="line-height:35px;">
+    <font style="font-size:22px;"><b>{$module_info->browser_title}</b></font>
+  </div>
+  <!--@end-->
+  {$content}
+</div>
+<!--@end-->
+
+</div> <!-- container //-->
+
+
+<div class="scroll-fade-inner">
+
+
+<!--@if($mid == "1index")-->
+  <!-- ICON SCROLL STRIP -->
+  <div class="section7-wrap">
+    <button type="button" class="section7-arrow section7-arrow-left" aria-label="이전">
+      <svg viewBox="0 0 24 24"><path d="M15 6L9 12L15 18"></path></svg>
+    </button>
+    <div class="section7" id="section7Scroller">
+      <ul id="section7Track">
+        <li style="background-color:rgba(155,55,55,0.6);">
+          <a href="/happysongs/">
+            <img class="off" src="/images/bt_icon1_off.png" alt="행복한찬양">
+            <img class="on" src="/images/bt_icon1_on.png" alt="행복한찬양">
+            <div></div><h4>1행복한찬양</h4>
+          </a>
+        </li>
+        <li style="background-color:rgba(55,155,55,0.5);">
+          <a href="/missionary_prayer">
+            <img class="off" src="/images/bt_icon4_off.png" alt="선교지기도">
+            <img class="on" src="/images/bt_icon4_on.png" alt="선교지기도">
+            <div></div><h4>2선교지기도</h4>
+          </a>
+        </li>
+        <li style="background-color:rgba(155,155,55,0.5);">
+          <a href="?mid=semina">
+            <img class="off" src="/images/bt_icon2_off.png" alt="세미나">
+            <img class="on" src="/images/bt_icon2_on.png" alt="세미나">
+            <div></div><h4>3세미나안내</h4>
+          </a>
+        </li>
+        <li style="background-color:rgba(55,55,195,0.5);">
+          <a href="http://www.housechurchministries.org" target="_blank" rel="noopener noreferrer">
+            <img class="off" src="/images/bt_icon3_off.png" alt="국제가사원">
+            <img class="on" src="/images/bt_icon3_on.png" alt="국제가사원">
+            <div></div><h4>4국제사사원</h4>
+          </a>
+        </li>
+        <li style="background-color:rgba(155,55,55,0.6);">
+          <a href="/happysongs/">
+            <img class="off" src="/images/bt_icon1_off.png" alt="행복한찬양">
+            <img class="on" src="/images/bt_icon1_on.png" alt="행복한찬양">
+            <div></div><h4>5행복한찬양</h4>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <button type="button" class="section7-arrow section7-arrow-right" aria-label="다음">
+      <svg viewBox="0 0 24 24"><path d="M9 6L15 12L9 18"></path></svg>
+    </button>
+	
+  </div> <!-- ICON SCROLL STRIP -->
+<!--@end-->
+
+</div> <!--scroll-fade-inner //-->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- ==============================
+     FOOTER
+============================== -->
+<div id="footer" style="width: 100%">
+  <div class="footer-inner">
+      <div class="footer-logo">
+        <a href="/"><img src="/images/logo_white01.png" alt="행복한교회 로고"></a>
+      </div>
+      <nav class="footer-nav">
+        <a href="/church_intro">교회소개</a>	  
+        <a href="/famchurch">가정교회</a>
+        <a href="/happy_calendar">행사및일정</a>
+        <a href="/sermonvod">행복한TV</a>
+        <a href="/live">온라인예배</a>
+       <a href="/photos">교회갤러리</a>
+      </nav>
+
+    <div class="footer-links">
+      <div class="footer-social">
+	    <a href="#" class="fa-brands fa-youtube" aria-label="YouTube"></a>
+	    <a href="#" class="fa-brands fa-instagram" aria-label="Instagram"></a>		
+	    <a href="#" class="fa-brands fa-facebook" aria-label="Facebook"></a>				
+      </div>
+	  
+      <address style="text-align:left;line-height:1.5;">		
+        <a href="/">대한예수교 장로회(합동) 행복한교회</a> | 담임목사 손근석<br>
+        대전 유성구 반석로 11번길 90-23 | <a href="tel:042)826-9191">042)826-9191</a><br>
+  		Love & Mission Community Church, Senior Pastor: Geun-Seok Son<br>		
+         <a href="/privacyProtection">개인정보취급방침</a><br><br>
+ 		ⓒ 2026 행복한교회. All Rights Reserved.
+		</address>
+
+    </div>
+  </div>
+
+
+<load target="/js/jquery.bxslider.min.js" />
+<load target="/js/common.js" />
+<!-- camera.min.js 제거: n.easing 오류 원인. bxSlider 단독 사용 -->
+<!-- jquery.easing 플러그인 CDN 추가 (bxSlider 의 easeInOut 계열 이징 지원) -->
+<script src="https://cdn.jsdelivr.net/npm/jquery.easing@1.4.1/jquery.easing.min.js"></script>
+
+<script>
+function setCookie(name, value, expiredays) {
+  var todayDate = new Date();
+  todayDate.setDate(todayDate.getDate() + expiredays);
+  document.cookie = name + "=" + escape(value) + "; path=/; expires=" + todayDate.toGMTString() + ";";
+}
+function closeWin(div, chk, cookname) {
+  if (document.getElementById(chk).checked) { setCookie(cookname, "done", 1); }
+  jQuery("#divpop").slideUp();
+}
+window.onload = function() {
+  var client = function(keyword, spliter) {
+    var agent = navigator.userAgent.toLowerCase();
+    return agent.indexOf(keyword) > -1 ? parseFloat(agent.split(spliter || keyword).pop().replace(/^[^\w;]+/, '')) : null;
+  };
+  var ie = client('msie') || client('trident', 'rv:');
+  if (ie && ie < 10) {
+    cookiedata = document.cookie;
+    if (cookiedata.indexOf("maindiv=done") < 0) { jQuery("#divpop").css('display','block'); }
+    else { jQuery("#divpop").css('display','none'); }
+  }
+};
+</script>
+
+<!-- bxSlider full-width 강제 reflow
+     Rhymix 슬라이드 위젯이 초기화된 직후 wrapper 너비를 재설정 -->
+<script>
+(function () {
+  function fixHeroSlider() {
+    var hero = document.querySelector('.section-hero');
+    if (!hero) return;
+    var bxWrap = hero.querySelector('.bx-wrapper');
+    var bxView = hero.querySelector('.bx-viewport');
+    var bxList = hero.querySelector('.bxslider');
+    var w = hero.offsetWidth;
+    if (!w) return;
+
+    if (bxWrap) { bxWrap.style.setProperty('width', '100%', 'important'); bxWrap.style.setProperty('max-width', w + 'px', 'important'); }
+    if (bxView) { bxView.style.setProperty('width', '100%', 'important'); }
+    if (bxList) {
+      bxList.style.setProperty('width', '100%', 'important');
+      Array.from(bxList.children).forEach(function (li) {
+        li.style.setProperty('width', w + 'px', 'important');
+        var img = li.querySelector('img');
+        if (img) { img.style.setProperty('width', '100%', 'important'); img.style.setProperty('max-width', '100%', 'important'); }
+      });
+    }
+    // bxSlider 인스턴스 resize 트리거
+    if (window.jQuery) {
+      try { jQuery('.section-hero .bxslider').trigger('resize'); } catch(e) {}
+    }
+  }
+
+  // DOMContentLoaded + 100ms / 500ms / 1000ms 후 재시도
+  document.addEventListener('DOMContentLoaded', function () {
+    fixHeroSlider();
+    [100, 500, 1000].forEach(function (ms) { setTimeout(fixHeroSlider, ms); });
+  });
+
+  // window resize 시에도 재적용
+  window.addEventListener('resize', fixHeroSlider, { passive: true });
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var hamburger = document.getElementById('mbHamburger');
+  var navView   = document.getElementById('mbNavView');
+  var navBg     = document.querySelector('.mb_nav_bg');
+  if (!hamburger || !navView || !navBg) return;
+
+  /* 서브메뉴 있는 li에 has-child 마킹 */
+  navView.querySelectorAll('.bottom > ul > li').forEach(function (li) {
+    if (li.querySelector(':scope > ul')) li.classList.add('has-child');
+  });
+
+  function openMenu() {
+    hamburger.classList.add('is-open');
+    navView.classList.add('is-open');
+    navBg.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    hamburger.classList.remove('is-open');
+    navView.classList.remove('is-open');
+    navBg.classList.remove('is-open');
+    document.body.style.overflow = '';
+    navView.querySelectorAll('.bottom > ul > li.open').forEach(function (li) {
+      li.classList.remove('open');
+    });
+  }
+
+  hamburger.addEventListener('click', function () {
+    navView.classList.contains('is-open') ? closeMenu() : openMenu();
+  });
+  navBg.addEventListener('click', closeMenu);
+
+  /* 1depth 클릭: 서브메뉴 토글 또는 페이지 이동 */
+  navView.querySelectorAll('.bottom > ul > li > a').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var li      = anchor.parentElement;
+      var subMenu = li.querySelector(':scope > ul');
+      if (!subMenu) { closeMenu(); return; }          /* 하위메뉴 없으면 이동 */
+      e.preventDefault();
+      if (li.classList.contains('open')) {
+        li.classList.remove('open');
+      } else {
+        navView.querySelectorAll('.bottom > ul > li.open').forEach(function (x) { x.classList.remove('open'); });
+        li.classList.add('open');
+      }
+    });
+  });
+});
+</script>
+
+<!-- Section7 Carousel Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var wrap = document.querySelector('.section7-wrap');
+  var scroller = document.getElementById('section7Scroller');
+  var track = document.getElementById('section7Track');
+  var prevBtn = document.querySelector('.section7-arrow-left');
+  var nextBtn = document.querySelector('.section7-arrow-right');
+  if (!wrap || !scroller || !track) return;
+
+  var stepSize = 120;
+  var autoSlideDelay = 3000;
+  var autoTimer = null;
+  var rafId = null;
+  var isAnimating = false;
+  var isDown = false;
+  var startX, startScrollLeft, dragDistance, wasDragged;
+  var originalSetWidth = 0;
+  var resumeTimer = null;
+
+  function refreshMetrics() {
+    var items = track.querySelectorAll(':scope > li');
+    if (!items.length) return;
+    stepSize = items[0].offsetWidth;
+    originalSetWidth = stepSize * (items.length / 2);
+  }
+
+  function buildClones() {
+    var origItems = Array.from(track.querySelectorAll(':scope > li'));
+    origItems.forEach(function(item) { track.appendChild(item.cloneNode(true)); });
+    origItems.forEach(function(item) { track.insertBefore(item.cloneNode(true), track.firstChild); });
+  }
+
+  function jumpToOriginalStart() {
+    var items = track.querySelectorAll(':scope > li');
+    var count = items.length;
+    scroller.scrollLeft = stepSize * Math.floor(count / 3);
+    originalSetWidth = stepSize * Math.floor(count / 3);
+  }
+
+  function normalizeLoopPosition() {
+    if (!originalSetWidth) return;
+    var sl = scroller.scrollLeft;
+    if (sl < originalSetWidth * 0.5) { scroller.scrollLeft = sl + originalSetWidth; }
+    else if (sl > originalSetWidth * 1.5) { scroller.scrollLeft = sl - originalSetWidth; }
+  }
+
+  function updateArrows() {
+    if (prevBtn) prevBtn.style.opacity = '1';
+    if (nextBtn) nextBtn.style.opacity = '1';
+  }
+
+  function stopRafAnimation() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } isAnimating = false; }
+
+  function easeInOutCubic(t) { return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+  function easeOutCubic(t) { return 1 - Math.pow(1-t, 3); }
+
+  function animateScrollTo(target, duration, easing, done) {
+    stopRafAnimation();
+    var start = scroller.scrollLeft;
+    var change = target - start;
+    var startTime = null;
+    if (Math.abs(change) < 0.5) { scroller.scrollLeft = target; if (typeof done === 'function') done(); return; }
+    isAnimating = true;
+    function frame(ts) {
+      if (!startTime) startTime = ts;
+      var elapsed = ts - startTime;
+      var progress = Math.min(elapsed/duration, 1);
+      scroller.scrollLeft = start + change * easing(progress);
+      normalizeLoopPosition();
+      if (progress < 1 && !isDown) { rafId = requestAnimationFrame(frame); }
+      else { scroller.scrollLeft = target; normalizeLoopPosition(); stopRafAnimation(); if (typeof done === 'function') done(); }
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function scrollByStep(dir) {
+    stopRafAnimation();
+    animateScrollTo(scroller.scrollLeft + stepSize * dir, 820, easeInOutCubic, function(){ normalizeLoopPosition(); });
+  }
+
+  function autoSlideNext() {
+    if (isAnimating || isDown) return;
+    var target = scroller.scrollLeft + stepSize;
+    animateScrollTo(target + Math.round(stepSize * 0.1), 900, easeInOutCubic, function() {
+      normalizeLoopPosition();
+      animateScrollTo(target, 360, easeOutCubic, function(){ normalizeLoopPosition(); });
+    });
+  }
+
+  function stopAutoSlide() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  function startAutoSlide() { stopAutoSlide(); autoTimer = setInterval(function(){ if(!isDown&&!isAnimating) autoSlideNext(); }, autoSlideDelay); }
+  function pauseAndResume() { stopAutoSlide(); clearTimeout(resumeTimer); resumeTimer = setTimeout(startAutoSlide, 4200); }
+
+  if (prevBtn) prevBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); scrollByStep(-1); pauseAndResume(); });
+  if (nextBtn) nextBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); scrollByStep(1); pauseAndResume(); });
+
+  scroller.addEventListener('mousedown', function(e){ if(e.button!==0) return; stopRafAnimation(); isDown=true; startX=e.pageX; startScrollLeft=scroller.scrollLeft; dragDistance=0; wasDragged=false; stopAutoSlide(); });
+  window.addEventListener('mousemove', function(e){ if(!isDown) return; e.preventDefault(); var dx=e.pageX-startX; dragDistance=Math.abs(dx); if(dragDistance>8) wasDragged=true; scroller.scrollLeft=startScrollLeft-dx; normalizeLoopPosition(); });
+  window.addEventListener('mouseup', function(){ if(!isDown) return; isDown=false; normalizeLoopPosition(); pauseAndResume(); setTimeout(function(){ wasDragged=false; dragDistance=0; },0); });
+  scroller.addEventListener('mouseenter', stopAutoSlide);
+  scroller.addEventListener('mouseleave', function(){ if(!isDown) startAutoSlide(); });
+  scroller.addEventListener('touchstart', function(){ stopRafAnimation(); pauseAndResume(); }, {passive:true});
+  scroller.addEventListener('wheel', function(e){ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ e.preventDefault(); stopRafAnimation(); scroller.scrollLeft+=e.deltaY; normalizeLoopPosition(); pauseAndResume(); } }, {passive:false});
+
+  buildClones();
+  refreshMetrics();
+  jumpToOriginalStart();
+  updateArrows();
+  startAutoSlide();
+  window.addEventListener('resize', function(){ stopRafAnimation(); refreshMetrics(); normalizeLoopPosition(); updateArrows(); });
+});
+</script>
+
+<!-- Scroll Fade Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var target = document.querySelector('.scroll-fade-section');
+  if (!target) return;
+  function revealOnScroll() {
+    if (target.getBoundingClientRect().top < window.innerHeight * 0.88) {
+      target.classList.add('is-visible');
+      window.removeEventListener('scroll', revealOnScroll);
+    }
+  }
+  window.addEventListener('scroll', revealOnScroll, {passive:true});
+  revealOnScroll();
+});
+</script>
+
+<!-- Calendar Toggle Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('calendarToggleBox');
+  var btn = document.getElementById('calendarToggleBtn');
+  var inner = document.getElementById('calendarInner');
+  var text = document.getElementById('calendarToggleText');
+  if (!box || !btn || !inner) return;
+  var STORAGE_KEY = 'happy_calendar_fold_state';
+  function setExpanded(expanded) {
+    if (expanded) {
+      box.classList.remove('is-collapsed');
+      btn.setAttribute('aria-expanded', 'true');
+      if (text) text.textContent = '행복한교회 행사일정 접기';
+      try { localStorage.setItem(STORAGE_KEY, 'expanded'); } catch(e) {}
+    } else {
+      box.classList.add('is-collapsed');
+      btn.setAttribute('aria-expanded', 'false');
+      if (text) text.textContent = '행복한교회 행사일정 보기';
+      try { localStorage.setItem(STORAGE_KEY, 'collapsed'); } catch(e) {}
+    }
+  }
+  var savedState = null;
+  try { savedState = localStorage.getItem(STORAGE_KEY); } catch(e) {}
+  setExpanded(savedState === 'expanded');
+  btn.addEventListener('click', function () { setExpanded(box.classList.contains('is-collapsed')); });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var toggleButtons = document.querySelectorAll('.np-toggle');
+
+  toggleButtons.forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      var item = btn.closest('.np-item');
+      if (!item) return;
+
+      var isOpen = item.classList.contains('is-open');
+      item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+});
+</script>
+
+<script>
+(function() {
+  function applyBg() {
+    var wrap   = document.querySelector('.news-image-wrap');
+    var hidden = document.querySelector('#news-widget-hidden');
+    if (!wrap || !hidden) return;
+
+    var imgs = hidden.querySelectorAll('img');
+    var found = null;
+    imgs.forEach(function(img) {
+      if (img.src && !found) found = img;
+    });
+
+    if (!found || !found.src) {
+      setTimeout(applyBg, 400);
+      return;
+    }
+
+    console.log('[news] 배경 적용:', found.src);
+    wrap.style.backgroundImage    = 'url("' + found.src + '")';
+    wrap.style.backgroundSize     = 'cover';
+    wrap.style.backgroundPosition = 'center';
+    wrap.style.backgroundRepeat   = 'no-repeat';
+  }
+
+  window.addEventListener('load', function() { setTimeout(applyBg, 800); });
+})();
+</script>
+
+
+<script>
+(function() {
+  var heroImgs = [];
+  var current  = 0;
+  var wrap     = null;
+  var timer    = null;
+  var INTERVAL = 5000;
+
+  function setBg(idx) {
+    var src = heroImgs[idx];
+    if (src.indexOf('http') !== 0) src = location.origin + src;
+    wrap.style.backgroundImage = 'url("' + src + '")';
+    updatePager(idx);
+  }
+
+  function goPrev() {
+    clearInterval(timer);
+    current = (current - 1 + heroImgs.length) % heroImgs.length;
+    setBg(current);
+    startAuto();
+  }
+
+  function goNext() {
+    clearInterval(timer);
+    current = (current + 1) % heroImgs.length;
+    setBg(current);
+    startAuto();
+  }
+
+  function startAuto() {
+    if (heroImgs.length > 1) {
+      timer = setInterval(goNext, INTERVAL);
+    }
+  }
+
+  function buildPager() {
+    var pager = document.querySelector('.hero-pager');
+    if (!pager) return;
+    pager.innerHTML = '';
+    heroImgs.forEach(function(_, i) {
+      var dot = document.createElement('div');
+      dot.className = 'hero-pager-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', function() {
+        clearInterval(timer);
+        current = i;
+        setBg(current);
+        startAuto();
+      });
+      pager.appendChild(dot);
+    });
+  }
+
+  function updatePager(idx) {
+    var dots = document.querySelectorAll('.hero-pager-dot');
+    dots.forEach(function(d, i) {
+      d.classList.toggle('active', i === idx);
+    });
+  }
+
+  function bindSwipe() {
+    var startX = 0;
+    wrap.addEventListener('touchstart', function(e) {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+    wrap.addEventListener('touchend', function(e) {
+      var diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) {
+        diff > 0 ? goNext() : goPrev();
+      }
+    }, { passive: true });
+  }
+
+  function bindButtons() {
+    var btnPrev = document.querySelector('.hero-btn-prev');
+    var btnNext = document.querySelector('.hero-btn-next');
+    if (btnPrev) btnPrev.addEventListener('click', goPrev);
+    if (btnNext) btnNext.addEventListener('click', goNext);
+  }
+
+  /* ← IIFE 안에 통합 — current 접근 가능 */
+function bindHeroClick() {
+  var heroInner = document.querySelector('.hero-inner');
+  if (!heroInner) return;
+
+  /* 비로그인만 차단 — 로그인 사용자(관리자 포함) 모두 클릭 허용 */
+  if (!window.HERO_IS_EDITOR) {
+    heroInner.style.cursor = 'default';
+    return;
+  }
+
+  heroInner.style.cursor = 'pointer';
+  heroInner.addEventListener('click', function(e) {
+    if (e.target.closest('.hero-btn') || e.target.closest('.hero-pager')) return;
+    var hidden = document.querySelector('#hero-widget-hidden');
+    if (!hidden) return;
+    var divs = hidden.querySelectorAll('[data-src]');
+    var link = divs[current] ? divs[current].getAttribute('data-link') : null;
+    if (link) window.location.href = link;
+  });
+}
+
+  function init() {
+    wrap = document.querySelector('.hero-inner');
+    var hidden = document.querySelector('#hero-widget-hidden');
+    if (!wrap || !hidden) return;
+
+    var divs = hidden.querySelectorAll('[data-src]');
+    if (!divs.length) { setTimeout(init, 500); return; }
+
+    divs.forEach(function(el) {
+      var src = el.getAttribute('data-src');
+      if (src) heroImgs.push(src);
+    });
+
+    if (!heroImgs.length) { setTimeout(init, 500); return; }
+
+    console.log('[hero] ' + heroImgs.length + '장');
+    setBg(0);
+    buildPager();
+    bindButtons();
+    bindSwipe();
+    startAuto();
+    bindHeroClick();
+  }
+
+  window.addEventListener('load', function() { setTimeout(init, 800); });
+})();
+</script>
+
+<script>
+(function() {
+  var COLS      = 4;   /* 한 번에 보여줄 카드 수 */
+  var cards     = [];  /* {src, title, link} */
+  var current   = 0;   /* 현재 페이지 (0-based) */
+  var track     = null;
+  var totalPages = 0;
+
+  /* zbxe 렌더링된 위젯에서 데이터 추출 */
+  function extractCards() {
+    var hidden = document.querySelector('#gallery-widget-hidden');
+    if (!hidden) return [];
+
+    var result = [];
+
+    /* 썸네일 img 탐색 */
+    var imgs = hidden.querySelectorAll('img');
+    imgs.forEach(function(img) {
+      if (!img.src || img.src.indexOf('data:') === 0) return;
+      /* 썸네일 URL 패턴 필터 */
+      if (img.src.indexOf('/files/thumbnails') === -1 &&
+          img.src.indexOf('/thumbnails') === -1) return;
+
+      var link = '';
+      var title = '';
+      var a = img.closest('a');
+      if (a) link = a.href;
+
+      /* 제목 찾기 */
+      var li = img.closest('li') || img.closest('.item') || img.closest('.board-list-item');
+      if (li) {
+        var titleEl = li.querySelector('.title') || li.querySelector('strong') || li.querySelector('a');
+        if (titleEl) title = titleEl.textContent.trim();
+      }
+
+      result.push({ src: img.src, link: link, title: title });
+    });
+
+    return result;
+  }
+
+  /* 카드 DOM 생성 */
+  function buildCards() {
+    track = document.getElementById('galleryTrack');
+    if (!track) return;
+    track.innerHTML = '';
+
+    cards.forEach(function(card) {
+      var div = document.createElement('div');
+      div.className = 'gallery-card';
+
+      var img = document.createElement('img');
+      img.src = card.src;
+      img.alt = card.title || '';
+      img.loading = 'lazy';
+      div.appendChild(img);
+
+      if (card.title) {
+        var t = document.createElement('div');
+        t.className = 'gallery-card-title';
+        t.textContent = card.title;
+        div.appendChild(t);
+      }
+
+      if (card.link) {
+        div.addEventListener('click', function() {
+          window.location.href = card.link;
+        });
+      }
+
+      track.appendChild(div);
+    });
+  }
+
+  /* 페이지 이동 */
+  function goTo(page) {
+    if (!track) return;
+    var cardWidth  = track.querySelector('.gallery-card');
+    if (!cardWidth) return;
+
+    var cardW   = cardWidth.offsetWidth;
+    var gap     = 16;
+    var offset  = page * COLS * (cardW + gap);
+
+    track.style.transform = 'translateX(-' + offset + 'px)';
+    current = page;
+    updatePager();
+    updateButtons();
+  }
+
+  /* 페이저 */
+  function buildPager() {
+    var pager = document.getElementById('galleryPager');
+    if (!pager) return;
+    pager.innerHTML = '';
+    for (var i = 0; i < totalPages; i++) {
+      (function(idx) {
+        var dot = document.createElement('div');
+        dot.className = 'gallery-pager-dot' + (idx === 0 ? ' active' : '');
+        dot.addEventListener('click', function() { goTo(idx); });
+        pager.appendChild(dot);
+      })(i);
+    }
+  }
+
+  function updatePager() {
+    var dots = document.querySelectorAll('.gallery-pager-dot');
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+  }
+
+  function updateButtons() {
+    var btnPrev = document.querySelector('.gallery-btn-prev');
+    var btnNext = document.querySelector('.gallery-btn-next');
+    if (btnPrev) btnPrev.disabled = current === 0;
+    if (btnNext) btnNext.disabled = current >= totalPages - 1;
+  }
+
+  /* 버튼 바인딩 */
+  function bindButtons() {
+    var btnPrev = document.querySelector('.gallery-btn-prev');
+    var btnNext = document.querySelector('.gallery-btn-next');
+    if (btnPrev) btnPrev.addEventListener('click', function() {
+      if (current > 0) goTo(current - 1);
+    });
+    if (btnNext) btnNext.addEventListener('click', function() {
+      if (current < totalPages - 1) goTo(current + 1);
+    });
+  }
+
+  /* 터치 스와이프 */
+  function bindSwipe() {
+    var viewport = document.querySelector('.gallery-slider-viewport');
+    if (!viewport) return;
+    var startX = 0;
+    viewport.addEventListener('touchstart', function(e) {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+    viewport.addEventListener('touchend', function(e) {
+      var diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0 && current < totalPages - 1) goTo(current + 1);
+        if (diff < 0 && current > 0) goTo(current - 1);
+      }
+    }, { passive: true });
+  }
+
+  /* 초기화 */
+  function init() {
+    cards = extractCards();
+    if (!cards.length) {
+      setTimeout(init, 500);
+      return;
+    }
+
+    console.log('[gallery] ' + cards.length + '장');
+    totalPages = Math.ceil(cards.length / COLS);
+
+    buildCards();
+    buildPager();
+    bindButtons();
+    bindSwipe();
+    updateButtons();
+  }
+
+  window.addEventListener('load', function() { setTimeout(init, 900); });
+})();
+</script>

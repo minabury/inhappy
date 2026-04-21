@@ -1,0 +1,901 @@
+<li><button onclick="capture()">캡처</button></li>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<load target="/css/reset.css" />
+<load target="/css/base.css" />
+<load target="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" />
+
+<!--@if($mid == "index")-->
+<link rel="stylesheet" href="/css/main.css" />
+<!--@else-->
+<link rel="stylesheet" href="/css/sub.css" />
+<!--@end-->
+<!--@if($mid == "index")-->
+
+<style>
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+	src: url('/fonts/Pretendard/variable/woff2/PretendardVariable.woff2') format('woff2-variations');
+}
+
+img {
+	border-radius: 0.1em;
+	border: 5px solid #ccc;
+	padding: 3px;
+	box-sizing: border-box;
+}
+
+.box_wide {
+	position: relative;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 150px;
+	background-color: #9AA;
+}
+
+.calendar_inner {
+	flex: 1 1 180px;
+	display: block;
+	margin-top: 7px;
+	margin-left: 3px;
+	margin-right: 5px;
+	padding: 3px;
+	width: 100%;
+	min-width: 300px;
+	max-width: 1280px;
+	border-radius: 0 !important;
+	border: 0;
+	background-color: transparent;
+	box-sizing: border-box;
+}
+
+.box:hover {
+	transform: translateY(-2px);
+	box-shadow: 2px 2px 3px #aaa;
+}
+
+.section1 {
+	position: relative;
+	overflow: hidden;
+}
+
+.section1-inner {
+	position: absolute;
+	inset: 0;
+	z-index: 20;
+	display: flex;
+	justify-content: center;
+/*	align-items: center; */
+	padding: 20px 0 0 30px;
+	box-sizing: border-box;
+}
+
+.section1 > img {
+	width: 100%;
+	display: block;
+}
+
+.section1-text {
+	width: 100%;
+	max-width: 1200px;
+	top: 120px;
+	left: 125px;
+	z-index: 10;
+	color: #fff;
+	text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+	font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+	box-sizing: border-box;
+}
+
+.section1-text h2 {
+	margin: 0 0 10px;
+	font-size: 32px;
+	line-height: 1.2;
+	background: none;
+	color: #fff;
+	text-align: left;
+}
+
+.section1-text p {
+	margin: 0;
+	font-size: 24px;
+	line-height: 1.5;
+	font-weight: 800;
+}
+
+/* =========================
+   section7 반응형 최종본
+========================= */
+
+.section7 {
+	clear: both;
+	width: 100%;
+	max-width: 1280px;
+	margin: 20px auto 40px auto;
+	padding: 0 10px;
+	box-sizing: border-box;
+}
+
+.section7 ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: stretch;
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	box-sizing: border-box;
+}
+
+.section7 ul li {
+	position: relative;
+	float: none !important;
+	flex: 0 0 calc((100% - 70px) / 6);
+	max-width: calc((100% - 70px) / 6);
+	width: auto !important;
+	min-height: 220px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-radius: 0.5em;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.section7 ul li a {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: 100%;
+	min-height: 220px;
+	padding: 24px 12px;
+	text-decoration: none;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+.section7 ul li img {
+	display: block;
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+	border: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	margin: 0 auto;
+	box-sizing: border-box;
+}
+
+.section7 ul li img.on {
+	display: none;
+}
+
+.section7 ul li:hover img.off {
+	display: none;
+}
+
+.section7 ul li:hover img.on {
+	display: block;
+}
+
+.section7 ul li div {
+	width: 70px;
+	height: 6px;
+	border-radius: 999px;
+	background: rgba(220,220,220,0.9);
+	margin: 2px auto 0;
+	flex: 0 0 auto;
+}
+
+.section7 ul li h4 {
+	margin: 0;
+	font-size: 18px;
+	line-height: 1.35;
+	font-weight: 700;
+	color: #222;
+	word-break: keep-all;
+}
+
+.section7 ul li p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #444;
+	word-break: keep-all;
+}
+
+.section7 ul:after,
+.section7:after {
+	content: none !important;
+	display: none !important;
+	clear: none !important;
+}
+
+/* 1100px 이하: 3열 */
+@media (max-width: 1100px) {
+	.section7 ul li {
+		flex: 0 0 calc((100% - 28px) / 3);
+		max-width: calc((100% - 28px) / 3);
+	}
+}
+
+/* 860px 이하: 2열 */
+@media (max-width: 860px) {
+	.section7 {
+		padding: 0 8px;
+	}
+
+	.section7 ul {
+		gap: 12px;
+	}
+
+	.section7 ul li {
+		flex: 0 0 calc((100% - 12px) / 2);
+		max-width: calc((100% - 12px) / 2);
+		min-height: 200px;
+	}
+
+	.section7 ul li a {
+		min-height: 200px;
+		padding: 20px 10px;
+	}
+
+	.section7 ul li img {
+		width: 64px;
+		height: 64px;
+	}
+
+	.section7 ul li h4 {
+		font-size: 17px;
+	}
+}
+
+/* 480px 이하: 2열 유지 */
+@media (max-width: 480px) {
+	.section1-text h2 { font-size: 30px; }
+	.section1-text p { font-size: 18px; }
+
+	.section7 {
+		margin: 16px auto 28px auto;
+		padding: 0 6px;
+	}
+
+	.section7 ul {
+		gap: 10px;
+	}
+
+	.section7 ul li {
+		flex: 0 0 calc((100% - 10px) / 2);
+		max-width: calc((100% - 10px) / 2);
+		min-height: 180px;
+		border-radius: 0.4em;
+	}
+
+	.section7 ul li a {
+		min-height: 180px;
+		padding: 16px 8px;
+		gap: 8px;
+	}
+
+	.section7 ul li img {
+		width: 56px;
+		height: 56px;
+	}
+
+	.section7 ul li div {
+		width: 56px;
+		height: 5px;
+	}
+
+	.section7 ul li h4 {
+		font-size: 15px;
+		line-height: 1.3;
+	}
+}
+
+/* 360px 이하: 1열 */
+@media (max-width: 360px) {
+	.section7 ul li {
+		flex: 0 0 100%;
+		max-width: 100%;
+		min-height: 160px;
+	}
+
+	.section7 ul li a {
+		min-height: 160px;
+	}
+}
+</style>
+
+<div id="divpop">
+	<div class="br-area">
+		<div class="br-copy">
+		지금 사용하고 계신 브라우저는 오래되었습니다.<br>
+		알려진 보안 취약점이 존재하며, 새로운 웹사이트가 깨져 보일 수도 있습니다.<br>
+		최신 브라우저로 업데이트 하세요!
+		</div>
+		<div class="br-icon">
+			<ul>
+				<li><p><a href="https://www.google.com/chrome/browser/desktop/index.html" target="_blank"><img src="/images/browser1.png"></a></p><p><a href="https://www.google.com/chrome/browser/desktop/index.html" target="_blank">Chrome</a></p></li>
+				<li><p><a href="http://www.mozilla.com/firefox/" target="_blank"><img src="/images/browser2.png"></a></p><p><a href="http://www.mozilla.com/firefox/" target="_blank">Firefox</a></p></li>
+				<li><p><a href="https://www.microsoft.com/ko-kr/download/internet-explorer.aspx" target="_blank"><img src="/images/browser3.png"></a></p><p><a href="https://www.microsoft.com/ko-kr/download/internet-explorer.aspx" target="_blank">Edge</a></p></li>
+				<li><p><a href="http://www.opera.com/ko" target="_blank"><img src="/images/browser4.png"></a></p><p><a href="http://www.opera.com/ko" target="_blank">Opera</a></p></li>
+			</ul>
+		</div>
+	</div>
+	<div class="br-close">
+		<input type="checkbox" id="chkbox" value="checkbox">오늘 하루 이 창을 열지 않음
+		<a href="javascript:closeWin('divpop', 'chkbox', 'maindiv');"><img src="/images/browser_close.png" class="c-bt"></a>
+	</div>
+</div>
+</div>
+
+<!-- 브라우저업데이트부분 끝-->
+<!--@end-->
+
+<!-- 로그인 사용자 정보 표시 //-->
+{@eval(base64_decode('JF9fQ29udGV4dC0+X1NFU1NJT04gPSAmJF9TRVNTSU9OOw=='))}
+{@$logged_info = Context::get('logged_info');}
+{@$user_name = $logged_info->user_name; }
+{@$mokjang = $logged_info->mokjang; }
+{@$phone_number = $logged_info->phone_number; }
+{@$login_name = $_SESSION['login_name']; }
+{@$login_phone = $_SESSION['login_phone']; }
+{@$login_usr = "";}
+
+<!--@if(strlen($logged_info->nick_name) > 0 )-->
+	<!--@if($mokjang =='교역자' )-->
+		<!--@if(trim($logged_info->user_name) =='이성호')-->
+			{@$login_usr = trim($logged_info->nick_name)."님"}
+		<!--@else-->
+			{@$login_usr = trim($logged_info->nick_name)."님"}
+		<!--@end-->
+	<!--@else if($mokjang =='목장미소속' || !$mokjang)-->
+		{@$login_usr =trim($logged_info->nick_name)."님" }
+	<!--@else-->
+		<!--@if(trim($logged_info->nick_name) =='휴대폰인증')-->
+			{@$login_usr =$login_name."님(<font color=navy>".trim($logged_info->nick_name)."</font>접속)"}
+		<!--@else-->
+			{@$login_usr =trim($logged_info->nick_name)."님"}
+		<!--@end-->
+	<!--@end-->
+	</font>
+	<!--@if(Context::get('logged_info')->is_admin =='Y')-->
+		{@$login_usr .= "<font style='font-size:10px;color:red'>[관리자]</font>";}
+	<!--@end-->
+<!--@end-->
+
+<div id="header" class="header_box">
+	<h1 class="logo"><a href="/"><img src="/images/logo6.png" alt="행복한교회 로고"></a></h1>
+
+	<div class="menu" style="border-radius:0.01em;border:0;padding-right:10px;">
+		<ul>
+		<!--@if($logged_info->user_id == "")-->
+			<li><a href="?mid=login&act=dispMemberLoginForm"><font size=2 color=blue><strong>로그인<strong></a></li>
+			<li><a href="?mid=login&act=dispMemberSignUpForm"><font size=2><strong>회원가입<strong></a></font></li>
+		<!--@else if($logged_info->user_id != "")-->
+			<li><div style="padding:0 0 0 10px;text-align:right; width:auto; font-size: 15px; color:#45b;font-weight:900;">{$login_usr;}</div></li>
+			<li><a href="?mid=login&act=dispMemberLogout">로그아웃</a></li>
+			<li><a href="?mid=login&act=dispMemberInfo">내 정보</a></li>
+			<li><a href="https://inhappy.dimode.co.kr" target="_new">디모데</a></li>
+			<li><a href="/myapp/call_sms.php" target="sms">문자발송</a></li>
+		<!--@end-->
+		<!--@if($logged_info->is_admin == "Y")-->
+			<li><a href="/admin">관리자</a></li>
+			<button onclick="capture()">캡처</button>
+		<!--@end-->
+			<li><div style="text-align:right; width:20px;"></div></li>
+		</ul>
+	</div>
+
+	<div class="nav">
+		<h1 class="logo_nav"><a href="/"><img src="/images/logo6.png" alt="행복한교회 로고"></a></h1>
+
+		<!--@if(Context::get('logged_info')->is_admin =='Y')-->
+{@
+$conn = mysqli_connect("localhost","root","happy9191","inhappyorg","3306");
+mysqli_select_db($conn, "inhappyorg");
+$sql = "select menu_srl, parent_srl, menu_item_srl, name, url,group_srls from xe_menu_item where menu_srl = '133' ORDER BY parent_srl, menu_item_srl asc limit 10";
+$res = mysqli_query($conn, $sql) or die(mysqli_error($conn));
+$obj = mysqli_fetch_array($res);
+}
+{@$name = $obj[3];}
+		<ul>
+			<li loop="$global_menu->list=>$key1,$val1" class="active"|cond="$val1['selected']">
+				<a href="{$val1['href']}" target="_blank"|cond="$val1['open_window']=='Y'" style="font-size:18px;">{$val1['link']}</a>
+				<ul cond="$val1['list']" class="sub_nav">
+					<li loop="$val1['list']=>$key2,$val2" class="active"|cond="$val2['selected']" style="display: none"|cond="$val2['text']=='개인정보취급방침' ">
+						<a href="{$val2['href']}" target="_blank"|cond="$val2['open_window']=='Y'">{$val2['link']}</a>
+					</li>
+				</ul>
+			</li>
+		</ul>
+		<!--@else-->
+		<ul>
+			<li loop="$global_menu->list=>$key1,$val1" class="active"|cond="$val1['selected']">
+				<a href="{$val1['href']}" target="_blank"|cond="$val1['open_window']=='Y'" class="main">{$val1['link']}</a>
+				<ul cond="$val1['list']" class="sub_nav">
+					<li loop="$val1['list']=>$key2,$val2" class="active"|cond="$val2['selected']" style="display: none"|cond="$val2['text']=='개인정보취급방침' ">
+						<a href="{$val2['href']}" target="_blank"|cond="$val2['open_window']=='Y'">{$val2['link']}</a>
+					</li>
+				</ul>
+			</li>
+		</ul>
+		<!--@end-->
+	</div>
+</div>
+
+<div class="mb_nav_view">
+	<div class="menu-bt-wrapper">
+		<div class="menu-bt">
+			<span class="menu-bt-line menu-bt-line1"></span>
+			<span class="menu-bt-line menu-bt-line2"></span>
+			<span class="menu-bt-line menu-bt-line3"></span>
+		</div>
+	</div>
+
+	<div class="top">
+		<div style="display: inline-block; float: right; width:250px; top:10px; font-size:12px;z-index:99999;">{$login_usr;}</div>
+		<ul>
+			<!--@if($logged_info->user_id == "")-->
+				<li><a href="?mid=login&act=dispMemberLoginForm">로그인</a></li>
+				<li><a href="?mid=login&act=dispMemberSignUpForm">회원가입</a></li>
+			<!--@else if($logged_info->user_id != "")-->
+				<li><a href="?mid=login&act=dispMemberLogout">로그아웃</a></li>
+				<li><a href="/myapp/call_sms.php" target="sms">문자발송</a></li>
+				<li><a href="?mid=login&act=dispMemberInfo">내 정보</a></li>
+			<!--@end-->
+			<li><a href="https://inhappy.dimode.co.kr" target="_new">디모데</a></li>
+			<!--@if($logged_info->is_admin == "Y")-->
+				<li><a href="/admin">관리자</a></li>
+			<!--@end-->
+		</ul>
+	</div>
+
+	<div class="bottom">
+		<ul>
+			<li loop="$global_menu->list=>$key1,$val1" class="active"|cond="$val1['selected']" class="first">
+				<a href="#">{$val1['link']}<span></span></a>
+				<ul cond="$val1['list']">
+					<li loop="$val1['list']=>$key2,$val2" class="active"|cond="$val2['selected']" style="display: none"|cond="$val2['text']=='개인정보처리방침' "><a href="{$val2['href']}" target="_blank"|cond="$val2['open_window']=='Y'">{$val2['link']}</a></li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+</div>
+
+<div class="mb_nav_bg"></div>
+
+<!--@if($mid == "index")-->
+<div id="contents">
+	<div class="cont_top">
+		<div class="section1">
+			<img class="zbxe_widget_output" widget="content" skin="slide" colorset="white" content_type="document" module_srls="263" list_type="gallery" tab_type="none" markup_type="list" list_count="10" cols_list_count="20" page_count="1" option_view="thumbnail" order_target="regdate" order_type="desc" thumbnail_width="1500" thumbnail_height="430" style="border-radius: 0px 0px 0px 0px;" />
+			<div class="section1-inner">
+				<div class="section1-text">
+					<h2>영혼구원하여 제자삼는<br>행복한교회</h2>
+					<p>감사, 용납, 기도</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="section2">
+			<div class="article1" style="border-radius: 0.5em; border:3px solid #fff;">
+				<div class="title" style="border-radius: 0.5em;border:1px solid #fff;">설교<br>영상</div>
+				<img class="zbxe_widget_output" widget="content" skin="default" colorset="white" content_type="document" module_srls="159,99562" category_srl="428" list_type="normal" tab_type="none" markup_type="list" list_count="1" page_count="1" option_view="title,sermon_date" show_browser_title="Y" show_comment_count="Y" show_trackback_count="Y" show_category="Y" show_icon="Y" order_target="regdate" order_type="desc" thumbnail_type="crop"/>
+			</div>
+			<div class="article2" style="border-radius: 0.5em; border:3px solid #fff;">
+				<div class="title" style="border-radius: 0.5em;border:1px solid #fff;">목회<br>칼럼</div>
+				<img class="zbxe_widget_output" widget="content" skin="default" colorset="white" content_type="document" module_srls="72016" list_type="normal" tab_type="none" markup_type="list" list_count="1" page_count="1" option_view="title,regdate" show_browser_title="Y" show_comment_count="Y" show_trackback_count="Y" show_category="Y" show_icon="Y" order_target="regdate" order_type="desc" thumbnail_type="crop" />
+			</div>
+		</div>
+	</div>
+
+	<div class="pc">
+	<div id="wrap">
+
+		<div class="section3">
+			<ul>
+				<li>
+					<a href="/sermonvod">
+						<img class="off" src="/image/bn01_off.png" title="6~12명이 가정에 모이는 교회공동체" style="border-radius:0.5em;border:3px solid #fff;">
+						<div class="on_bg">
+							<img class="on" src="/image/bn01_on.png" title="6~12명이 가정에 모이는 교회공동체">
+						</div>
+						<div class="title">
+							<h4>담임목사 설교</h4>
+							<p>담임목사 주일예배 설교</p>
+						</div>
+					</a>
+				</li>
+				<li>
+					<a href="/intro">
+						<img class="off" src="/image/bn02_off.png" title="행복한교회 담임목사 인사 및 소개" style="border-radius:0.5em;border:3px solid #fff;">
+						<div class="on_bg"><img class="on" src="/image/bn02_off.png" title="행복한교회 담임목사 인사 및 소개"></div>
+						<div class="title">
+							<h4>교회 소개</h4>
+							<p>행복한교회 소개 및 환영</p>
+						</div>
+					</a>
+				</li>
+				<li>
+					<a href="/missionary_prayer">
+						<img class="off" src="/image/bn03_off.png" title="가정교회 및 초원별 목장 소개" style="border-radius:0.5em;border:3px solid #fff;">
+						<div class="on_bg"><img class="on" src="/image/bn03_on.png" title="가정교회 및 초원별 목장 소개"></div>
+						<div class="title">
+							<h4>가정교회·목장</h4>
+							<p>가정교회 및 목장 소개</p>
+						</div>
+					</a>
+				</li>
+				<li>
+					<a href="?mid=happysongs">
+						<img class="off" src="/image/bn04_off.png" title="삶공부 소개 및 분가·평세·세례 등 간증 나늠" style="border-radius:0.5em;border:3px solid #fff;">
+						<div class="on_bg"><img class="on" src="/image/bn04_on.png" title="삶공부 소개 및 분가·평세·세례 등 간증 나늠"></div>
+						<div class="title">
+							<h4>삶공부·간증</h4>
+							<p>삶공부 소개, 간증</p>
+						</div>
+					</a>
+				</li>
+			</ul>
+		</div>
+
+		<div class="section3">
+			<ul>
+				<li>
+					<a href="?mid=sermonvod">
+						<img class="off" src="/image/bn05_off.png" title="1부,2부 주일연합예배 풀영상" style="border-radius:0.5em;border:3px solid #fff;">
+						<div class="on_bg"><img class="on" src="/image/bn05_on.png" title="1부,2부 주일연합예배 풀영상"></div>
+						<div class="title">
+							<h4>주일연합예배</h4>
+							<p>오전 9시,11시 본당3층</p>
+						</div>
+					</a>
+				</li>
+				<li>
+					<a href="/wed_worship">
+						<img class="off" src="/image/bn06_off.png" title="수요기도회" style="border-radius:0.5em;border:3px solid #fff;">
+						<div class="on_bg"><img class="on" src="/image/bn06_on.png" title="수요기도회"></div>
+						<div class="title">
+							<h4>수요기도회</h4>
+							<p>오후 7시30분, 본당3층</p>
+						</div>
+					</a>
+				</li>
+				<li>
+					<a href="/myapp/worship_review.php">
+						<img class="off" src="/image/bn08_off.png" title="새벽기도회" style="border-radius:0.5em;border:3px solid #fff;">
+						<div class="on_bg"><img class="on" src="/image/bn08_off.png" title="새벽기도회"></div>
+						<div class="title">
+							<h4>새벽기도회</h4>
+							<p>오전 5시30분,본당3층</p>
+						</div>
+					</a>
+				</li>
+				<li>
+					<a href="?mid=happysongs">
+						<img class="off" src="/image/bn04_off.png" title="주일(오전 9시,11시), 수요(19시30분), 새벽(월~금, 5시30분)" style="border-radius:0.5em;border:3px solid #fff;">
+						<div class="on_bg"><img class="on" src="/image/bn04_on.png" title="주일(오전 9시,11시), 수요(19시30분), 새벽(월~금, 5시30분)"></div>
+						<div class="title">
+							<h4>온라인예배</h4>
+							<p>정규예배 실황중계</p>
+						</div>
+					</a>
+				</li>
+			</ul>
+		</div>
+
+		<div class="section4">
+			<div class="article">
+				<div class="board" style="border-radius:0em;border:0.5px solid #fff;">
+					<ul>
+						<li class="title"><h4>교회주보 및 공지</h4></li>
+						<img widget="content" skin="default" colorset="white" content_type="document" module_srls="325, 173" list_type="normal" tab_type="none" markup_type="list" list_count="5" page_count="1" option_view="title" show_browser_title="N" show_comment_count="N" show_trackback_count="N" show_category="N" show_icon="N" order_target="module_srls,regdate" order_type="desc" thumbnail_type="crop" style="" />
+					</ul>
+				</div>
+				<div class="board" style="border-radius:0em;border:0.5px solid #fff;">
+					<ul>
+						<li class="title"><h4>목회자컬럼 및 목장모임나눔지</h4></li>
+						<img widget="content" skin="default" colorset="white" content_type="document" module_srls="317, 72016" list_type="normal" tab_type="none" markup_type="list" list_count="5" page_count="1" option_view="title" show_browser_title="N" show_comment_count="N" show_trackback_count="N" show_category="N" show_icon="N" order_target="module_srls,regdate" order_type="desc" thumbnail_type="crop" />
+					</ul>
+				</div>
+
+				<div class="icon_bn">
+					<div style="background:#00afaf;">
+						<a href="?mid=sermon">
+							<h4>예배안내</h4>
+							<i>+</i>
+							<img class="black" src="/images/bn_icon1_b.png" alt="예배안내">
+							<img class="white" src="/images/bn_icon1.png" alt="예배안내">
+						</a>
+					</div>
+
+					<div style="background:#fbbbbb;">
+						<a href="lives/62134">
+							<h4>등록안내</h4>
+							<i>+</i>
+							<img class="white" src="/image/bn_icon3.png" alt="새가족 등록안내">
+							<img class="black" src="/image/bn_icon3_b.png" alt="새가족 등록안내">
+						</a>
+					</div>
+
+					<div style="background:#9bbffb;">
+						<a href="?mid=location">
+							<h4>오시는길</h4>
+							<i>+</i>
+							<img class="white" src="/image/bn_icon2.png" alt="오시는길">
+							<img class="black" src="/image/bn_icon2_b.png" alt="오시는길">
+						</a>
+					</div>
+
+					<div style="background:#556699;">
+						<a href="?mid=location">
+							<h4>시설안내</h4>
+							<i>+</i>
+							<img class="white" src="/image/bn_icon2.png" alt="시설안내">
+							<img class="black" src="/image/bn_icon2_b.png" alt="시설안내">
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div style="text-align:center;width:100%;">
+			<div class="section5">
+				<img class="zbxe_widget_output" widget="content" skin="event" colorset="white" content_type="document" module_srls="59218" list_type="gallery" tab_type="none" markup_type="list" page_count="1" option_view="title,regdate,thumbnail" show_category="N" show_icon="N" order_target="regdate" order_type="desc" thumbnail_width="640" thumbnail_height="422" list_count="4" cols_list_count="4" is_notice="N"/>
+			</div>
+
+			<div class="section5">
+				<img class="zbxe_widget_output" widget="content" skin="event" colorset="white" content_type="document" module_srls="307,92246,92244,92242,92794" list_type="gallery" tab_type="none" markup_type="list" page_count="1" option_view="title,regdate,thumbnail" show_category="N" show_icon="N" order_target="regdate" order_type="desc" thumbnail_width="640" thumbnail_height="422" list_count="4" cols_list_count="4" is_notice="Y"/>
+			</div>
+		</div>
+
+		<div class="calendar_inner">
+			<img class="zbxe_widget_output"
+				widget="happy_calendar"
+				skin="default"
+				event_table="tbl_events"
+				widget_title="행복한교회 행사일정"
+				widget_cache="0m"
+				widget_mode="multi"
+				widget_sequence="105237" />
+		</div>
+</a>
+		<div class="section7">
+			<ul>
+			<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="http://www.housechurchministries.org" target="_blank">
+						<img class="off" src="/images/bt_icon3_off.png" alt="국제가정교회사역원">
+						<img class="on" src="/images/bt_icon3_on.png" alt="국제가정교회사역원">
+						<div></div>
+						<h4>국제<br>가사원</h4>
+					</a>
+				</li>
+
+				<li style="background-color: rgba(155,55,55, 0.5);">
+					<a href="/happysongs/">
+						<img class="off" src="/images/bt_icon1_off.png" alt="행복한찬양">
+						<img class="on" src="/images/bt_icon1_on.png" alt="행복한찬양">
+						<div></div>
+						<h4>행복한<br>찬양</h4>
+					</a>
+				</li>
+
+				<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="/happysongs/">
+						<img class="off" src="/images/bt_icon1_off.png" alt="행복한찬양">
+						<img class="on" src="/images/bt_icon1_on.png" alt="행복한찬양">
+						<div></div>
+						<h4>행복한<br>찬양</h4>
+					</a>
+				</li>
+
+				<li style="background-color: rgba(55,155,55, 0.3);">
+					<a href="/missionary_prayer">
+						<img class="off" src="/images/bt_icon4_off.png" alt="목장별 국내외 후원 선교지의 기도제목">
+						<img class="on" src="/images/bt_icon4_on.png" alt="목장별 국내외 후원 선교지의 기도제목">
+						<div></div>
+						<h4>선교지<br>기도</h4>
+					</a>
+				</li>
+
+				<li style="background-color: rgba(155,155,55, 0.3);">
+					<a href="?mid=semina">
+						<img class="off" src="/images/bt_icon2_off.png" alt="세미나/컨퍼런스">
+						<img class="on" src="/images/bt_icon2_on.png" alt="세미나/컨퍼런스">
+						<div></div>
+						<h4>세미나<br>안내</h4>
+					</a>
+				</li>
+
+				<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="http://www.housechurchministries.org" target="_blank">
+						<img class="off" src="/images/bt_icon3_off.png" alt="국제가정교회사역원">
+						<img class="on" src="/images/bt_icon3_on.png" alt="국제가정교회사역원">
+						<div></div>
+						<h4>국제<br>가사원</h4>
+					</a>
+				</li>
+				
+				
+				<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="http://www.housechurchministries.org" target="_blank">
+						<img class="off" src="/images/bt_icon3_off.png" alt="국제가정교회사역원">
+						<img class="on" src="/images/bt_icon3_on.png" alt="국제가정교회사역원">
+						<div></div>
+						<h4>국제<br>가사원</h4>
+					</a>
+				</li>
+				<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="http://www.housechurchministries.org" target="_blank">
+						<img class="off" src="/images/bt_icon3_off.png" alt="국제가정교회사역원">
+						<img class="on" src="/images/bt_icon3_on.png" alt="국제가정교회사역원">
+						<div></div>
+						<h4>국제<br>가사원</h4>
+					</a>
+				</li>
+				<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="http://www.housechurchministries.org" target="_blank">
+						<img class="off" src="/images/bt_icon3_off.png" alt="국제가정교회사역원">
+						<img class="on" src="/images/bt_icon3_on.png" alt="국제가정교회사역원">
+						<div></div>
+						<h4>국제<br>가사원</h4>
+					</a>
+				</li>
+				<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="http://www.housechurchministries.org" target="_blank">
+						<img class="off" src="/images/bt_icon3_off.png" alt="국제가정교회사역원">
+						<img class="on" src="/images/bt_icon3_on.png" alt="국제가정교회사역원">
+						<div></div>
+						<h4>국제<br>가사원</h4>
+					</a>
+				</li>
+				<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="http://www.housechurchministries.org" target="_blank">
+						<img class="off" src="/images/bt_icon3_off.png" alt="국제가정교회사역원">
+						<img class="on" src="/images/bt_icon3_on.png" alt="국제가정교회사역원">
+						<div></div>
+						<h4>국제<br>가사원</h4>
+					</a>
+				</li>
+				<li style="background-color: rgba(55,55,195, 0.3);">
+					<a href="http://www.housechurchministries.org" target="_blank">
+						<img class="off" src="/images/bt_icon3_off.png" alt="국제가정교회사역원">
+						<img class="on" src="/images/bt_icon3_on.png" alt="국제가정교회사역원">
+						<div></div>
+						<h4>국제<br>가사원</h4>
+					</a>
+				</li>
+				
+			</ul>
+		</div> <!-- section7 //-->
+
+	</div>
+</div>
+
+<iframe name="sms" id="sms" src="" style="width:1px;height:1px;border:none;"></iframe>
+
+<!--@else-->
+<div class="visual">
+<!--@if($mid == "intro" || $mid == "church_intro" ||  $mid == "serve" || $mid == "today" || $mid == "vision" || $mid == "sermon" || $mid == "bus" || $mid == "location" || $mid == "elder")-->
+<img alt="교회안내" src="/images/sub/visual1.jpg" />
+<!--@else if($mid == "school" || $mid == "bbs_childs"  || $mid == "bbs_babys"  || $mid == "bbs_highteen"  || $mid == "bbs_youth")-->
+<img alt="교회학교" src="/images/sub/visual2.jpg" />
+<!--@else if($mid == "sermonvod" || $mid == "column2" || $mid == "topastor"  || $mid == "jubo"  ||  "wed_worship")-->
+<img alt="연합목장" src="/images/sub/visual3.jpg" />
+<!--@else if($mid == "famchurch" || $mid == "semina" || $mid == "lifestudy" || $mid == "pasture" ||  $mid == "farmdirary" )-->
+<img alt="가정교회" src="/images/sub/visual4.jpg" />
+<!--@else if($mid == "deboard" || $mid == "minews" || $mid == "event" || $mid == "frgallery" || $mid == "credit" || $mid == "newfam" || $mid == "religious" || $mid == "news" || $mid == "praise" || $mid == "warehouse" || $mid == "finance" || $mid == "upgrade"  || $mid == "photos")-->
+<img alt="나눔터" src="/images/sub/visual5.jpg" />
+<!--@else if($mid == "happy1")-->
+<img alt="행복한방송국" src="/images/sub/visual6.jpg" />
+<!--@else -->
+<img src="/images/sub/visual7.jpg" />
+<!--@end-->
+</div>
+
+<div class="sub_menu">
+	<div class="inner">
+		<ul loop="$global_menu->list=>$key1,$val1" cond="$val1['selected'] && $val1['list']">
+			<li loop="$val1['list']=>$key2,$val2" class="active"|cond="$val2['selected']" style="display: none"|cond="$val2['text']=='개인정보처리방침' "><a href="{$val2['href']}" target="_blank"|cond="$val2['open_window']=='Y'" title="{$val1['list']}">{$val2['link']}</a>
+				<ul cond="$val2['list']">
+					<li loop="$val2['list']=>$key3,$val3" class="active"|cond="$val3['selected']"><a href="{$val3['href']}" target="_blank"|cond="$val3['open_window']=='Y'">{$val3['link']}</a></li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+</div>
+
+<div id="container">
+	<div class="sub_page_view"><span><!--@if($mid != "login")--><a href="/">홈</a> > <a href="{$val1['href']}" target="_blank"|cond="$val1['open_window']=='Y'" loop="$global_menu->list=>$key1,$val1" cond="$val1['selected']">{$val1['link']}</a> > {$module_info->browser_title}<!--@end--></span></div>
+
+	<!--@if($mid != "login")-->
+	<div class="line"></div>
+	<div cond="$module_info->display_title != 'hide'" align="center" style="line-height:35px;"><font style="font-size:22px;"><b>{$module_info->browser_title}</b></font></div>
+	<!--@end-->
+
+	{$content}
+</div>
+<!--@end-->
+
+<div id="footer" class="footer">
+		<div class="address" style="display:flex;height:100%;width:100%;">
+		<address>
+			<a href="/">대한예수교 장로회(합동) 행복한교회</a> | 담임목사 손근석
+			<br>대전 유성구 반석로 11번길 90-23 | <a href="tel:042)826-9191"><font style="color:#119;">042)826-9191</font></a>
+			<br><a href="/privacyProtection"><font color="black">개인정보취급방침</font></a> | <a href="/location">오시는길</a>
+			<br>ⓒ 2017 행복한교회. All Rights Reserved.
+		</address>
+	</div>
+</div>
+
+<load target="/js/jquery.bxslider.min.js" />
+<load target="/js/common.js" />
+<load target="/js/camera.min.js" />
+
+<script>
+function setCookie(name, value, expiredays) {
+	var todayDate = new Date();
+	todayDate.setDate(todayDate.getDate() + expiredays);
+	document.cookie = name + "=" + escape(value) + "; path=/; expires=" + todayDate.toGMTString() + ";";
+}
+
+function closeWin(div, chk, cookname) {
+	if (document.getElementById(chk).checked) {
+		setCookie(cookname, "done", 1);
+	}
+	jQuery("#divpop").slideUp();
+	jQuery(".top-bg").removeClass('babs');
+	jQuery(".top-bg").addClass('bfix');
+	jQuery("body").css('position','relative');
+	jQuery(".b-wrap").css('display','none');
+}
+
+window.onload = function() {
+	var client = function(keyword, spliter) {
+		var agent = navigator.userAgent.toLowerCase();
+		return agent.indexOf(keyword) > -1
+			? parseFloat(agent.split(spliter || keyword).pop().replace(/^[^\w;]+/, ''))
+			: null;
+	};
+	var ie = client('msie') || client('trident', 'rv:');
+	if (ie && ie < 10) {
+		cookiedata = document.cookie;
+		if (cookiedata.indexOf("maindiv=done") < 0) {
+			jQuery("#divpop").css('display','block');
+			jQuery(".top-bg").addClass('babs');
+			jQuery(".top-bg").removeClass('bfix');
+			jQuery("body").css('position','fixed');
+			jQuery(".b-wrap").css('display','block');
+		} else {
+			jQuery("#divpop").css('display','none');
+			jQuery(".top-bg").removeClass('babs');
+			jQuery(".top-bg").addClass('bfix');
+			jQuery(".b-wrap").css('display','none');
+		}
+	}
+}
+</script>
+
+<script>
+function capture() {
+	html2canvas(document.body, {
+		scrollY: -window.scrollY
+	}).then(canvas => {
+		let link = document.createElement('a');
+		link.download = 'capture.png';
+		link.href = canvas.toDataURL();
+		link.click();
+	});
+}
+</script>
