@@ -914,7 +914,7 @@ private function findChuseokDates($dbconn, $year)
         $args->skin  = isset($args->skin)  ? $args->skin  : 'default';
         $admin_group_srls = isset($args->admin_group_srls) ? $args->admin_group_srls : '1,12943,12956';
         $event_table = isset($args->event_table) ? $args->event_table : 'tbl_events';
-		$widget_mode = isset($args->widget_mode) ? trim((string)$args->widget_mode) : 'basic'; // basic | multi
+		$widget_mode = isset($args->widget_mode) ? trim((string)$args->widget_mode) : 'basic'; // basic | multi | core
 
         // -------------------------
         // login
@@ -1541,7 +1541,7 @@ $cell->lunar_day = ($show_lunar && isset($lunar_map[$mm_dd])) ? (string)$lunar_m
             $next_event_list = $this->buildMonthEventList($dbconn, $next_year, $next_month, $event_table);
         }
 
-        Context::set('show_side_lists', $show_side_lists ? 'Y' : 'N');
+        Context::set('show_side_lists', ($show_side_lists && $widget_mode !== 'core') ? 'Y' : 'N');
         Context::set('prev_event_year', $prev_year);
         Context::set('prev_event_month', $prev_month);
         Context::set('next_event_year', $next_year);
@@ -1550,6 +1550,50 @@ $cell->lunar_day = ($show_lunar && isset($lunar_map[$mm_dd])) ? (string)$lunar_m
         Context::set('next_event_list', $next_event_list);
         Context::set('prev_event_count', count($prev_event_list));
         Context::set('next_event_count', count($next_event_list));
+
+        // =========================
+        // core mode : 이번 달 주요 일정 목록 (event + auto + memorial)
+        // =========================
+        $show_core_list = ($widget_mode === 'core');
+        $core_event_list = array();
+
+        if ($show_core_list) {
+            $month_names_en = array(
+                'January','February','March','April','May','June',
+                'July','August','September','October','November','December'
+            );
+            $cur_month_en = $month_names_en[$month - 1];
+            $include_types = array('event', 'auto', 'memorial');
+
+            for ($d = 1; $d <= $last_day; $d++) {
+                $mm_dd    = sprintf("%02d-%02d", $month, $d);
+                $pad_date = sprintf("%04d-%02d-%02d", $year, $month, $d);
+
+                if (!isset($events_by_mmdd[$mm_dd]) || empty($events_by_mmdd[$mm_dd])) continue;
+
+                foreach ($events_by_mmdd[$mm_dd] as $ev) {
+                    $etype  = isset($ev->type) ? (string)$ev->type : 'event';
+                    if (!in_array($etype, $include_types, true)) continue;
+
+                    $etitle = isset($ev->title) ? trim((string)$ev->title) : '';
+                    if ($etitle === '') continue;
+
+                    $core_event_list[] = array(
+                        'date'     => $pad_date,
+                        'day_num'  => $d,
+                        'month_en' => $cur_month_en,
+                        'title'    => $etitle,
+                        'type'     => $etype,
+                    );
+
+                    if (count($core_event_list) >= 8) break 2;
+                }
+            }
+        }
+
+        Context::set('show_core_list', $show_core_list ? 'Y' : 'N');
+        Context::set('core_event_list', $core_event_list);
+        Context::set('core_event_count', count($core_event_list));
 
         // urls
         $prev_url = getUrl('year', $year, 'month', $month - 1);

@@ -476,6 +476,104 @@ if (typeof Swal === 'undefined') {
   }
 }
 
+/* ===== core mode ===== */
+.hc-core-container{
+  position:relative;
+  background:linear-gradient(120deg, #ffd6d6 0%, #ffb8b8 25%, #ffc4c4 55%, #ffe4e4 100%);
+  border-radius:16px;
+  padding:32px 40px 36px;
+  overflow:hidden;
+  font-family:'Pretendard Variable',"Malgun Gothic","맑은 고딕",sans-serif;
+}
+
+.hc-core-header{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:28px;
+}
+
+.hc-core-title{
+  font-size:34px;
+  font-weight:900;
+  color:#cc0000;
+  letter-spacing:-0.5px;
+  line-height:1;
+}
+
+.hc-core-more{
+  font-size:14px;
+  color:#cc0000;
+  text-decoration:none;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.hc-core-more:hover{text-decoration:underline;}
+
+.hc-core-events{
+  display:flex;
+  gap:0;
+  align-items:flex-start;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.hc-core-events::-webkit-scrollbar{display:none;}
+
+.hc-core-item{
+  display:flex;
+  flex-direction:column;
+  padding:0 30px;
+  border-left:2px solid rgba(0,0,0,0.13);
+  flex:0 0 auto;
+  min-width:110px;
+}
+
+.hc-core-item:first-child{
+  border-left:none;
+  padding-left:4px;
+}
+
+.hc-core-day{
+  font-size:44px;
+  font-weight:900;
+  color:#111;
+  line-height:1;
+  letter-spacing:-2px;
+}
+
+.hc-core-month{
+  font-size:13px;
+  color:#444;
+  margin:5px 0 9px;
+  font-weight:500;
+}
+
+.hc-core-text{
+  font-size:13px;
+  color:#222;
+  max-width:130px;
+  word-break:keep-all;
+  line-height:1.45;
+}
+
+.hc-core-item.memorial .hc-core-text{color:#55f;}
+.hc-core-item.auto .hc-core-text{color:#1a5c1a;font-weight:600;}
+
+.hc-core-empty{
+  color:#888;
+  font-size:14px;
+  padding:16px 0;
+}
+
+@media (max-width:640px){
+  .hc-core-container{padding:22px 20px 26px;}
+  .hc-core-title{font-size:26px;}
+  .hc-core-item{padding:0 18px;min-width:88px;}
+  .hc-core-day{font-size:34px;}
+}
+
 /* 480 이하: 세로 1칸씩 */
 @media (max-width:480px){
   .swal2-popup{width:88vh !important;}
@@ -568,6 +666,33 @@ if (typeof Swal === 'undefined') {
 </style>
 
 <div id="happy_calendar_container">
+
+  <!-- core mode -->
+  <block cond="$widget_mode == 'core'">
+    <div class="hc-core-container">
+      <div class="hc-core-header">
+        <span class="hc-core-title">Calendar</span>
+        <a href="/happy_calendar" class="hc-core-more">모든 일정 보기 →</a>
+      </div>
+      <div class="hc-core-events">
+        <block cond="$core_event_count > 0">
+          <block loop="$core_event_list => $it">
+            <div class="hc-core-item {$it['type']}">
+              <span class="hc-core-day">{$it['day_num']}</span>
+              <span class="hc-core-month">{$it['month_en']}</span>
+              <span class="hc-core-text">{$it['title']}</span>
+            </div>
+          </block>
+        </block>
+        <block cond="$core_event_count < 1">
+          <div class="hc-core-empty">이번 달 예정된 일정이 없습니다.</div>
+        </block>
+      </div>
+    </div>
+  </block>
+
+  <!-- basic / multi mode -->
+  <block cond="$widget_mode != 'core'">
 
   <block cond="$widget_title">
     <div style="text-align:center;margin-bottom:5px;">
@@ -752,6 +877,8 @@ if (typeof Swal === 'undefined') {
       </div>
     </block>
   </div>
+
+  </block><!-- /basic+multi mode -->
 </div>
 
 <script>
