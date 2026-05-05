@@ -514,6 +514,31 @@ img { display: block; max-width: 100%; }
   gap: 8px;
 }
 
+/* 퀵링크 섹션과 겹치지 않도록 hero 바로 밑에 배치되는 페이저 */
+.hero-pager-below {
+  position: relative;
+  inset: auto;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0 8px;
+  margin: 0 auto;
+}
+
+.hero-pager-below .hero-pager-dot {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.hero-pager-below .hero-pager-dot.active {
+  background: var(--color-main, #1D3557);
+  transform: scale(1.3);
+}
+
 .hero-pager-dot {
   width: 8px;
   height: 8px;
