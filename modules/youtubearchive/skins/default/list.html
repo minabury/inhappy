@@ -1,0 +1,692 @@
+<!-- D:\htdocs\modules\youtubearchive\skins\default\list.html -->
+<style>
+    .yta-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 10px
+    }
+
+    .yta-topbar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 15px
+    }
+
+    .yta-filter {
+        flex: 1 1 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        text-align: center;
+        font-size: 14px;
+        color: #555
+    }
+
+    .yta-search-form {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center
+    }
+
+    .yta-search-form input[type="text"] {
+        width: 220px;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 7px 9px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+
+    .yta-admin-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-left: auto;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+        justify-content: center
+	
+    }
+
+    .yta-category-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 0 0 18px 0
+    }
+
+    .yta-category {
+        display: inline-block;
+        padding: 7px 11px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fff;
+        color: #333;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+.yta-category.active {
+    background: #333;
+    color: #fff;
+    border-color: #333
+}
+.yta-category-form{display:inline-block;margin:0}
+.yta-category-form button{font:inherit;cursor:pointer}
+
+    .yta-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center
+    }
+
+    .yta-player {
+        display: none;
+        margin: 0 auto 22px auto;
+        max-width: 900px;
+    }
+
+    .yta-player.open {
+        display: block;
+    }
+
+    .yta-player-title {
+        margin: 0 0 8px 0;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.4;
+        color: #222;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    .yta-player-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #111;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .yta-player-frame iframe {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        min-width: 0;
+        margin: 0;
+        border: 0;
+    }
+
+    #container .yta-player-frame iframe {
+        height: 100% !important;
+    }
+
+    .yta-card {
+        display: block;
+        width: 300px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+        text-decoration: none;
+    }
+
+    .yta-card-N {
+        opacity: .72
+    }
+
+    .yta-hidden-badge {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 3px 7px;
+        border-radius: 6px;
+        background: #333;
+        color: #fff;
+        font-size: 12px;
+    }
+
+    .yta-thumb-link {
+        display: block;
+        text-decoration: none;
+    }
+
+    .yta-thumb {
+        width: 100%;
+        height: 180px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .yta-body {
+        padding: 8px 10px 9px
+    }
+
+    .yta-title {
+        font-weight: 700;
+        font-size: 80%;
+        color: #222;
+        line-height: 1.35;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .yta-desc-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 6px;
+    }
+
+    .yta-detail {
+        display: none;
+        margin-top: 6px;
+        font-size: 12px;
+        color: #777;
+        line-height: 1.6;
+    }
+
+    .yta-desc {
+        flex: 1 1 auto;
+        margin-top: 0;
+        font-size: 11.7px;
+        line-height: 1.45;
+        color: #666;
+        word-break: break-word;
+    }
+
+    .yta-detail-row {
+        margin-top: 4px;
+        word-break: break-word
+    }
+
+    .yta-detail-label {
+        font-weight: 700;
+        color: #555
+    }
+
+    .yta-card-toggle-wrap {
+        display: flex;
+        justify-content: flex-end;
+        align-self: flex-end;
+        flex: 0 0 auto;
+        margin-top: 0
+    }
+
+    .yta-empty {
+        text-align: center;
+        color: #888;
+        padding: 50px 10px;
+        font-size: 15px
+    }
+
+    .yta-pagination {
+        text-align: center;
+        margin: 24px 0
+    }
+
+    .yta-pagination a,
+    .yta-pagination strong {
+        display: inline-block;
+        margin: 0 3px;
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        text-decoration: none;
+        background: #fff;
+        color: #333;
+    }
+
+    .yta-pagination strong {
+        background: #333;
+        color: #fff;
+        border-color: #333;
+    }
+
+    .yta-btn {
+        display: inline-block;
+        margin: 0;
+        padding: 6px 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fff;
+        color: #333;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .yta-btn:hover {
+        background: #f7f7f7
+    }
+
+    .yta-admin-box {
+        margin-top: 12px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background: #f7f7f7;
+        border-radius: 10px;
+    }
+
+    .yta-admin-box input[type="text"],
+    .yta-admin-box textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 0 8px 0;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    .yta-admin-box textarea {
+        min-height: 72px;
+        resize: vertical
+    }
+
+    .yta-insert-form {
+        display: none;
+        margin-bottom: 20px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+        border-radius: 12px;
+    }
+
+    .yta-insert-form input[type="text"],
+    .yta-insert-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 0 8px 0;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    .yta-insert-form textarea {
+        min-height: 72px;
+        resize: vertical
+    }
+
+    .yta-admin-toggle-wrap {
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        /* 좌우 끝으로 분리 */
+        align-items: center;
+        padding: 6px 8px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fafafa;
+    }
+
+    .yta-videoid-label {
+        font-size: 12px;
+        color: #333;
+        word-break: break-all;
+    }
+
+    /* 버튼 오른쪽 고정 */
+    .yta-toggle-btn {
+        flex-shrink: 0;
+    }
+
+    .yta-toggle-btn {
+        width: 32px;
+        height: 22px;
+        border: 0.4px solid #bbb;
+        border-radius: 4px;
+        background: #cdc;
+        cursor: pointer;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 1px;
+        padding-top: 1px;
+    }
+
+    .yta-toggle-btn:hover {
+        background: #f7f7f7
+    }
+
+    .yta-toggle-icon {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-right: 3px solid #222;
+        border-bottom: 3px solid #222;
+        transform: rotate(45deg);
+        /* 기본 ▼ */
+        transition: transform 0.25s ease;
+    }
+
+    /* 펼쳐졌을 때 ▲ */
+    .yta-toggle-btn.open .yta-toggle-icon {
+        transform: rotate(-135deg);
+    }
+
+    .yta-admin-panel {
+        display: none;
+        margin-top: 12px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background: #f7f7f7;
+        border-radius: 10px;
+    }
+
+    .yta-admin-btns {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .yta-show-toggle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 8px 0;
+        color: #333;
+        font-size: 13px;
+    }
+</style>
+
+<div class="yta-wrap">
+    <div id="yta-insert-form" cond="$is_admin" class="yta-insert-form">
+        <form action="./" method="post">
+            <input type="hidden" name="mid" value="{$mid}" />
+            <input type="hidden" name="act" value="procYoutubearchiveInsertItem" />
+            <input type="hidden" name="page" value="{$page}" />
+            <input type="hidden" name="VideoTitleLike" value="{$VideoTitleLike}" />
+            <input type="hidden" name="VideoGroup" value="{$VideoGroup}" />
+
+            <input type="text" name="videoid" placeholder="videoid" />
+            <input type="text" name="videotitle" placeholder="videotitle" />
+            <input type="text" name="thumbnail" placeholder="thumbnail url" />
+            <textarea name="videodesc" placeholder="videodesc"></textarea>
+            <input type="hidden" name="isshow" value="N" />
+            <label class="yta-show-toggle">
+                <input type="checkbox" name="isshow" value="Y" checked="checked" />
+                보이기(Y)
+            </label>
+            <input type="text" name="videodate" placeholder="YYYY-MM-DD HH:MM:SS" />
+            <input type="text" name="regdate" placeholder="YYYY-MM-DD HH:MM:SS" />
+
+            <button type="submit" class="yta-btn">저장</button>
+            <button type="button" class="yta-btn" onclick="toggleInsertForm()">닫기</button>
+        </form>
+    </div>
+
+	<!--
+	<div class="yta-category-bar" cond="$is_admin && $title_prefix_keywords && count($title_prefix_keywords)">
+        <form action="./" method="post" class="yta-category-form" cond="$VideoGroup">
+            <input type="hidden" name="mid" value="{$mid}" />
+            <input type="hidden" name="act" value="procYoutubearchiveSetVideoGroup" />
+            <input type="hidden" name="VideoGroup" value="" />
+            <input type="hidden" name="VideoTitleLike" value="{$VideoTitleLike}" />
+            <button type="submit" class="yta-category">전체</button>
+        </form>
+        <strong class="yta-category active" cond="!$VideoGroup">전체</strong>
+        <block loop="$title_prefix_keywords => $keyword">
+            <strong class="yta-category active" cond="$VideoGroup == $keyword">{$keyword}</strong>
+            <form action="./" method="post" class="yta-category-form" cond="$VideoGroup != $keyword">
+                <input type="hidden" name="mid" value="{$mid}" />
+                <input type="hidden" name="act" value="procYoutubearchiveSetVideoGroup" />
+                <input type="hidden" name="VideoGroup" value="{$keyword}" />
+                <input type="hidden" name="VideoTitleLike" value="{$VideoTitleLike}" />
+                <button type="submit" class="yta-category">{$keyword}</button>
+            </form>
+        </block>
+    </div>
+		//-->	
+
+    <div id="yta-player" class="yta-player" aria-live="polite" tabindex="-1">
+        <div id="yta-player-title" class="yta-player-title"></div>
+        <div class="yta-player-frame">
+            <iframe id="yta-player-iframe" title="YouTube video player" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="allowfullscreen"></iframe>
+        </div>
+    </div>
+
+    <div class="yta-topbar">
+        <div class="yta-filter">
+            <form action="./" method="get" class="yta-search-form">
+                <input type="hidden" name="mid" value="{$mid}" />
+                <input type="hidden" name="page" value="1" />
+                <input type="text" name="VideoTitleLike" value="{$VideoTitleLike}" placeholder="검색어" />
+                <button type="submit" class="yta-btn">검색</button>
+            </form>
+            <span cond="$VideoTitleLike">
+                검색어: <strong>{$VideoTitleLike}</strong>
+                <a class="yta-btn" href="{getUrl('page', 1, 'VideoTitleLike', '', 'VideoGroup', '', 'TitlePrefix', '')}">초기화</a>
+            </span>
+            <span cond="$is_admin && $VideoGroup">
+                <strong>{$VideoGroup}</strong>
+                <form action="./" method="post" class="yta-category-form">
+                    <input type="hidden" name="mid" value="{$mid}" />
+                    <input type="hidden" name="act" value="procYoutubearchiveSetVideoGroup" />
+                    <input type="hidden" name="VideoGroup" value="" />
+                    <input type="hidden" name="VideoTitleLike" value="{$VideoTitleLike}" />
+                    <button type="submit" class="yta-btn">전체</button>
+                </form>
+            </span>
+        </div>
+
+    </div>
+
+    <div class="yta-grid" cond="$yt_items && count($yt_items)">
+        <block loop="$yt_items => $item">
+            <div class="yta-card yta-card-{$item->isshow}">
+
+                <!-- 1. 썸네일 클릭할 때만 유튜브 열기 -->
+                <a class="yta-thumb-link" href="https://www.youtube.com/watch?v={$item->videoid}" target="_blank" data-videoid="{$item->videoid}" onclick="return playYoutubearchiveVideo(this);">
+                    <div class="yta-thumb" style="background-image:url('{$item->thumbnail}')"></div>
+                </a>
+
+                <!-- 제목은 기본 노출 -->
+                <div class="yta-body">
+                    <div cond="$is_admin && $item->isshow == 'N'" class="yta-hidden-badge">감추기(N)</div>
+                    <div class="yta-title">{$item->videotitle_display}</div>
+                    <div class="yta-desc-row">
+                        <div class="yta-desc" cond="$item->videodesc_short">{$item->videodesc_short_html}</div>
+
+                        <div class="yta-card-toggle-wrap">
+                            <button type="button" class="yta-toggle-btn"
+                                onclick="toggleAdminPanel('panel_{$item->videoid}', this)">
+                                <span class="yta-toggle-icon"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="panel_{$item->videoid}" class="yta-detail">
+                        <div class="yta-detail-row">
+                            <span class="yta-detail-label">송출일시:</span> {$item->videodate}
+                        </div>
+                        <div class="yta-detail-row">
+                            <span class="yta-detail-label">등록일시:</span> {$item->regdate}
+                        </div>
+
+                        <div cond="$is_admin" class="yta-admin-panel" style="display:block;">
+                            <div class="yta-admin-toggle-wrap">
+                                <div class="yta-videoid-label">
+                                    영상ID: {$item->videoid}
+                                </div>
+                            </div>
+                            <div class="yta-admin-btns">
+                                <button type="button" class="yta-btn"
+                                    onclick="toggleEditForm('edit_{$item->videoid}')">수정</button>
+
+                                <form action="./" method="post" style="display:inline-block;"
+                                    onsubmit="return confirm('삭제하시겠습니까?');">
+                                    <input type="hidden" name="mid" value="{$mid}" />
+                                    <input type="hidden" name="act" value="procYoutubearchiveDeleteItem" />
+                                    <input type="hidden" name="videoid" value="{$item->videoid}" />
+                                    <input type="hidden" name="page" value="{$page}" />
+                                    <input type="hidden" name="VideoTitleLike" value="{$VideoTitleLike}" />
+                                    <input type="hidden" name="VideoGroup" value="{$VideoGroup}" />
+                                    <button type="submit" class="yta-btn">삭제</button>
+                                </form>
+                            </div>
+
+                            <div id="edit_{$item->videoid}" class="yta-admin-box" style="display:none;">
+                                <form action="./" method="post">
+                                    <input type="hidden" name="mid" value="{$mid}" />
+                                    <input type="hidden" name="act" value="procYoutubearchiveUpdateItem" />
+                                    <input type="hidden" name="videoid" value="{$item->videoid}" />
+                                    <input type="hidden" name="page" value="{$page}" />
+                                    <input type="hidden" name="VideoTitleLike" value="{$VideoTitleLike}" />
+                                    <input type="hidden" name="VideoGroup" value="{$VideoGroup}" />
+
+                                    <input type="text" name="videotitle" value="{$item->videotitle}" />
+                                    <input type="text" name="thumbnail" value="{$item->thumbnail}" />
+                                    <textarea name="videodesc">{$item->videodesc}</textarea>
+                                    <input type="hidden" name="isshow" value="N" />
+                                    <label class="yta-show-toggle">
+                                        <input type="checkbox" name="isshow" value="Y" checked="checked"
+                                            |cond="$item->isshow == 'Y'" />
+                                        보이기(Y) / 감추기(N)
+                                    </label>
+                                    <input type="text" name="videodate" value="{$item->videodate}" />
+                                    <input type="text" name="regdate" value="{$item->regdate}" />
+                                    <input type="text" name="up_date" value="{$item->up_date}" />
+
+                                    <button type="submit" class="yta-btn">저장</button>
+                                    <button type="button" class="yta-btn"
+                                        onclick="toggleEditForm('edit_{$item->videoid}')">닫기</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </block>
+    </div>
+
+    <div class="yta-empty" cond="!$yt_items || !count($yt_items)">
+        등록된 영상이 없습니다.
+    </div>
+
+    <div class="yta-pagination">
+        <a cond="$page_block_start > 1"
+            href="{getUrl('page', 1, 'VideoTitleLike', $VideoTitleLike, 'VideoGroup', '', 'TitlePrefix', '')}">&lt;&lt; 맨앞</a>
+        <a cond="$page_block_start > 1"
+            href="{getUrl('page', $page_block_start - 1, 'VideoTitleLike', $VideoTitleLike, 'VideoGroup', '', 'TitlePrefix', '')}">&lt;
+            이전</a>
+        <block loop="$i = $page_block_start; $i <= $page_block_end; $i++">
+            <strong cond="$i == $page">{$i}</strong>
+            <a cond="$i != $page"
+                href="{getUrl('page', $i, 'VideoTitleLike', $VideoTitleLike, 'VideoGroup', '', 'TitlePrefix', '')}">{$i}</a>
+        </block>
+        <a cond="$page_block_end < $total_page"
+            href="{getUrl('page', $page_block_end + 1, 'VideoTitleLike', $VideoTitleLike, 'VideoGroup', '', 'TitlePrefix', '')}">다음
+            &gt;</a>
+        <a cond="$page_block_end < $total_page"
+            href="{getUrl('page', $total_page, 'VideoTitleLike', $VideoTitleLike, 'VideoGroup', '', 'TitlePrefix', '')}">맨끝
+            &gt;</a>
+    </div>
+</div>
+
+        <div cond="false" class="yta-admin-bar">
+            <form action="./" method="post" style="display:inline-block;">
+                <input type="hidden" name="mid" value="{$mid}" />
+                <input type="hidden" name="act" value="procYoutubearchiveRefreshFromFront" />
+                <input type="hidden" name="page" value="{$page}" />
+                <input type="hidden" name="VideoTitleLike" value="{$VideoTitleLike}" />
+                <input type="hidden" name="VideoGroup" value="{$VideoGroup}" />
+                <button type="submit" class="yta-btn">유튜브 영상 일괄 가져오기</button>
+            </form>
+<!--            <button type="button" class="yta-btn" onclick="toggleInsertForm()">신규 저장</button> //-->
+        </div>
+
+<script>
+    function toggleEditForm(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+    }
+
+    function toggleInsertForm() {
+        var el = document.getElementById('yta-insert-form');
+        if (!el) return;
+        el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+    }
+
+    function toggleAdminPanel(id, btn) {
+        var el = document.getElementById(id);
+        if (!el) return;
+
+        var isOpen = (el.style.display === 'block');
+
+        if (isOpen) {
+            el.style.display = 'none';
+            btn.classList.remove('open');
+        } else {
+            el.style.display = 'block';
+            btn.classList.add('open');
+        }
+    }
+
+    function playYoutubearchiveVideo(link) {
+        var videoid = link.getAttribute('data-videoid');
+        if (!videoid) return true;
+
+        var player = document.getElementById('yta-player');
+        var iframe = document.getElementById('yta-player-iframe');
+        var title = document.getElementById('yta-player-title');
+        if (!player || !iframe || !title) return true;
+        var frame = player.querySelector ? player.querySelector('.yta-player-frame') : null;
+        if (!frame) return true;
+
+        var card = link.closest ? link.closest('.yta-card') : null;
+        var cardTitle = card ? card.querySelector('.yta-title') : null;
+        title.textContent = cardTitle ? cardTitle.textContent : '';
+        player.classList.add('open');
+
+        frame.offsetHeight;
+        var rect = frame.getBoundingClientRect();
+        var frameWidth = rect.width ? Math.round(rect.width) : 900;
+        var frameHeight = rect.height ? Math.round(rect.height) : Math.round(frameWidth * 9 / 16);
+
+        var newIframe = iframe.cloneNode(false);
+        newIframe.removeAttribute('src');
+        newIframe.setAttribute('width', frameWidth);
+        newIframe.setAttribute('height', frameHeight);
+        newIframe.style.width = '100%';
+        newIframe.style.height = '100%';
+        newIframe.style.display = 'block';
+        newIframe.style.border = '0';
+
+        if (iframe.parentNode) {
+            iframe.parentNode.replaceChild(newIframe, iframe);
+        }
+
+        newIframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoid) + '?autoplay=1&rel=0&playsinline=1';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(function() {
+            try {
+                window.dispatchEvent(new Event('resize'));
+            } catch (e) {
+                var event = document.createEvent('UIEvents');
+                event.initUIEvent('resize', true, false, window, 0);
+                window.dispatchEvent(event);
+            }
+        }, 150);
+        try {
+            player.focus({ preventScroll: true });
+        } catch (e) {
+            player.focus();
+        }
+
+        return false;
+    }
+</script>

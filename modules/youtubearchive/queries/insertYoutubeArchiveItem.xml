@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<query id="insertYoutubeArchiveItem" action="insert">
+    <tables>
+        <table name="youtubearchive_items" />
+    </tables>
+    <columns>
+        <column name="videoid" var="videoid" notnull="notnull" />
+        <column name="videotitle" var="videotitle" />
+        <column name="videogroup" var="videogroup" />
+        <column name="thumbnail" var="thumbnail" />
+        <column name="videodesc" var="videodesc" />
+        <column name="isshow" var="isshow" />
+        <column name="videodate" var="videodate" />
+        <column name="regdate" var="regdate" />
+    </columns>
+</query>

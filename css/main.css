@@ -1,0 +1,1320 @@
+@charset "utf-8";
+/* /css/main.css */
+
+img {border-radius:0.0em;}
+div {border-radius:0.3em;}
+li {border-radius:0.0em;}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+	src: url('/fonts/Pretendard/variable/woff2/PretendardVariable.woff2') format('woff2-variations');
+}
+
+body{overflow-x:hidden;	background-color: rgba(0,0,0, 0.01); margin: 5px;}
+
+
+/* 브라우저업데이트영역 */
+#divpop{padding:24px 0 0;background:#b6e3f9;width:100%;display:none}
+.br-area{max-width:1000px;margin:0 auto}
+.br-area:after{display:block;content:'';clear:both;visibility:hidden}
+.br-copy{float:left;font-size:18px;width:65%;line-height:28px}
+.br-icon{float:left;width:35%;font-size:12px}
+.br-icon:after{display:block;content:'';clear:both;visibility:hidden}
+.br-icon ul li{display:inline-block;width:60px}
+.br-icon ul li p{text-align:center}
+#chkbox{margin-right:5px}
+#divpop .br-close {max-width:820px;height:50px;text-align:right;padding-top:7px;padding-right:50px;margin:0 auto;font-size:12px}
+.c-bt{display:inline-block;margin:2px 0 0 10px}
+.bfix{position:fixed !important}
+.babs{position:absolute !important}
+.b-wrap{position:fixed;z-index:999999;width:100%;height:100%;background:#000;top:130px;opacity:0;display:none}
+#wrap{position:relative}
+/* -------------- */
+
+#contents{clear:both;width:100%}
+	h2{font-size:42px;text-transform:uppercase;text-align:center;color:#206ca7;letter-spacing:-1.5px;line-height:50px;margin-bottom:7px}
+	h3{font-size:27px;font-weight:500;text-align:center;background:url(../images/title_bg.png) no-repeat center center}
+	h3 span{background:#fff;padding:0 15px}
+	h4{font-size:25px;font-weight:500}
+
+	.cont_top{
+		position:relative; 
+		margin-bottom:2px; 		
+		top:1px; 
+		width:100%;
+		height: auto;
+		max-height:370px;
+		display: block; 
+		border: 0.1px solid #999; 
+		/*aspect-ratio: 16/5;*/
+		border-radius: 0px 0px 0px 0px;
+		justify-content: center; 
+		align-items: center;
+	}
+	.cont_top:after{
+		display:block;
+		content:'';
+		clear:both;
+	}
+
+.section2 .xe-widget-wrapper{line-height:25px;margin-bottom:20px;margin-top:30%}
+
+.widgetA a.board{display:none} 
+.widgetA a.title{color:#eee;font-size:16px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;width:99%;margin:0 auto}
+.widgetA a.title:hover{text-decoration:none}
+.widgetA span.date{color:#ffeda5;font-size:16px;display:block;text-align:center}
+.widgetA span.icon, .widgetA span.hour{display:none}
+	.widgetContainer a{}
+
+.mb_contents{display:none}
+
+/* 최근게시물(교회소식, 목회자컬럼 등) */
+.section4 .widgetA a.title{margin-top:2px;text-align:left;color:#000;font-size: 15px;font-weight: 500; padding:0 0 0 15px;background: url(../images/news_bg.png) no-repeat 1px 7px;width: 100%;}
+.section4 .widgetA span.date{color:#888;font-size:15px;text-align:left;margin-left:5px;margin-top:5px}
+.section4 .go_btn{display:none}
+/* 메인비주얼 */
+	.section1{
+	width:100%;
+	height: auto;
+	max-height:370px;
+	float:left; 
+	border-radius:0.0em;
+	border:0px solid #fff;
+	/*aspect-ratio: 16/ 5; */
+	}
+	.section1 img{
+	width:100%;
+	border:0px solid #fff;
+	height: auto;
+	max-height:370px;
+	/*aspect-ratio: 16/5; */
+	}
+
+/* 예배영상 & 목회칼럼 */
+	.section2{width:25%;position:absolute;height:100%;right:0;display:none;}
+		.section2 .article1{width:100%;height:50%;background:url(../images/section2_01.jpg) no-repeat;background-size:cover;position:absolute;top:0;border-radius:0.5em;border:3px solid #fff;}
+		.section2 .article2{width:100%;height:50%;background:url(../images/section2_02.jpg) no-repeat;background-size:cover;position:absolute;top:50%;border-left:1px solid #fff;border-radius:0.5em;border:2px solid #fff;}
+		.section2 div.title{position:absolute;font-size:17px;font-weight:900;color:#fff;padding-top:7px;width:60px;height:50px;text-align:center;background:#1f7dc7;border-right:1px solid #fff;border-bottom:1px solid #fff;line-height:18px}
+		.section2 p{color:#eee;text-align:center;font-size:17px;line-height:1px;margin-bottom:20px;margin-top:35%}
+		.section2 p span{color:#ffeda5;text-align:center}
+		.section2 .go_btn{border:0.1em solid #ddd;width:80px;height:30px;margin:0 auto;margin-top:3%;background:#0099ff3f;}
+		.section2 .go_btn a{font-weight:900; font-size:15px;color:#eee;text-align:center;line-height:25px;display:block}
+		.section2 .go_btn a:hover{text-decoration:none}
+
+/* 가정교회 & 삶공부 & 목장나눔터 & 교회학교 */
+/*
+	.section3{width:100%;margin-top:2px}
+		.section3 ul{height:50%;border-bottom:1px solid #ccc}
+		.section3 ul:after{display:block;content:'';clear:both}
+		.section3 li{width:25%;float:left}
+		.section3 li img{width:100%}
+		.section3 li .title{width:100%;min-height:50px;height:auto;margin-top:-5px;padding:5px 5px 5px 5px;background:#fefeff;}
+		.section3 li h4{margin-bottom:3px;font-size:17px;font-weight:700;}
+		.section3 li p{font-size:13px;line-height:21px;margin-left:3px}
+		.section3 span{background:#1f7dc7;width:100%;height:4px}
+		.section3 a{overflow:hidden;display:block;border-bottom:4px solid #fff;border-left:1px solid #ccc}
+		.section3 a:hover .on_bg{transition:all 0.5s;-webkit-transition:all 0.5s;-webkit-transform:matrix(1.05, 0, 0, 1.05, 0, -5);-ms-transform:matrix(1.05, 0, 0, 1.05, 0, -5);transform:matrix(1.05, 0, 0, 1.05, 0, -5);opacity:1;-ms-filter:alpha(opacity=100);filter:alpha(opacity=100)}
+		.section3 a:hover{background:#f5f5f5;border-bottom:4px solid #1f7dc7}
+			img.on{display:none}
+*/
+/* ===== section3 최소 수정 최종본 ===== */
+.section3 a:hover{background:#f5f5f5;border-bottom:4px solid #1f7dc7}
+
+img.on{display:none}
+
+.section3 { 
+	clear: both; 
+	width: 100%; 
+}
+
+.section3 ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.section3 ul:after {
+	display: block;
+	content: '';
+	clear: both;
+}
+
+.section3 li {
+/*    border:1px solid #000;*/
+	width: 25%;
+	box-sizing: border-box;
+	padding: 0px;
+
+}
+
+/* a를 기준 박스로 사용 */
+.section3 li a {
+    border:0px solid #ccc;
+	display: block;
+	position: relative;
+	overflow: hidden;
+	border-radius: 0.1em;
+	text-decoration: none;
+	color: inherit;
+	background: transparent;
+	height:auto;
+	
+}
+
+/* 기본 이미지 */
+.section3 li img.off {
+	display: block;
+	width: 100%;
+	opacity: 1;
+	height: auto;
+	height: 150px;
+}
+
+/* hover용 on 이미지 */
+.section3 .on_bg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	opacity: 1;
+	transition: opacity 0.75s ease;
+	z-index: 1;
+	height: 150px;
+	border:1px solid #FFF;		
+}
+
+.section3 .on_bg img.on {
+	display: block;
+	width: 100%;
+	height: 150px;
+	object-fit: cover;
+	border-radius: 0.05em;
+}
+
+/* hover 시 on 이미지 표시 */
+.section3 li:hover .on_bg {
+	opacity: 0.1;
+}
+
+/* title 오버레이 */
+.section3 .title {
+	position: absolute;
+	left: 7px;
+	top: 5px;	
+	width: 95%;
+	box-sizing: border-box;
+	padding: 16px 14px 14px;
+	background: none;
+	font-weight: 900;
+	color: #fff;
+	z-index: 2;
+	transition: background 0.35s ease;
+}
+
+/* hover 시 title 배경 조금 진하게 */
+.section3 li:hover .title {
+	background: rgba(250,250,250,0.09);
+}
+
+
+.section3 .title h4 {
+/*    font-family: '맑은고딕', '나눔고딕', 'Noto Sans KR; */
+	font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+
+    /* 네온 + 가독성 그림자 */
+    text-shadow:
+        0 1px 2px rgba(0,0,0,0.9),   
+        0 0 6px rgba(150,234,255,0.5),
+        0 0 12px rgba(150,234,255,0.6);
+
+    /* 외곽선 */
+    -webkit-text-stroke: 0.2px rgba(0,0,0,0.2);
+
+
+}
+
+.section3 .title p {
+/*    font-family: '맑은고딕', '나눔고딕', 'Noto Sans KR; */
+	font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: -0.3px;
+	color: #ffd;	
+
+    text-shadow:
+        0 1px 2px rgba(0,0,0,0.8),
+        0 0 4px rgba(150,234,255,0.7);
+
+    /* 외곽선 */
+    -webkit-text-stroke: 0.1px #000;
+
+}
+
+/* 태블릿 */
+@media (max-width: 700px) {
+	.section3 li {
+		width: 50%;
+	}
+	.section3 a:hover{
+		background:#f5f5f5;
+		border-bottom:4px solid #1f7dc7;
+	}	
+}
+
+/* 모바일 */
+@media (max-width: 540px) {
+	.section3 li {
+		width: 50%;
+	}
+
+	.section3 .title {
+		padding: 14px 12px 12px;
+	}
+
+	.section3 .title h4 {
+		font-size: 25px;
+	}
+
+	.section3 .title p {
+		font-size: 18px;
+	}
+	.section3 a:hover{
+		background:#f5f5f5;
+		border-bottom:4px solid #1f7dc7;
+	}	
+	
+}
+
+
+/* 모바일 */
+@media (max-width: 400px) {
+   .section5 .widgetGalleryA li{width:100% !important}
+	.section3 li {
+		width: 100%;
+	}
+
+	.section3 .title {
+		padding: 14px 12px 12px;
+	}
+
+	.section3 .title h4 {
+		font-size: 30px;
+	}
+
+	.section3 .title p {
+		font-size: 22px;
+	}
+	.section3 a:hover{
+		background:#f5f5f5;
+		border-bottom:4px solid #1f7dc7;
+	}	
+	
+
+}
+
+/* 교회소식 & 게시판 & 아이콘버튼 */
+	.section4{width:100%;}
+		.section4 h3{margin-bottom:10px;}
+		.section4 .article{max-width:100%;max-width:100%;margin:1px auto;position:relative}
+		.section4 .article:after{display:block;content:'';clear:both}
+		.news{width:30%;float:left;margin-right:2px;margin-top:6px;margin-bottom:6px;}
+		.board{
+		    width:35%;
+		    float:left;
+		    margin-top:6px; 
+		    margin-bottom:6px;  
+		    margin-right:2px; 
+		    border:1px solid #000;
+		    background-color:rgba(250,255,255,0.9);
+		    box-sizing:border-box;
+		}
+		.news>ul, .board>ul{padding:0 5px}
+		.news li, .board li{border-bottom:1px solid #ccc;padding:10px 5px;position:relative;height:75px}
+		.news li.title, .board li.title{height:40px;background-color:rgba(40,40,95,0.6);}
+		.news li a:hover, .board li a:hover{text-decoration:underline;text-decoration-color:#aaa}
+		.news li:after, .board li:after{display:block;content:'';clear:both}
+		.news .title h4, .board .title h4{margin-left:20px;text-align:left;color:#FFF;font-size:20px;font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;font-weight:700;}
+		.news .title a, .board .title a{float:right;border-radius:0px;background:#ccc;width:50px;height:30px;line-height:66%;margin-top:5px;text-align:center;color:#fff;font-size:24px}
+		.news .title a:hover, .board .title a:hover{text-decoration:none}
+		.news span, .board span{color:#888;font-size:10px}
+		.news p, .board p{font-size:17.5px;font-weight:400;padding-left:20px;background:url(../images/news_bg.png) no-repeat 3px 9px;width:90%;overflow:hidden; text-overflow:ellipsis;white-space:nowrap;}
+				
+		.icon_bn{
+			width:29.6%;
+			height:100%;
+			position:absolute;
+			right:1px;
+			margin-top:6px; 
+			font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+			font-weight: 900;
+		}
+		.icon_bn > div{
+			border:1px solid #ccc; 
+			height:23.5%; 
+			margin:1px; 
+			border-radius: 0px; 
+			}
+		.icon_bn > div a{display:block}
+		.icon_bn > div :after{display:block;content:'';clear:both}
+		.icon_bn > div a:hover{
+						border-bottom:5px solid #1f7dc7;
+						background:#eeeeee;height:100%;
+						}
+.icon_bn > div a:hover h4{
+    color:#000;
+}
+		.icon_bn > div h4{
+			float:left;
+			margin:3% 0 0 3%;
+			font-weight: 700;
+			font-size:20px;
+			color:#FFF;
+			text-shadow: 0 2px 8px rgba(0,0,0,0.45);			
+		}
+		.icon_bn > div h4 p{font-size:13px;font-weight:450;line-height:25px;margin-left:3px}
+		.icon_bn > div i{float:right;font-size:20px;color:#aaa;margin:-5px 10px 0 0}
+		.icon_bn > div img{position:absolute;margin-top:15px;right:25px}
+		.icon_bn > div img.black{visibility:hidden}
+		.section4 .article .icon_bn > div img.white{width:40px;height:40px;}
+
+
+/* 행복한갤러리, 교회학교갤러리 */
+	.section5{clear:both}
+		.section5 h3{margin:30px 0 20px}
+		.section5 ul{position:relative}
+		.section5 ul:after{display:block;content:'';clear:both}
+		.section5>li{width:20%;float:left;line-height:0;}
+		.section5 li img{width:20%;border:0px solid #fff;border-radius:0.2em;} 
+		
+		.hide_title{width:100%;height:100%;position:absolute;background:rgba(0, 0, 0, 0.2); z-index:9; border-radius:0.02em; border:1px solid #fff; padding: 3px;}
+		.hide_title p{color:#eee;text-align:center;font-size:20px;line-height:25px;margin:0 auto; margin-bottom:20px; margin-top:20%; width: 80%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; height:25px;}
+		.hide_title p a{color:#eee !important;display:block;text-decoration:none;width: 90%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;margin:0 auto;}
+		.hide_title p a:hover{text-decoration:none}
+		.hide_title p span{color:#ffeda5 !important;text-align:center;font-size:14px !important}
+		.hide_title .go_btn a:hover{text-decoration:none}
+		
+		.section5 .go_btn{border:0.1em solid #ddd;width:80px;height:30px;margin:0 auto;margin-top:3%;background:#0099ff3f;}
+		.section5 .go_btn a{font-weight:900; font-size:15px; color:#eee; text-align:center; line-height:25px; display:block}
+		.section5 .widgetGalleryA{width: auto !important;} 
+		.section5 .widgetGalleryA:after{display:block;content:'';clear:both}
+		.section5 .widgetGalleryA li{width:25% !important;margin:0 !important;border-right:1px solid #fff;border-top:1px solid #fff;line-height:0;position:relative}
+		.section5 .widgetGalleryA li .thumb{width:100%;height:auto !important;margin-bottom:0 !important;}
+
+/* 새가족소개 */
+	.section6{max-width:1200px;margin:0 auto}
+		.section6 h3{margin:90px 0 20px}
+		.section6 > a{float:right;border-radius:0px;background:#ccc;width:50px;height:30px;line-height:66%;margin:-54px 20px 0 0;text-align:center;color:#fff;font-size:38px}
+		.section6 li{float:left;width:20%;margin-right:0}
+		.section6 li img.round{margin:0 auto;width:195px;height:130px;border:1px solid #ccc;display:block;overflow:hidden}
+		.section6 li a img{margin-top:-10px;width:100%;}
+		.section6 li p{background:url(../images/mb_nav_bg.png) no-repeat 0;padding-left:20px;font-size:18px;font-weight:400;margin:7px 0 0 0}
+.section6 .widgetGalleryA{width:100% !important}
+.section6 .widgetGalleryA li .thumb{width:195px;height:auto;margin:0 auto}
+.section6 .widgetGalleryA li .thumb img{width:100%}
+.section6 .widgetGalleryA li a.title:before{display:inline-block;background:url(../images/mb_nav_bg.png) no-repeat 5px 18px;width:22px;content:'';height:30px;margin-left:20px}
+.section6 .widgetGalleryA li a.title{display:inline-block;font-size:18px;font-weight:400;width:195px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
+.section6 .widgetGalleryA li a.title:hover{text-decoration:none}
+.section6 .widgetGalleryA li span.date, .widgetGalleryA li span.hour{display:none}
+
+
+/* 모바일컨텐츠 */
+	.mb_section{width:100%;position:relative}
+	.mb_section:after{display:block;content:'';clear:both}
+
+	.mb_section .article1{width:50%;float:left;background:url(../images/mb_menu_bg.jpg) no-repeat;margin:1px 0 0 -1px;border-radius:0.5em;border:2px solid #fff;}
+	.mb_section .article1:after{display:block;content:'';clear:both}
+	.mb_section .article1 ul{width:50%;min-width:120px;margin:0 auto}
+	.mb_section .article1 ul li{font-size:20px;text-align:center;padding:10px 0;border-bottom:1px solid #aaa;border-radius:0em;}
+	.mb_section .article1 ul li:first-child{padding-top:40px}
+	.mb_section .article1 ul li:last-child{padding-bottom:40px;border-bottom:none}
+	.mb_section .article1 ul li a{color:#fff;display:block}
+
+	.mb_section .article2{z-index:2;width:50%;height:40%;position:absolute;right:0;margin-top:1px;border-radius:0.7em;border:2px solid #fff;}
+	.mb_section .article2 ul li{width:50%;float:left;height:40%;}
+	.mb_section .article2 ul li:first-child{background:url(../images/bt_icon_bg2.jpg)}
+	.mb_section .article2 ul li:last-child{background:url(../images/bt_icon_bg.jpg)}
+	.mb_section .article2 ul li div{width:35px;height:3px;background:#fff;margin:0 auto;margin-bottom:5px}
+	.mb_section .article2 ul li a{color:#fff;font-size:22px;letter-spacing:-1px;font-weight:400;line-height:27px;text-align:center;padding:40px 0;display:block}
+
+	.mb_section .article3{z-index:1;width:50%;position:absolute;right:0;top:41%}
+	.mb_section .article3 ul li{border-radius:0em;;float:left;width:50%;padding-left:30px;background:url(../images/mb_section_bg.png) no-repeat 5px 25px}
+	.mb_section .article3 ul li.btn1, .article3 ul li.btn3{border-right:1px solid #ccc;border-bottom:1px solid #ccc}
+	.mb_section .article3 ul li.btn2, .article3 ul li.btn4{border-bottom:1px solid #ccc}
+	.mb_section .article3 ul li.btn5{border-right:1px solid #ccc}
+	.mb_section .article3 ul li a{font-size:17px;font-weight:400;letter-spacing:-1px;padding:22.5px 0;display:block}
+
+
+.text-block{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:33px;}
+
+@media(max-width:1100px){
+	.section6{max-width:920px;padding:0 10%}
+	.section6 li{width:33.33%}
+	.section6 li:nth-child(4), .section6 li:last-child{display:none}
+	.hide_title p{margin-top:15%}
+ 	.icon_bn > div img.black{width:30px;height:30px;}
+}
+@media(max-width:920px){
+	.section1{
+	width:100%;
+	float:none;
+	border-radius:0.0em; 
+	border:0px solid #fff;
+	height: auto;
+	max-height:370px;
+	}
+	/*.section1 img{aspect-ratio: 16/7; }*/
+	
+
+	.section2{width:100%;height:auto;position:relative}
+	.section2 .article1{position:relative;float:left;width:50%;border-left:none;border-bottom:none;border-top:1px solid #fff;border-right:1px solid #fff;border-radius:1.0em;border:1px solid #fff;}
+	.section2 .article2{position:relative;float:left;width:50%;top:0;right:0;border-left:none;border-top:1px solid #fff;border-right:1px solid #fff;border-radius:1.0em;border:3px solid #fff;}
+	.section2 p, .section2 .xe-widget-wrapper{margin-top:27%}
+	.section2 .go_btn{margin-bottom:20%}
+
+	.section3 ul{border-bottom:none;margin-left:-1px}
+	.section3 li .title{min-height:50px}
+	.section3 a{border-bottom:2px solid #ccc}
+	.section3 a:hover{background:#fff;border-bottom:2px solid #ccc}
+
+	.section4 .article{max-width:1280px;width:102%;padding:0 3px;margin-bottom:3px}
+	.news{width:50%}
+	.board{
+			width:49.4%;
+		    margin-right:1px; 
+		}
+	
+	.icon_bn{clear:both;width:101%;height:100%;position:relative;right:1px;top:1px}
+	.icon_bn > div{border:none;width:24.2%;height:140px;float:left;background:#f5f5f5;border-left:0px solid #ccc;border-top:1px solid #ccc;border-bottom:1px solid #ccc}
+	.icon_bn > div:last-child{border-right:1px solid #ccc}
+	.icon_bn > div a:hover{border-bottom:none}
+	.icon_bn > div h4{float:none;margin:0 auto;text-align:center;position:relative;top:90px}
+	.icon_bn > div h4 p{display:none}
+	.icon_bn > div i{display:none}
+	.icon_bn > div img{float:none;margin:0 auto;position:relative; left:50%; margin-left:-34px; top:-15px}
+	.icon_bn > div img.black{visibility:visible}
+	.icon_bn > div img.white{display:none}
+	.icon_bn > div img.black{width:50px;height:50px;}
+	
+	.section5 .widgetGalleryA li{width:50% !important}
+		
+	.hide_title p{margin-top:22%}
+
+}
+
+@media(max-width:800px){
+	.section5 .widgetGalleryA li{width:50% !important}
+	.icon_bn > div{width:24.5% !important}
+	.section4 .article .icon_bn > div h4{font-size:20px;}	
+	.section4 .article .icon_bn > div img.black{width:40px;height:40px;}
+}
+@media(max-width:420px){
+	.section5 .widgetGalleryA li{width:100% !important}
+	.icon_bn > div{width:24% !important}	
+}
+
+
+/* =========================================
+   section8-row : 2+2 => 한 줄 4칸
+========================================= */
+
+.section8-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    width: 100%;
+    align-items: start;
+}
+
+.section8-row > .section8 {
+    display: contents;
+}
+
+.section8-row .widgetGalleryA {
+    width: auto !important;
+}
+
+.section8-row .widgetGalleryA:after,
+.section8-row ul:after {
+    display: none !important;
+    content: none !important;
+    clear: none !important;
+}
+
+.section8-row .widgetGalleryA > ul {
+    display: contents;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.section8-row .widgetGalleryA li {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    border: none !important;
+    line-height: 0;
+    position: relative;
+    list-style: none;
+}
+
+.section8-row .widgetGalleryA li .thumb {
+    width: 100%;
+    aspect-ratio: 640 / 422;
+    height: auto !important;
+    margin-bottom: 0 !important;
+    overflow: hidden;
+}
+
+.section8-row .widgetGalleryA li .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.section8-row .widgetGalleryA li img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.2em;
+}
+
+.section8-row .hide_title {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 9;
+    border-radius: 0.02em;
+    border: 1px solid #fff;
+    padding: 3px;
+}
+
+.section8-row .hide_title p {
+    color: #eee;
+    text-align: center;
+    font-size: 20px;
+    line-height: 25px;
+    margin: 0 auto 20px;
+    margin-top: 20%;
+    width: 80%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    height: 25px;
+}
+
+.section8-row .hide_title p a {
+    color: #eee !important;
+    display: block;
+    text-decoration: none;
+    width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0 auto;
+}
+
+.section8-row .hide_title p a:hover {
+    text-decoration: none;
+}
+
+.section8-row .hide_title p span {
+    color: #ffeda5 !important;
+    text-align: center;
+    font-size: 14px !important;
+}
+
+.section8-row .go_btn {
+    border: 0.1em solid #ddd;
+    width: 80px;
+    height: 30px;
+    margin: 0 auto;
+    margin-top: 3%;
+    background: #0099ff3f;
+}
+
+.section8-row .go_btn a {
+    font-weight: 900;
+    font-size: 15px;
+    color: #eee;
+    text-align: center;
+    line-height: 25px;
+    display: block;
+}
+
+@media (max-width: 1024px) {
+    .section8-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .section8-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+img {
+	border-radius: 0.1em;
+	border: 5px solid #ccc;
+	padding: 3px;
+	box-sizing: border-box;
+}
+
+.box_wide {
+	position: relative;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 150px;
+	background-color: #9AA;
+}
+
+.calendar_inner {
+	flex: 1 1 180px;
+	display: block;
+	margin-top: 7px;
+	margin-left: 3px;
+	margin-right: 5px;
+	padding: 3px;
+	width: 100%;
+	min-width: 300px;
+	max-width: 1280px;
+	border-radius: 0 !important;
+	border: 0;
+	background-color: transparent;
+	box-sizing: border-box;
+}
+
+.box:hover {
+	transform: translateY(-2px);
+	box-shadow: 2px 2px 3px #aaa;
+}
+
+.section1 {
+	position: relative;
+	overflow: hidden;
+}
+
+.section1-inner {
+	position: absolute;
+	inset: 0;
+	z-index: 20;
+	display: flex;
+	justify-content: center;
+/*	align-items: center; */
+	padding: 20px 0 0 30px;
+	box-sizing: border-box;
+}
+
+.section1 > img {
+	width: 100%;
+	display: block;
+}
+
+.section1-text {
+	width: 100%;
+	max-width: 1200px;
+	top: 120px;
+	left: 125px;
+	z-index: 10;
+	color: #fff;
+	text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+	font-family: 'Pretendard Variable', "Malgun Gothic", "맑은 고딕", sans-serif;
+	box-sizing: border-box;
+}
+
+.section1-text h2 {
+	margin: 0 0 10px;
+	font-size: 32px;
+	line-height: 1.2;
+	background: none;
+	color: #fff;
+	text-align: left;
+}
+
+.section1-text p {
+	margin: 0;
+	font-size: 24px;
+	line-height: 1.5;
+	font-weight: 800;
+}
+
+
+/* =========================
+   section7 완성형 최종본
+========================= */
+
+.section7-wrap{
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0;
+	overflow: hidden;
+}
+
+.section7{
+	width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 7px 40px;
+	box-sizing: border-box;
+
+	cursor: grab;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-overflow-scrolling: touch;
+	scroll-behavior: smooth;
+	scroll-snap-type: none;
+
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.section7::-webkit-scrollbar{
+	display: none;
+}
+
+.section7.dragging{
+	cursor: grabbing;
+	scroll-behavior: auto;
+}
+
+.section7 ul{
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 1px;
+	margin: 0;
+	padding: 0 4px;
+	list-style: none;
+	width: max-content;
+	will-change: transform;
+	transform: translate3d(0,0,0);
+}
+
+.section7 li{
+	flex: 0 0 120px;
+	width: 120px;
+	height: 90px;
+	border-radius: 2px;
+	display: block;
+	box-sizing: border-box;
+	overflow: hidden;
+	transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.section7 li a{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	text-decoration: none;
+	color: #222;
+	gap: 5px;
+}
+
+.section7 li img{
+	width: 30px;
+	height: 30px;
+	object-fit: contain;
+	display: block;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.section7 li img.on{ display: none; }
+.section7 li:hover img.off{ display: none; }
+.section7 li:hover img.on{ display: block; }
+
+.section7 li div{
+	width: 60px;
+	height: 4px;
+	background: rgba(255,255,255,0.7);
+	border-radius: 9px;
+}
+
+.section7 li h4{
+	font-size: 14px;
+	line-height: 1.3;
+	text-align: center;
+	font-weight: 700;
+	margin: 0;
+	pointer-events: none;
+}
+
+.section7 li:hover{
+	transform: translateY(-4px);
+}
+
+/* =========================
+   화살표 (PC 전용)
+========================= */
+
+.section7-arrow{
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 30;
+
+	width: 40px;
+	height: 40px;
+	border-radius: 50px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	background: rgba(20,120,190,0.5);
+	color: #fff;
+	cursor: pointer;
+
+	box-shadow: 0 8px 18px rgba(200,200,200,0.3);
+
+	opacity: 5;
+	visibility: hidden;
+	pointer-events: none;
+
+	transition: all 0.55s ease, filter 0.65s ease;
+}
+
+.section7-arrow:hover{
+	background: rgba(95,95,95,0.92);
+	transform: translateY(-50%) scale(1.04);
+}
+
+.section7-arrow-left{ left: 8px; }
+.section7-arrow-right{ right: 8px; }
+
+/* PC에서 hover 시만 표시 */
+@media (hover: hover) and (pointer: fine){
+	.section7-wrap:hover .section7-arrow{
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+}
+
+/* 모바일: 화살표 완전 제거 */
+@media (hover: hover) and (pointer: fine){
+	.section7-wrap:hover .section7-arrow{
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+}
+/* =========================
+   좌우 gradient fade
+========================= */
+
+.section7-wrap::before,
+.section7-wrap::after{
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 56px;
+	z-index: 25;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity .35s ease;
+}
+
+.section7-wrap::before{
+	left: 0;
+	background: linear-gradient(
+		to right,
+		rgba(255,255,255,0.95) 0%,
+		rgba(255,255,255,0.82) 20%,
+		rgba(255,255,255,0.35) 65%,
+		rgba(255,255,255,0) 100%
+	);
+}
+
+.section7-wrap::after{
+	right: 0;
+	background: linear-gradient(
+		to left,
+		rgba(255,255,255,0.95) 0%,
+		rgba(255,255,255,0.82) 20%,
+		rgba(255,255,255,0.35) 65%,
+		rgba(255,255,255,0) 100%
+	);
+}
+.section7-wrap.is-dragging .section7-arrow{
+	opacity: 5 !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+/* PC hover 시 fade 등장 */
+@media (hover: hover) and (pointer: fine){
+	.section7-wrap:hover::before,
+	.section7-wrap:hover::after{
+		opacity: 1;
+	}
+}
+
+/* 모바일: fade 제거 */
+@media (hover: none){
+	.section7-wrap::before,
+	.section7-wrap::after{
+		display: none !important;
+	}
+}
+
+.scroll-fade-section{
+	opacity: 0;
+	transform: translateY(40px);
+	transition: opacity 0.9s ease, transform 0.9s ease;
+	will-change: opacity, transform;
+}
+
+.scroll-fade-section.is-visible{
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.calendar_toggle_box{
+	width:100%;
+	max-width:100%;
+	margin:20px auto 0;
+	box-sizing:border-box;
+	justify-content:left;
+}
+
+.calendar_toggle_btn{
+	width:100%;
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding:14px 18px;
+	background:#f5f7fb;
+	border:1px solid #d9e1ee;
+	border-radius:12px;
+	cursor:pointer;
+	font-size:18px;
+	font-weight:700;
+	color:#223;
+	box-sizing:border-box;
+	transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.calendar_toggle_btn:hover{
+	background:#eef3fb;
+	border-color:#b8c8e6;
+	box-shadow:0 4px 16px rgba(0,0,0,0.06);
+}
+
+.calendar_toggle_title{
+	display:inline-block;
+	text-align:left;
+	line-height:1.4;
+}
+
+.calendar_toggle_icon{
+	display:inline-block;
+	font-size:20px;
+	line-height:1;
+	transition:transform .35s ease;
+}
+
+.calendar_toggle_box.is-collapsed .calendar_toggle_icon{
+	transform:rotate(-90deg);
+}
+
+.calendar_inner{
+	overflow:hidden;
+	max-height:5000px;
+	opacity:1;
+	margin-top:14px;
+	transition:max-height .45s ease, opacity .3s ease, margin-top .3s ease;
+}
+
+.calendar_toggle_box.is-collapsed .calendar_inner{
+	max-height:0;
+	opacity:0;
+	margin-top:0;
+}
+
+@media (max-width: 768px){
+	.calendar_toggle_btn{
+		padding:12px 14px;
+		font-size:16px;
+		border-radius:10px;
+	}
+
+	.calendar_toggle_icon{
+		font-size:18px;
+	}
+}
+
+/* =========================
+   예배안내 테이블 최종본
+========================= */
+
+.worship-table{
+	width:100%;
+	height:100%;
+	border-collapse:collapse;
+	font-size:14px;
+	line-height:1.2;
+	background:#fff;
+}
+
+/* 전체 셀 */
+.worship-table th,
+.worship-table td{
+	border:1px solid #e3e7ef;
+	padding:5px 5px;
+	text-align:center;
+	vertical-align:middle;
+	font-weight:500;	
+}
+
+/* 헤더 */
+.worship-table .top_title{
+	background:#2c3e50;
+	color:#fff;
+	font-weight:700;
+	font-size:15px;
+}
+
+/* 좌측 카테고리 */
+.worship-table .bg_color{
+	background:#f4f6fa;
+	font-weight:600;
+	color:#223;
+}
+
+/* 링크 */
+.worship-table a{
+	color:#226;
+	text-decoration:none;
+	font-weight:600;
+}
+
+.worship-table a:hover{
+	color:#0a58ca;
+	text-decoration:underline;
+}
+
+/* 시간 강조 */
+.worship-table td:last-child{
+	font-weight:500;
+	color:#111;
+}
+
+/* 행 hover 효과 */
+.worship-table tr:hover td{
+	background:#f9fbff;
+}
+
+/* 줄 간격 개선 */
+.worship-table td br{
+	line-height:1.6;
+}
+
+/* =========================
+   반응형 (모바일)
+========================= */
+
+@media (max-width:768px){
+
+	.worship-table{
+		font-size:12px;
+	}
+
+	.worship-table th,
+	.worship-table td{
+	      white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+		padding:10px 1px 5px 1px;
+	}
+
+	.worship-table .top_title{
+		font-size:12px;
+	}
+
+}
+
+@media (max-width:510x){
+
+	.worship-table{
+		font-size:11px;
+	}
+
+	.worship-table th,
+	.worship-table td{
+	    white-space: nowrap;
+	    overflow: hidden;
+		text-overflow: ellipsis;
+		padding:6px 6px;
+	}
+
+	.worship-table .top_title{
+		font-size:11px;
+	}
+
+}
+
+/* =============================================
+   GALLERY – title 썸네일 하단 오버레이
+   수정된 템플릿 구조:
+   ul.widgetGalleryA > li > a.thumb > img + span.title-overlay
+============================================= */
+
+.section-gallery {
+  width: 100%;
+  padding: 40px 0 70px;
+  background: #EEE5DC;
+  box-sizing: border-box;
+}
+
+.gallery-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 69px;
+  box-sizing: border-box;
+}
+
+.gallery-title {
+  margin: 0 0 18px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #DB0000;
+}
+
+.gallery-grid { width: 100%; }
+.gallery-grid .xe-widget-wrapper,
+.gallery-grid .widgetContainer { width: 100% !important; }
+
+/* ── ul: 인라인 고정폭 무력화 → 그리드 ── */
+.gallery-grid .widgetGalleryA {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  float: none !important;
+}
+
+/* ── li: 인라인 고정폭 무력화 + 비율 고정 ── */
+.gallery-grid .widgetGalleryA li {
+  position: relative !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+  aspect-ratio: 370 / 285 !important;
+}
+.gallery-grid .widgetGalleryA li[style*="display:none"] {
+  display: none !important;
+}
+
+/* ── a.thumb: li 전체 채움 ── */
+.gallery-grid .widgetGalleryA li a.thumb {
+  display: block !important;
+  position: relative !important;   /* span.title-overlay 기준점 */
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  text-decoration: none !important;
+}
+
+/* ── img: 전체 채움 ── */
+.gallery-grid .widgetGalleryA li a.thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform .35s ease !important;
+}
+.gallery-grid .widgetGalleryA li:hover a.thumb img {
+  transform: scale(1.04) !important;
+}
+
+/* ── span.title-overlay: 하단 오버레이 ─────────────
+   a.thumb { position:relative } 기준으로
+   absolute 배치 → 이미지 위 하단에 자연스럽게 올라감  */
+.gallery-grid .widgetGalleryA li a.thumb span.title-overlay {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 5 !important;
+
+  padding: 40px 14px 12px !important;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.78) 0%,
+    rgba(0,0,0,0)   100%
+  ) !important;
+  border-radius: 0 0 8px 8px !important;
+
+  display: -webkit-box !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow: hidden !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,.5) !important;
+}
+
+/* 기존 a.title (혹시 남아있을 경우) 숨김 */
+.gallery-grid .widgetGalleryA li > a.title { display: none !important; }
+
+
+/* ─── 반응형 ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .gallery-inner { padding: 0 32px; }
+}
+
+@media (max-width: 1119px) and (min-width: 641px) {
+  .gallery-grid .widgetGalleryA {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .gallery-grid .widgetGalleryA li a.thumb span.title-overlay {
+    font-size: 13px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-title { font-size: 36px; }
+  .gallery-inner { padding: 0 16px; }
+  .gallery-grid .widgetGalleryA {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .gallery-grid .widgetGalleryA li a.thumb span.title-overlay {
+    font-size: 11px !important;
+    padding: 24px 10px 8px !important;
+    border-radius: 0 0 6px 6px !important;
+  }
+}

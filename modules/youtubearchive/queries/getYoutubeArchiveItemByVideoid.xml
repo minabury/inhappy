@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<query id="getYoutubeArchiveItemByVideoid" action="select">
+    <tables>
+        <table name="youtubearchive_items" />
+    </tables>
+    <columns>
+        <column name="videoid" />
+        <column name="videotitle" />
+        <column name="videogroup" />
+        <column name="thumbnail" />
+        <column name="videodesc" alias="videodesc" />
+        <column name="isshow" />
+        <column name="videodate" />
+        <column name="regdate" />
+        <column name="up_date" />
+    </columns>
+    <conditions>
+        <condition operation="equal" column="videoid" var="videoid" />
+    </conditions>
+</query>

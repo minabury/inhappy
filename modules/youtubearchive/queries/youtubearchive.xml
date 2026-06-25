@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<query id="insertYoutubeArchiveItem" action="insert">
+    <tables>
+        <table name="youtubearchive_items" />
+    </tables>
+    <columns>
+        <column name="videoid" var="videoid" notnull="notnull" />
+        <column name="videotitle" var="videotitle" />
+        <column name="videogroup" var="videogroup" />
+        <column name="thumbnail" var="thumbnail" />
+        <column name="videodate" var="videodate" />
+    </columns>
+</query>
+
+<query id="getYoutubeArchiveItemByVideoid" action="select">
+    <tables>
+        <table name="youtubearchive_items" />
+    </tables>
+    <columns>
+        <column name="videoid" />
+        <column name="videotitle" />
+        <column name="videogroup" />
+        <column name="thumbnail" />
+        <column name="videodate" />
+        <column name="up_date" />
+    </columns>
+    <conditions>
+        <condition operation="equal" column="videoid" var="videoid" />
+    </conditions>
+</query>
+
+<query id="updateYoutubeArchiveItem" action="update">
+    <tables>
+        <table name="youtubearchive_items" />
+    </tables>
+    <columns>
+        <column name="videotitle" var="videotitle" />
+        <column name="videogroup" var="videogroup" />
+        <column name="thumbnail" var="thumbnail" />
+        <column name="videodate" var="videodate" />
+        <column name="up_date" var="up_date" />
+    </columns>
+    <conditions>
+        <condition operation="equal" column="videoid" var="videoid" />
+    </conditions>
+</query>
+
+<query id="deleteYoutubeArchiveItem" action="delete">
+    <tables>
+        <table name="youtubearchive_items" />
+    </tables>
+    <conditions>
+        <condition operation="equal" column="videoid" var="videoid" />
+    </conditions>
+</query>

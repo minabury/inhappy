@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget>
+  <title xml:lang="ko">행복한교회 일정관리(캘린더)</title>
+  <description xml:lang="ko">월간 캘린더 + 일정 표시/추가(SweetAlert)</description>
+  <version>1.0</version>
+  <date>2026-02-24</date>
+
+  <extra_vars>
+    <var id="admin_group_srls" type="text" default="1,12943,12956">
+      <name xml:lang="ko">일정 추가 권한 그룹 SRL</name>
+      <description xml:lang="ko">쉼표로 구분 (관리자 Y는 자동 허용)</description>
+    </var>
+
+    <var id="event_table" type="text" default="tbl_events">
+      <name xml:lang="ko">이벤트 테이블명</name>
+      <description xml:lang="ko">기본: tbl_events</description>
+    </var>
+
+    <var id="skin" type="select" default="default">
+      <name xml:lang="ko">스킨</name>
+      <options>
+        <value>default</value>
+        <name xml:lang="ko">default</name>
+      </options>
+    </var>
+  </extra_vars>
+</widget>
